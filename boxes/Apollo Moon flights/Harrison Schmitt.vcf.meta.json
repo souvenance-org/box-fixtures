@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1935-07-03T12:00:00-05:00",
+  "id": "19F96763-BC82-5B94-A9AD-2450567E9AE7",
+  "modified": "1935-07-03T12:00:00-05:00",
+  "note": "The only geologist to walk on the Moon.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Harrison Schmitt",
+  "type": "person"
+}

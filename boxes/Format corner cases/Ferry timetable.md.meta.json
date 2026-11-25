@@ -1,0 +1,15 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T09:30:00.250Z",
+  "id": "F2FBCB2B-9168-5783-B733-4C24D0C7EB26",
+  "modified": "2026-03-01T09:30:00.250Z",
+  "originalURL": "https://example.com/ferry?from=Vlissingen",
+  "schemaVersion": 2,
+  "sourceApp": "Safari",
+  "tags": [
+    "web",
+    "reading"
+  ],
+  "title": "Ferry timetable",
+  "type": "link"
+}

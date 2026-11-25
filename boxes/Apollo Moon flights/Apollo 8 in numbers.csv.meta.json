@@ -1,0 +1,13 @@
+{
+  "circle": "all",
+  "created": "1968-12-27T12:00:00-05:00",
+  "id": "0A428AF9-8EA7-5AF6-9A7C-4238DEBDD427",
+  "modified": "1968-12-27T12:00:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 8 in numbers",
+  "type": "data"
+}

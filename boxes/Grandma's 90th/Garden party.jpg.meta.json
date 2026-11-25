@@ -1,0 +1,20 @@
+{
+  "circle": "all",
+  "created": "2026-10-04T15:40:00+02:00",
+  "id": "E27436E5-E5BF-517A-956C-86862D4080AD",
+  "media": {
+    "exifDate": "2026-10-04T15:40:00+02:00",
+    "gps": {
+      "lat": 52.2316,
+      "lng": 5.7121
+    },
+    "height": 1200,
+    "width": 1600
+  },
+  "modified": "2026-10-04T15:40:00+02:00",
+  "schemaVersion": 2,
+  "sourceApp": "Photos",
+  "tags": [],
+  "title": "Garden party",
+  "type": "image"
+}

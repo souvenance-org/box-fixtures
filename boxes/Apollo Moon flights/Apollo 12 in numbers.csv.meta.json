@@ -1,0 +1,13 @@
+{
+  "circle": "all",
+  "created": "1969-11-24T12:00:00-05:00",
+  "id": "05CB9562-359C-5FEC-BF5C-C9AB304EF4CC",
+  "modified": "1969-11-24T12:00:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 12 in numbers",
+  "type": "data"
+}

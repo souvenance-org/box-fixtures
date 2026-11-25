@@ -1,0 +1,27 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T08:00:00+01:00",
+  "id": "37857A5F-7610-5FAB-80C0-36AACAE34824",
+  "modified": "2026-03-01T08:00:00+01:00",
+  "picture": {
+    "crop": {
+      "height": 0.5,
+      "width": 0.5,
+      "x": 0.25,
+      "y": 0.0
+    },
+    "item": "CEB63B80-BD5B-5F97-9AA3-87B159C9E9AF"
+  },
+  "place": {
+    "address": "Vlissingen",
+    "lat": 51.4425,
+    "lng": 3.5967,
+    "name": "Harbour",
+    "radiusM": 150
+  },
+  "schemaVersion": 2,
+  "sourceApp": "Maps",
+  "tags": [],
+  "title": "Harbour",
+  "type": "place"
+}

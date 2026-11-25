@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1931-08-30T12:00:00-05:00",
+  "id": "D89FED33-7566-51B1-820F-A65BBAE684C1",
+  "modified": "1931-08-30T12:00:00-05:00",
+  "note": "Joined Apollo 13 three days before launch.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Jack Swigert",
+  "type": "person"
+}

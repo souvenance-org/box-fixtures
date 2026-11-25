@@ -1,0 +1,503 @@
+# The format on disk
+
+**Status:** built. Describes the format as Build 75 writes it (schema version 3), checked against `Packages/BoxesCore`
+and its tests on 23 November 2026.
+
+What a boxes folder holds, byte by rule, for anyone who reads or writes the same folder from other code: the Android
+app, the web app, a script.
+
+This is the contract between platforms. A Box written on an iPhone must open unchanged anywhere
+else, and the reverse. Where `DESIGN.md` §2–6 says something else, this document is right: that
+one was written before the code.
+
+The contract is tested. `Fixtures/` holds a boxes folder and four packages, and
+`Fixtures/expected/` holds what the Swift core reads from them. `GoldenFixturesTests` fails when
+the core reads them differently; a port passes when it reads the same. See §11.
+
+## 1. The rules
+
+1. **File is truth.** Every item is an ordinary file in a folder. Delete every app and the
+   content is still there, readable.
+2. **Metadata is a sidecar.** `<file>.meta.json` beside each file. The file itself is never
+   changed to hold metadata.
+3. **Relations are separate.** Append-only logs in `.boxes/`, one per device. Never in a sidecar.
+4. **The rest is derived or a preference.** Everything else in `.boxes/` can be rebuilt, or is a
+   choice about how something looks.
+5. **Ids are stable, paths are not.** An item is its id (a UUID string; a received one that is not a UUID is replaced on import). Relations never hold a
+   path, so moving and renaming break nothing. Two items with one id (a Box copied in the Finder): the
+   older keeps it, the other gets a new id, written to its sidecar by a reader that writes.
+
+## 2. The boxes folder
+
+```
+<root>/                            "Boxes" in the App Group container, a folder the person chose,
+│                                  or a folder in iCloud Drive
+├── Inbox/                         made when the folder is opened; where shared things land
+├── <Box>/                         every folder is a Box; Boxes nest
+│   ├── .box.json                  the Box's stable id, {"id": "<uuid>"}
+│   ├── Harbour.jpg                an item
+│   ├── Harbour.jpg.meta.json      its sidecar
+│   └── <Box>/…
+└── .boxes/                        state, never content
+    ├── graph-<device>.jsonl       relations, one log per device (§6)
+    ├── graph.jsonl                the single log of the first versions; read, then migrated
+    ├── index-<device>.json        derived: this device's index cache (§8)
+    ├── memory-*.json, …           per-Box preferences and authored arrangements (§9)
+    ├── example.json               what the first launch installed (§9)
+    ├── trash/                     deleted items and Boxes, kept 30 days (§9)
+    ├── staging/                   scratch space while the Share Extension copies
+    └── waiting/                   packages too big for the Share Extension to unpack
+```
+
+- **An item** is a regular file whose name does not start with `.` and does not end in
+  `.meta.json`. Hidden files are never items. Hidden folders, `.boxes` among them, are never
+  entered.
+- **A Box** is any folder that is not hidden, at any depth. Its identity is its path relative to
+  the root, with `/` between the parts; the root is `""`. The app shows a path as a Box and its
+  sub-Boxes.
+- **Opening a root** makes the root, `Inbox`, `.boxes`, `.boxes/trash` and `.boxes/staging` if
+  they are missing. Nothing else is written until something changes.
+- **`Outbox`** at the top level is a leftover of older builds, which kept exported packages there. The app no longer
+  writes it and does not show it as a Box; its items are still read.
+- **Paths** in every file of the format are relative to the root. Never store an absolute path:
+  the root moves between the container, a chosen folder and iCloud Drive.
+- **iCloud Drive** stands in for a file it has not downloaded with a hidden `.<name>.icloud`.
+  Such a file is listed under its real name. An item whose sidecar is still a placeholder waits:
+  it is not given a new sidecar, which would give it a new id.
+
+### File names
+
+Names are chosen by the writer; a reader takes any name. The Swift writer makes a name safe
+(`FileNaming.safe`): `/ \ : * ? " < > |`, control characters and line breaks become a space,
+runs of whitespace collapse to one space, leading dots are removed, an empty name becomes "Item",
+and the base name is cut at 80 characters, then to at most 200 UTF-8 bytes by whole characters (room for a
+suffix, the extension, `.meta.json` and an iCloud placeholder's dots within a 255-byte name). A name already taken
+in the folder gets ` 1`, ` 2`, … before the extension. A name counts as taken when the file, its sidecar, or the
+iCloud placeholder of either is there (`BoxesPaths.isTaken`), so a new file never adopts an orphan sidecar.
+
+Items named by their moment use `yyyy-MM-dd`, `yyyy-MM-dd'T'HH-mm-ss` (hyphens in the time,
+because a colon is not safe), and for shared things `yyyy-MM-dd HH-mm <title>` with the title cut
+at 60. All in the device's time zone.
+
+### Writing
+
+Every write is atomic: write beside the target, then rename over it. A half-written sidecar never
+exists. The Swift code also coordinates each write (`NSFileCoordinator`), because the app and its
+Share Extension write the same folder at once; another platform needs the atomic rename and
+nothing more. A new item is written sidecar first, then the file, so a reader never meets a new file alone and
+infers a sidecar of its own; a sidecar without its file is not an item. Moving an item moves the file, then its
+sidecar. A reader may therefore meet a moved file without its sidecar for a moment, and must not conclude that it
+has none (§5 says what it does when the sidecar really is missing).
+
+A Box is its path (§9), and also has a stable id: `.box.json` in its folder, `{"id": "<uuid>"}`, written by a reader
+that writes the first time it meets the Box. It moves with the folder, so a link to a Box (`souvenance://box/<path>?id=`)
+finds it after a rename anywhere; the path is the fallback. A `.mem` carries it as `memory.json`'s `id`, and a Box
+received for the first time takes it, unless a Box here has it already. A Box copied in the Finder copies its id: the
+one created first keeps it, the copy gets a new one. A `.box.json` that does not read is left as it is.
+
+## 3. Item types
+
+The sidecar's `type` decides. The file name only matters when a sidecar has to be inferred (§5).
+
+| `type` | Typical file | Payload | Notes |
+|---|---|---|---|
+| `note` | `.md`, `.markdown`, `.txt`, `.rtf` | none | |
+| `link` | `.md` holding the URL | none | `originalURL` holds the address. Never inferred from a name |
+| `image` | `.jpg`, `.heic`, `.png`, … | `media` | A video file is also typed `image`; the app shows no video |
+| `voice_memo` | `.m4a`, other audio | `audio` | |
+| `person` | `.vcf`, `.vcard` | none | The vCard is the content |
+| `event` | `.ics` | none | The calendar file is the content |
+| `place` | `<name>.place.json` | `place` | The file holds `{"id": "<item id>"}`; the sidecar holds the place |
+| `data` | `.csv`, `.tsv`, `.json`, spreadsheets | none | Shown as a table |
+| `pdf` | `.pdf` | `document` | |
+| `sketch` | `<name>.sketch.png` | `sketch` | The PNG is a rendition anyone can open |
+| `sheet` | `<name>.sheet.json` | `sheet` | A page of a Stack (Design/Hypermedia.md §1): the Sheet as JSON, shaped as one entry of a Stack's `sheets` (§9); its `id` is the item's. The Box's Stack is the order in `memory-stacks.json`; a Sheet not in it is reached through a card |
+| `record` | `<name>.record.json` | none | An item that is only its `properties` (Design/Properties.md §5). The file holds `{"id": "<item id>"}`, as a place's does; the sidecar holds the values |
+| `file` | anything else | none | Also what an unknown `type` reads as |
+
+## 4. The sidecar
+
+`<file name>.meta.json`, in the same folder as its file. UTF-8 JSON.
+
+The Swift writer prints it indented with sorted keys and does not escape `/`. None of that is
+significant: parse it as JSON.
+
+**Dates** everywhere in the format are ISO 8601 strings. The writer uses whole seconds and its
+local offset: `2026-10-18T21:05:00+02:00`. A reader must accept any offset, `Z`, and fractional
+seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as strings.
+
+| Field | Type | When missing | Meaning |
+|---|---|---|---|
+| `schemaVersion` | integer | read as 0, then treated as current | Written as 3 (2 before `properties`). Migrations key on the value read |
+| `id` | string | **a new random id at every read** | The item. A UUID; the app writes it in upper case. Always write it |
+| `type` | string | `file` | One of §3. An unknown value reads as `file` |
+| `title` | string | `""` | What the item is called; not the file name |
+| `created` | date | **now, at every read** | The item's own moment: the date taken, the event's start, the recording. Not when it was added. Always write it |
+| `modified` | date | `created` | Set by the writer on every save |
+| `sourceApp` | string | `Manual` | Free text: `Safari`, `Photos`, `Files`, … |
+| `originalURL` | string | absent | Where a link points, or where a file came from |
+| `tags` | array of strings | `[]` | |
+| `circle` | string | `all` | Reserved; only `all` is written |
+| `note` | string | absent | The person's own note on the item |
+| `media` | object | absent | For `image`. See below |
+| `audio` | object | absent | For `voice_memo` |
+| `place` | object | absent | For `place`; also on other items that happened somewhere |
+| `document` | object | absent | For `pdf` |
+| `sketch` | object | absent | For `sketch` |
+| `actions` | array of objects | `[]` | What a tap does: the first is the chosen one, the rest are alternatives |
+| `face` | string | absent | How it shows on a tile when the default is not wanted: `photo` or `name` (person), `table` or `glyph` (table), `player` or `glyph` (recording), `map` (place) and `date` (event) to refuse a borrowed image |
+| `picture` | object | absent | An image this item borrows for its face (a person, a place, an event): `item`, the image's id, and an optional `crop` shaped as `media.crop`. The image may be in another Box; one that is not there reads as absent. Never written into the image's own sidecar (Design/Faces.md §5) |
+| `dateAssumed` | boolean | absent | True while `created` is only the moment it was added |
+| `dateChosen` | boolean | absent | True when the person chose `created` (Change date, Keep this date). A reader that shows an item on the day it happened rather than on `created` (Design/Timeline.md, "When it happened": a date in a note's text, what it is related to, its Box) never does so for this one. Nothing is computed from it otherwise |
+| `stars` | integer 1–5 | absent | A favourite. Any other number is dropped |
+| `properties` | object: name → value | absent | Typed values (Design/Properties.md): `"Days aloft": 8.1`. A value is a string, a number or a boolean; a date is a string in ISO 8601, a day as `1969-07-16`. The property row of that name (§9) says how to read it; without one a value reads as what JSON makes it. A value that is not one of these (a list, an object, `null`) is dropped, the others stand |
+
+Payloads. A member marked **required** must be there when its payload is.
+
+| Payload | Members |
+|---|---|
+| `media` | `width`, `height` (integers); `durationSec` (number); `exifDate` (date); `gps` = `{lat, lng}`, both **required**; `crop` = `{x, y, width, height}`, all **required**, each 0…1 of the picture from its top left; `text` (string: the text recognised in the picture; absent until it was looked at, `""` when it has none) |
+| `audio` | `durationSec` (number); `transcript`; `transcriptLang` |
+| `place` | `lat`, `lng`, `radiusM` (numbers), all **required**; `name`; `address`. The app writes a radius of 150, or for a place taken from the device's position (Place Here, Use Current Location) the fix's accuracy, at least 10 |
+| `document` | `pages` (integer); `author`; `abstract` |
+| `sketch` | `width`, `height` (integers), `paper` (string, the app writes `dots`), all **required**; `strokes` (base64 of the drawing in Apple's PencilKit form); `background` (the id of the picture it was drawn over) |
+| an action | `kind`; `target` (the URL that performs it); `label` (the person's word, "Mobile") |
+
+Action kinds: `open`, `call`, `message`, `facetime`, `facetime_audio`, `mail`, `directions`,
+`maps`, `website`, `calendar`, `map`, `custom`, and the ones the app performs itself: `play`,
+`view`, `share`, `print`, `add_to_calendar`, `edit_table`, `edit`, `sketch_on`, `edit_sketch`,
+`shown_as`. An unknown kind reads as `custom`. An item of any type with an http(s) `originalURL` offers
+`website` to it (where a picture came from); a `link` offers it for any address.
+
+Four things a reader or writer on another platform must know:
+
+1. **A member that does not decode is read as missing.** A payload without a required member, a
+   date that is not a date, a number where a string belongs: that member gets its default from
+   the table and the rest of the sidecar stands. The item keeps its id. A payload is one member:
+   a `place` without `radiusM` is dropped whole. The bad value stays in the file until the item
+   is next saved, and is gone after that. Write whole payloads or none.
+2. **A sidecar that exists is never replaced by an inferred one.** One that is not a JSON object
+   at all (cut off, empty) is left exactly as it is, and its file is no item until the sidecar
+   can be read. Inferring (§5) is only for a file that has no sidecar file. A reader that wrote a
+   fresh sidecar over one it could not read would give the item a new id for good, and every
+   relation to it would dangle.
+3. **Unknown members are read past and lost on the next write.** The Swift writer encodes only
+   the fields above. A field added on one platform alone disappears as soon as an iPhone edits
+   the item. Adding a field means a new schema version on every platform.
+4. **`sketch.strokes` can only be made and edited on Apple platforms.** Others show the PNG, treat
+   the item as a picture, and must carry `sketch` through unchanged.
+
+Points 1 and 2 are what a reader must do, and no licence for a writer: write every sidecar whole, valid and
+atomically. (Test builds up to 46 wrote an inferred sidecar over one they could not read, which gave the item a new
+id; that is why the rule is spelled out.)
+
+## 5. A file without a sidecar
+
+Files arrive without one: dropped into the folder in the Files app, unpacked from a zip. The
+reader infers a sidecar and writes it, so the file is an item from then on. Only when there is no
+sidecar file at all: one that is there, readable or not, is never written over (§4).
+
+| What | Rule |
+|---|---|
+| `type` | By name: `.place.json` is `place`, `.sketch.png` is `sketch` and `.sheet.json` is `sheet` (the whole ending, not the last extension; a Sheet keeps the `id` in its JSON and its name without `.sheet`). Then by extension: `md`, `markdown`, `txt`, `rtf` → `note`; `ics` → `event`; `vcf`, `vcard` → `person`; `m4a` → `voice_memo`; `csv`, `tsv` → `data`. Otherwise by what the system says the file is: a contact, a calendar file, a PDF, a picture or video (`image`), audio, a table or JSON (`data`), text (`note`), else `file` |
+| `title` | The file name without its extension, then improved: a person's name from the vCard (`FN`); an event's `SUMMARY`; for a note that is not RTF, its first line that is not empty, without leading `#` and at most 80 characters |
+| `created` | The file's creation date, else its modification date. A picture's date taken wins; an event's `DTSTART` wins (without `Z` it is local time) |
+| `dateAssumed` | True when the file is less than two minutes old and nothing better than the file date was found |
+| `sourceApp` | `Files` |
+| `media` | For a picture: its size, date taken and position, read from the file |
+
+## 6. Relations
+
+A relation ("edge") connects two items, or is a reaction on one. All relations of the whole
+boxes folder live in `.boxes/`, in logs.
+
+### The logs
+
+- **One log per device**: `graph-<device>.jsonl`. A device writes only its own. Its id is a
+  lower-case UUID kept outside the boxes folder (the app keeps it in its shared preferences), so
+  it does not travel with a synced folder. Two devices never write the same file, so a synced
+  folder never has a conflict here.
+- **Every reader reads every log**: all files named `graph-*.jsonl`, and `graph.jsonl`, the single
+  log of the first versions.
+- **A log is UTF-8, one JSON object per line**, each line ended by `\n`. It is only ever appended
+  to. The writer prints each object compactly with sorted keys.
+
+A line is one of three things:
+
+| Line | Shape | Meaning |
+|---|---|---|
+| A relation | The members below, plus `written` | A new relation, or a newer version of one with the same `id` |
+| A deletion | `{"created": <date>, "deleted": "<relation id>"}`, both members required | That relation is gone, for good, whichever log it was in |
+| Anything else | | Skipped. One bad line never stops a log being read |
+
+### A relation
+
+| Member | Type | When missing | Meaning |
+|---|---|---|---|
+| `schemaVersion` | integer | 0 | Written as 3 (2 before `properties`) |
+| `id` | string | the line is skipped | The relation. Never reused |
+| `from` | string | the line is skipped | The id of the item it starts at |
+| `to` | string | absent | The id of the other item. Absent for a reaction |
+| `types` | array of strings | built from `type` | Everything the relation is, the first being the primary one. Never empty when written |
+| `type` | string | `related` | The primary type again, for readers of version 1 |
+| `qualifiers` | object: type → array of ids | none | Links from the relation itself to other items: "with Anna, **at** St Ives". A single id instead of an array is accepted |
+| `emoji` | string | the primary type's emoji | How it is drawn. For a reaction, the reaction |
+| `created` | date | now, at every read | When the relation was made. Always write it |
+| `note` | string | absent | |
+| `label` | string | absent | The person's own word for it ("is the way to"). Absent, the type's words are used |
+| `relation` | string | absent | The `id` of the row of the relation list the word came from (§9). The word is still written in `label`: a reader without the list shows it as it is. The app rewrites `label` and `inverse` when the row changes |
+| `inverse` | string | absent | The word read from `to` ("commanded" beside "has commander"). Absent, `label` is pointed back ("← has commander") |
+| `rating` | integer 1–5 | absent | How it is felt, 1 very negative to 5 very positive. Any other number is dropped |
+| `properties` | object: name → value | absent | Typed values on the relation itself, as on an item (§4): `"EVA minutes": 151`. A property row whose `domain` is a relation row's id is one of these (Design/Properties.md §3) |
+| `written` | number | `created` | Seconds since 1970, with fractions: when this line was appended. Only in the logs, never in a package |
+
+| Type | From → to reads | To → from reads | The other end must be |
+|---|---|---|---|
+| `contains_person` | shows | is in | a person |
+| `at_place` | is at | is the place of | a place |
+| `at_event` | is part of | includes | an event |
+| `is_source_for` | is the source for | is based on | a note or a sketch |
+| `related` | is related to | is related to | anything |
+| `with_person` | is with | is with | a person |
+| `parent_of` | is parent of | is child of | anything |
+| `instance_of` | is a | has the example | anything; it is thereby a class |
+| `subclass_of` | is a kind of | has the kind | anything; both ends are classes |
+| `cites` | cites | is cited by | anything; a Source most often (Design/Properties.md §10) |
+| `reacted_with` | (a reaction) | | nothing: it has no `to` |
+
+The last column is what the app's editor offers. A reader does not check it.
+
+Reading a relation: unknown values in `types` are dropped; if none is left, `type` is used when
+it is known, else `related`. A relation the person named themselves is `related` underneath, with
+their word in `label`.
+
+### Merging the logs
+
+1. For each relation id, across all logs, **the version written last wins**: the greatest
+   `written`, where a line without one counts as written at its `created`.
+2. With equal `written`, the later line in the same log wins; between two logs, the one whose
+   file name sorts later.
+3. **A deletion in any log removes the relation**, whatever was written before or after.
+4. The result is ordered by `created`, then by log name, then by line.
+
+An end that points at an item which is not there (deleted, or not synced yet) does not remove the
+relation. It stays in the result, and views leave it out until the item is there.
+
+### Writing
+
+- A new relation: append one line to this device's log.
+- A change: append the whole relation again with a new `written`.
+- A deletion: append a deletion line.
+- Tidying (`GraphStore.compact`, at most once a day) rewrites this device's log only: its own versions that still
+  win, and its deletions that are younger than 90 days or still delete something in another log (a log iCloud has
+  not delivered yet may still hold the relation). A log it cannot read stops it; it is never taken for empty. Never
+  touch another device's log.
+- The legacy `graph.jsonl`, when found, has its lines appended to this device's log and is then
+  removed. Two devices doing so at once is harmless: equal ids merge.
+
+## 7. Search
+
+One function, `Node.matches`, used everywhere. A query finds an item when it occurs, ignoring
+case, in one of: `title`, `note`, `originalURL`, the tags joined by spaces, the file name,
+`media.text`, `audio.transcript`, and the text values of `properties` joined by spaces (numbers, dates and booleans
+are not searched).
+
+- Accents count: `CAFÉ` finds "Café Zeezicht", `cafe` does not.
+- The file's own content is not searched. A note is found by its title and its `note`, not by its
+  body.
+- An empty query finds everything.
+- Results come newest first: by `created`, then by id, both descending.
+
+## 8. The index
+
+Built in memory when the folder is opened: every item with its sidecar, every live relation, every
+folder. Two orders are part of the behaviour: all items newest first (as in search), and the items
+of one folder by file name the way a file browser sorts ("File 2" before "File 10").
+
+`.boxes/index-<device>.json` is a cache of it: an array of `{"meta": <sidecar>, "relativePath":
+"<path>"}`, newest first, one per device because a shared cache would only cause conflicts. It
+may be deleted at any time, and another platform need not write one.
+
+## 9. The rest of `.boxes/`
+
+All JSON, written whole by one writer at a time. Keys that say "Box" are the Box's relative path;
+a Smart Box uses `smart:<its id>`. A missing file, and a missing key, mean "the default". When a
+Box is renamed or moved, every file keyed by path is re-keyed with it. A deleted Box's entries wait under
+`trash:<its trash entry>` (`trash:folders/<name>`), so a new Box of the same name starts clean; Put Back keys them
+to the Box again, and they go when the entry leaves the Trash for good.
+
+The files are read entry by entry: an entry this build cannot read (a newer build wrote it, on another device) is
+kept as found and written back beside the others, never dropped. A file that is not JSON at all is copied to
+`<name>.unreadable.json` before anything is written over it. The app reads them all again on every reload, so a
+change another device made arrives without a restart.
+
+| File | Shape | What it is |
+|---|---|---|
+| `memory-views.json` | Box → `story`, `board`, `gallery`, `map` or `list` | The view a Box opens in. Shelves, the default, is an absent key. `board` is the Stack. A stored `graph` (the Graph moved to Connect) reads as the default. A key `kind:<Box>/<kind>` is the view of one kind of a Box's items opened from its shelf (`photos`, `people`, `places`, `dates`, `notes`, `links`, `voice`, `sketches`, `files`, `records`, `sheets`) |
+| `memory-thumbs.json` | Box → item id | The picture on a Box's cover |
+| `memory-stars.json` | Box → 1…5 | Stars on a Box or Smart Box |
+| `memory-reactions.json` | Box → array of emoji | Reactions on a Box. A Box is a path, not an item, so they cannot be relations |
+| `memory-films.json` | Box → array of item ids | The Box's film, in the order picked. Absent, the first six pictures by date play. An empty array: the film is taken off the Box's Story (Remove); the first six still play elsewhere |
+| `memory-stacks.json` | Box → array of item ids | A Box's Stack: its `sheet` items, in the order they are leafed through. Absent, the Stack is the automatic one, made each time and never saved |
+| `memory-decks.json` | Smart Box → Stack | A lens's Stack, which has no folder for Sheet files (a Box's lives in its Sheets since Design/Hypermedia.md). The Stack: `background` (`paper`, `cream`, `grey`, `black`) and `sheets`, each with `id`, `template` (`cover`, `one`, `two`, `three`, `four`, `words`, `end`, `board`, `hidden`), an optional `date`, and `cards`: `id`, `node` (an item id) or `text`, a template `slot` or a place on the 12 × 8 grid (`x`, `y`, `w`, `h`), an optional `shownAs` (`face`, `caption`: `none`, `title`, `date`, `title_and_date`; `frame`: `none`, `print`, `rounded`), and an optional `goesTo`, a `souvenance://` place a tap on the card opens |
+| `memory-boards.json` | Box → `{zoom, cards: {item id: {x, y, z}}}` | Where the cards of the older Board sit |
+| `relation-labels.json` | top-level Box, or `""` for Settings → array of `{id, emoji, label, type, hidden, inverse, domain, range, parent, value, unit, preset, required}` | The relation words the editor offers; a sub-Box uses its top-level Box's list. A Box's list holds its own rows in its own order; Settings' rows it lacks follow. `hidden` marks a row deleted in the Box, kept so the merge with Settings does not bring it back. A row without `type` is the person's own. A row is also the definition of the relations made from it (their `relation`): `inverse` is its word read backwards, `domain` and `range` the ids of the class items it joins, `parent` the id of the row it is a kind of. All four optional (Design/Ontology.md). A row with `value` is a **property row**, not a relation: `value` is `text`, `integer`, `number`, `date` or `yes_no` (another word still makes a property row, read as text), `domain` the class whose members have it, `unit` a word shown beside the number, `required` true when a member of `domain` should have it, `preset` the value a new member starts with (a template's answer, Design/Properties.md §5). It is never offered for a relation |
+| `reaction-emojis.json` | array of emoji | The reaction palette |
+| `smart-memories.json` | array of Smart Boxes | Each: `id`, `name`, `emoji`, `folder` (the Box it lives in), `matchAll`, `rules` (each with an `id`; `field`: `type`, `title`, `tag`, `note`, `created`, `memory`; `op`: `contains`, `not_contains`, `before`, `after`, `within_days`, `is_in`, `is_not_in`; `text`, `types`, `date`, `days`), an optional `interval` (`preset`: `calendar_year`, `school_year`, `custom`; `start` and `end` as `YYYY-MM-DD`, inclusive), and `note` |
+| `memory-ids.json` | package id → Box | Which Box a package was unpacked into, so that a newer package merges into it (§10) |
+| `example.json` | `{folder, nodeIDs, welcomeNodeID, installed, project}` | What the first launch installed ("Summer by the sea"; `project` is the Box "Apollo Moon flights" was unpacked into), so it is installed once and can be removed |
+| `index-<device>.json` | see §8 | Derived |
+
+The Stack, the film, the cover and the relation words are the person's work and should survive a
+move to another device. The view and the card layout are preferences. A first version on another
+platform may leave all of them alone: read none, write none, and never delete what is there.
+
+### Trash
+
+Deleting moves; nothing is removed for 30 days.
+
+- An item goes to `.boxes/trash/<item id>/`: its file, its sidecar, and `origin.json` =
+  `{"relativePath": "<where it was>", "trashed": <date>}`.
+- A Box goes to `.boxes/trash/folders/<name>/` with `.boxes/trash/folders/<name>.origin.json` =
+  `{"folder": "<where it was>", "trashed": <date>}` beside it.
+- Putting back uses the origin; if the name has been taken since, a free one.
+- An entry older than 30 days (its `trashed`, else the folder's date) may be removed for good.
+
+## 10. The package: a Box as one file
+
+`<Name>.mem` is a zip of one Box. It is how a Box is sent, backed up and handed to another
+platform.
+
+```
+Weekend in Zeeland.mem  (a zip)
+└── Weekend in Zeeland/            one top-level folder: the Box
+    ├── …files and sidecars…       sub-Boxes as sub-folders
+    ├── memory.json                {"id", "name", "exportedAt", "madeBy", "license"}
+    ├── relations.jsonl            the Box's relations, one per line, without "written"
+    ├── relation-labels.json       the Box's relation list: the rows with a word of their own (property rows
+    │                              and hidden rows among them), an array as in §9
+    ├── stack.json                 the Stack's order, an array of Sheet ids, when it has one;
+    │                              the Sheets themselves are among the files
+    └── film.json                  the film: an array of item ids, when one was made
+```
+
+- **`memory.json`**: `id` is the package's own id and stays the same every time the same Box is
+  exported; `name` is the Box's name; `exportedAt` a date; `madeBy` the sender's name, when they
+  signed it; `license` the terms on which others may reuse the Box, when the author chose them: a URL such as
+  `https://creativecommons.org/licenses/by/4.0/`, or a sentence. Optional, and absent in Boxes from before
+  2026-11-25; the RO-Crate export carries it on its root.
+- **`relations.jsonl`** holds the relations whose two ends are both in the Box. Reactions and
+  relations into other Boxes stay behind.
+- **`relation-labels.json`** is optional. Unpacked into a new Box it becomes that Box's own list; a Box that has
+  a list of its own keeps it.
+- **The zip** uses stored and deflate entries only: no zip64, no encryption. Entry names are UTF-8, and say so
+  (general purpose bit 11, `ZipReader.markNamesUTF8`); a reader takes them as UTF-8 also when the bit is not set,
+  as packages made before Build 68 and by the Finder do not set it.
+- **Making one** refuses a Box the unpacking below would refuse (rule 1: the sizes and the number of entries),
+  so what is sent can be opened.
+- A package also arrives as `.zip`, and as `.bin` when its bytes are a zip (some apps rename it).
+- `deck.json`, the Stack of packages from before Stacks were Sheet files, is skipped on unpacking.
+- `ro-crate-metadata.json` and `ro-crate-preview.html`, the export `souv` adds so a Box reads without the app
+  (its own repository, `souv`: `souv-cli-plan.md`), are derived and are skipped on unpacking, in a sub-Box too.
+- The Share Extension never unpacks a package: it puts it in `.boxes/waiting/`, and the app unpacks it whole.
+
+### Unpacking
+
+1. Refuse it when the archive is over 2 GiB, would unpack to over 2 GiB, has more than 10,000
+   entries, has an entry over 512 MiB (one entry is inflated in memory whole), or has an entry larger than 1 MiB
+   that expands more than 100 times (`ZipReader`). All of it is checked from the central directory before anything
+   is written. A package comes from outside and is not trusted. Entry names with `..` or `.` parts lose them.
+2. Ignore `__MACOSX/` and every entry whose name starts with `.` (a Mac adds `._<name>` entries).
+3. The single top-level folder is the Box. Without one, the Box is named by `memory.json`, else
+   by the file.
+4. A package id seen before, whose Box still exists, merges into that Box. Otherwise a new
+   top-level Box is made, named `<name>`, or `<name> - <madeBy>` when it is signed, so it seldom
+   collides with the receiver's own; a name still taken gets ` 1`, ` 2`, … and never merges into the Box that has
+   it. The app may refuse a new Box (the free limit).
+5. Each file becomes an item with its sidecar, in the same sub-folder. A file without a sidecar
+   gets an inferred one (§5).
+6. An item is skipped when a file with the same extension, size and bytes is already in the boxes. One whose id
+   is already in the Box being unpacked into is updated in place, file and sidecar, when the package's `modified`
+   is later than its own: a Box sent again updates its items, and never over a later change made here. A new item
+   keeps the package's `modified` (unpacking is not a change), so the sender's next change still reads as later. An
+   id that is in another Box is skipped. Unpacking the same package twice adds nothing.
+7. A received item's `actions` are kept only where they lead where the item itself leads: a
+   "call" that points at a web page, a custom link, and a website that is not `https` are
+   dropped. On an item that is not a `link`, the website of its `originalURL` is never the first action (the tap):
+   the item's default action is put before it.
+8. A relation is added when both its ends are in the Box it was unpacked into (just unpacked, or there already);
+   one that names items elsewhere in the boxes adds nothing. One that is there already under
+   the same id is replaced by the package's when the two differ, unless it was written here after the package's
+   `exportedAt`: a Box sent again updates its relations, and never over a later change made here. A relation from
+   a package is written with `written` = `exportedAt` (never later than now). One the receiver deleted stays
+   deleted (§6).
+9. The Stack is kept for the Box. The film and the relation list are kept unless the Box has its own already. A
+   received Box without a view of its own opens as its Story.
+
+When a sender strips locations, sidecars lose `place` (a place item keeps its own) and `at_place`
+relations are left out. Other platforms should offer the same.
+
+## 11. The fixtures
+
+`README.md` lists the files. In short:
+
+| In this repository | What |
+|---|---|
+| `boxes/` | A boxes folder: four mock Boxes and "Format corner cases" (129 items, 138 live relations in all) |
+| `mem/` | The four mock Boxes as packages |
+| `expected/index.json` | What the Swift core reads from `boxes/`: folders, items, relations, the results of fourteen searches, what it infers for the file without a sidecar, and the file whose sidecar it cannot read |
+| `expected/mem.json` | What unpacking each package into an empty folder gives |
+| `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package, made by `souv` (`souv-cli-plan.md` §6.3) |
+
+"Format corner cases" holds one case for each rule that is easy to get wrong:
+
+| Case | In the fixture | Must read as |
+|---|---|---|
+| A sparse sidecar | `Plain note.md`: only `id`, `type`, `title`, `created` | Every other field at its default |
+| A chosen date | `Café Zeezicht.md`: `dateChosen` | As written |
+| A date with fractions, in UTC | `Ferry timetable.md` | The same instant |
+| Members that do not decode | `Broken payload.md`: a `place` without `radiusM`, `stars` as a word, a `modified` that is not a date | Its id, title and tags as written; no `place`, no `stars`, `modified` equal to `created` |
+| A sidecar that is not JSON | `Torn sidecar.md`, its sidecar cut off in the middle | Not an item; listed as `unreadable`; the sidecar left as it is |
+| An unknown type | `Hologram.xyz`, `"type": "hologram"` | `file` |
+| An unknown action kind | `Departure board.png`, `"kind": "teleport"` | `custom` |
+| Every payload | The picture, recording, PDF, place and sketch | As written |
+| A borrowed face | `Harbour.place.json`: `picture` is the photo `Departure board.png`, with a crop | As written |
+| A Sheet | `Ferry times.sheet.json`, the Box's whole Stack in `.boxes/memory-stacks.json` | An item of type `sheet`, found by its title |
+| A Box id | `Format corner cases/.box.json` | The Box's `id`, never an item |
+| A sub-Box | `Inside/Nested note.md` | Folder `Format corner cases/Inside` |
+| A hidden file | `.hidden.md` | Not an item |
+| A file without a sidecar | `Loose note.txt` | Not in the index until inferred: a `note` titled "A heading becomes the title" |
+| An older version in another log | The 📍 relation, also in log b with an earlier `written` | The 📍 version |
+| A newer version in another log | "lunch after", in log b with a later `written` | The log b version |
+| Properties of each kind | `Crossings.csv`: a number, a whole number, a boolean, a day, and a list | The four as written; the list dropped |
+| A relation made from a row | "is the heart of": `relation`, `inverse`, and `properties` with a list among them | As written; the list dropped |
+| An "is a" | The `instance_of` relation of log a | As written |
+| A deletion in another log | The `is_source_for` relation of log a | Gone |
+| A reaction | 🔥 on the picture | A relation without `to` |
+| An own word, a rating, a qualifier | "is the way to", 4, at the Harbour | As written |
+| An unknown type and a rating of 9 | 🔮 | `related`, not rated |
+| A known and an unknown type together | The recording at the Harbour | `at_place` only |
+| A line that is not JSON | In log b | Skipped |
+| An end that does not exist | The relation to the zero id | Kept |
+| A relation into another Box | The picture → Mila | Kept; not in a package of either Box |
+| Version 1 lines | `graph.jsonl`: one `type`, no `types`, no `written`, a qualifier as one id | `types` of one, written at `created`, the qualifier as an array |
+| Accents and case in search | `CAFÉ`, `cafe` | One hit, none |
+
+What the fixtures do not hold: a package with `madeBy`, a Stack or a film (the Swift suite covers
+them in `MemoryPackageTests`), the files of §9 other than `memory-stacks.json` (so no property rows: the properties
+read as their JSON types), a `record`, the trash, and iCloud placeholders.
+
+## 12. Changing the format
+
+1. Decide it in a brief, not in code.
+2. Raise `boxesSchemaVersion` when a sidecar or a relation changes shape, and add the migration
+   where the old value is read.
+3. Change this document.
+4. Add the case to `Scripts/mock-format.py`, run it on `Fixtures/boxes`, and rewrite the record:
+   `UPDATE_FIXTURES=1 swift test --filter GoldenFixturesTests` in `Packages/BoxesCore`. Read the
+   difference in `Fixtures/expected` before committing it: it is the change, as every reader will
+   see it.
+5. Every other platform takes the new fixtures and passes them before it ships.
+
+A reader should always accept the version before its own. A writer should never write a newer
+shape than every reader in use understands.

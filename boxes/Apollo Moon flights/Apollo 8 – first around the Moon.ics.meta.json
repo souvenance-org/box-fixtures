@@ -1,0 +1,13 @@
+{
+  "circle": "all",
+  "created": "1968-12-21T12:41:00-05:00",
+  "id": "C6181C7B-2256-5D2A-98C4-797B81F902C3",
+  "modified": "1968-12-21T12:41:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Calendar",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 8 – first around the Moon",
+  "type": "event"
+}

@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1970-04-11T19:13:00-05:00",
+  "id": "3CC53F14-A65E-58D6-9C2D-EEA9B402DDCD",
+  "modified": "1970-04-11T19:13:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Calendar",
+  "stars": 4,
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 13 – a successful failure",
+  "type": "event"
+}

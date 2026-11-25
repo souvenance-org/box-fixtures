@@ -1,0 +1,22 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T10:30:00+01:00",
+  "face": "table",
+  "id": "BDA0E1AB-42C5-5758-AFBF-0AE890821F55",
+  "modified": "2026-03-01T10:30:00+01:00",
+  "properties": {
+    "Fare": 2.5,
+    "Ferries": 2,
+    "Running": true,
+    "Since": "1971-05-01",
+    "Stops": [
+      "Vlissingen",
+      "Breskens"
+    ]
+  },
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [],
+  "title": "Crossings",
+  "type": "data"
+}

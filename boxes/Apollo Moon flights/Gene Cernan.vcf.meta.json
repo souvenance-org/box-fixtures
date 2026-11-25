@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1934-03-14T12:00:00-05:00",
+  "id": "B693CC7A-6780-53F7-9E24-43AFFF13B029",
+  "modified": "1934-03-14T12:00:00-05:00",
+  "note": "Flew on 10 and 17; the last person to stand on the Moon.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Gene Cernan",
+  "type": "person"
+}

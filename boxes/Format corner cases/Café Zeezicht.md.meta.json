@@ -1,0 +1,15 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T13:00:00+01:00",
+  "dateChosen": true,
+  "id": "A647A6EE-2763-5642-A7ED-AD57B5FC7B68",
+  "modified": "2026-03-01T13:00:00+01:00",
+  "note": "Lunch by the water",
+  "schemaVersion": 2,
+  "sourceApp": "Notes",
+  "tags": [
+    "zeeland"
+  ],
+  "title": "Café Zeezicht",
+  "type": "note"
+}

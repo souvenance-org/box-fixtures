@@ -1,0 +1,21 @@
+{
+  "circle": "all",
+  "created": "2026-10-04T14:30:00+02:00",
+  "id": "DBC8FB2E-0A16-5272-AB2D-F98165CB0A07",
+  "media": {
+    "exifDate": "2026-10-04T14:30:00+02:00",
+    "gps": {
+      "lat": 52.2316,
+      "lng": 5.7121
+    },
+    "height": 1200,
+    "width": 1600
+  },
+  "modified": "2026-10-04T14:30:00+02:00",
+  "schemaVersion": 2,
+  "sourceApp": "Photos",
+  "stars": 5,
+  "tags": [],
+  "title": "The cake",
+  "type": "image"
+}

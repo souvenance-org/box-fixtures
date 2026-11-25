@@ -1,0 +1,20 @@
+{
+  "circle": "all",
+  "created": "2026-09-18T17:10:00+02:00",
+  "id": "7E5C9CC1-5A36-51DC-833E-312A8D4A9021",
+  "media": {
+    "exifDate": "2026-09-18T17:10:00+02:00",
+    "gps": {
+      "lat": 50.1817,
+      "lng": 5.5752
+    },
+    "height": 1200,
+    "width": 1600
+  },
+  "modified": "2026-09-18T17:10:00+02:00",
+  "schemaVersion": 2,
+  "sourceApp": "Photos",
+  "tags": [],
+  "title": "The cabin",
+  "type": "image"
+}

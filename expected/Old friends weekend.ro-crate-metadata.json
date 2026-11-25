@@ -1,0 +1,643 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "Box": "https://w3id.org/souvenance/ns#Box",
+      "Relation": "https://w3id.org/souvenance/ns#Relation",
+      "RelationWord": "https://w3id.org/souvenance/ns#RelationWord",
+      "ValueProperty": "https://w3id.org/souvenance/ns#ValueProperty",
+      "madeBy": "https://w3id.org/souvenance/ns#madeBy",
+      "formatVersion": "https://w3id.org/souvenance/ns#formatVersion",
+      "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
+      "itemType": "https://w3id.org/souvenance/ns#itemType",
+      "stars": "https://w3id.org/souvenance/ns#stars",
+      "radius": "https://w3id.org/souvenance/ns#radius",
+      "edgeType": "https://w3id.org/souvenance/ns#edgeType",
+      "inverseLabel": "https://w3id.org/souvenance/ns#inverseLabel",
+      "emoji": "https://w3id.org/souvenance/ns#emoji",
+      "valueType": "https://w3id.org/souvenance/ns#valueType",
+      "required": "https://w3id.org/souvenance/ns#required",
+      "preset": "https://w3id.org/souvenance/ns#preset",
+      "related": "https://w3id.org/souvenance/ns#related",
+      "atPlace": "https://w3id.org/souvenance/ns#atPlace",
+      "atEvent": "https://w3id.org/souvenance/ns#atEvent",
+      "containsPerson": "https://w3id.org/souvenance/ns#containsPerson",
+      "withPerson": "https://w3id.org/souvenance/ns#withPerson",
+      "isSourceFor": "https://w3id.org/souvenance/ns#isSourceFor",
+      "parentOf": "https://w3id.org/souvenance/ns#parentOf",
+      "from": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "word": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
+      "to": "http://www.w3.org/1999/02/22-rdf-syntax-ns#object",
+      "uuid": "urn:uuid:"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": [
+        "Dataset",
+        "Box"
+      ],
+      "identifier": "urn:uuid:72b5a8ed-beee-502b-a365-50f0dd18fbe7",
+      "name": "Old friends weekend",
+      "description": "A Souvenance Box with 11 items and 11 relations.",
+      "datePublished": "2026-11-11T09:02:25Z",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "formatVersion": 2,
+      "contentDigest": "sha256:e2c7acfe8fb2357b38f14aa0e241d5a886c248abb3a176f7e4deb5204c4d0327",
+      "hasPart": [
+        {
+          "@id": "Board%20games%20night.jpg"
+        },
+        {
+          "@id": "Fatima.vcf"
+        },
+        {
+          "@id": "Group%20photo%20at%20the%20lake.jpg"
+        },
+        {
+          "@id": "Joost%20still%20can't%20light%20a%20fire.md"
+        },
+        {
+          "@id": "Joost.vcf"
+        },
+        {
+          "@id": "Mila.vcf"
+        },
+        {
+          "@id": "Reunion%20weekend.ics"
+        },
+        {
+          "@id": "The%20cabin.jpg"
+        },
+        {
+          "@id": "Twenty%20years%20since%20school.md"
+        },
+        {
+          "@id": "Who%20won%20Catan.md"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#Box",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Box",
+      "rdfs:comment": "A Souvenance Box: items, the relations between them, and the words and properties its author defined.",
+      "rdfs:subClassOf": {
+        "@id": "http://schema.org/Dataset"
+      }
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#Relation",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Relation",
+      "rdfs:comment": "One relation between two items. It has its own id and date, and may carry a note and property values.",
+      "rdfs:subClassOf": {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
+      }
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#RelationWord",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RelationWord",
+      "rdfs:comment": "A word a Box defines to name a kind of relation, such as \"orbits\".",
+      "rdfs:subClassOf": {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      }
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#ValueProperty",
+      "@type": "rdfs:Class",
+      "rdfs:label": "ValueProperty",
+      "rdfs:comment": "A typed value that members of a class, or relations made with a word, can carry, such as \"Diameter\" in km.",
+      "rdfs:subClassOf": {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      }
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#atEvent",
+      "@type": "rdf:Property",
+      "rdfs:label": "atEvent",
+      "rdfs:comment": "is part of (an event)"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#atPlace",
+      "@type": "rdf:Property",
+      "rdfs:label": "atPlace",
+      "rdfs:comment": "is at (a place)"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#containsPerson",
+      "@type": "rdf:Property",
+      "rdfs:label": "containsPerson",
+      "rdfs:comment": "shows (a person)"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#contentDigest",
+      "@type": "rdf:Property",
+      "rdfs:label": "contentDigest",
+      "rdfs:comment": "A digest of the Box files the export was made from, so a tool can tell when the export is out of date."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#edgeType",
+      "@type": "rdf:Property",
+      "rdfs:label": "edgeType",
+      "rdfs:comment": "The relation's type or types exactly as the Box stores them"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#emoji",
+      "@type": "rdf:Property",
+      "rdfs:label": "emoji",
+      "rdfs:comment": "The emoji shown with the word."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#formatVersion",
+      "@type": "rdf:Property",
+      "rdfs:label": "formatVersion",
+      "rdfs:comment": "The highest `schemaVersion` found in the Box's sidecars and relations."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#inverseLabel",
+      "@type": "rdf:Property",
+      "rdfs:label": "inverseLabel",
+      "rdfs:comment": "How the relation reads from the other end"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#isSourceFor",
+      "@type": "rdf:Property",
+      "rdfs:label": "isSourceFor",
+      "rdfs:comment": "is a source for"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#itemType",
+      "@type": "rdf:Property",
+      "rdfs:label": "itemType",
+      "rdfs:comment": "The item's type exactly as the Box stores it"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#madeBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "madeBy",
+      "rdfs:comment": "Who made the Box (`madeBy` in `memory.json`)."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#parentOf",
+      "@type": "rdf:Property",
+      "rdfs:label": "parentOf",
+      "rdfs:comment": "is a parent of"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#preset",
+      "@type": "rdf:Property",
+      "rdfs:label": "preset",
+      "rdfs:comment": "The value a new member starts with."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#radius",
+      "@type": "rdf:Property",
+      "rdfs:label": "radius",
+      "rdfs:comment": "How far a place reaches around its coordinates."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#related",
+      "@type": "rdf:Property",
+      "rdfs:label": "related",
+      "rdfs:comment": "is related to"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#required",
+      "@type": "rdf:Property",
+      "rdfs:label": "required",
+      "rdfs:comment": "Every member of the domain class must have a value."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#stars",
+      "@type": "rdf:Property",
+      "rdfs:label": "stars",
+      "rdfs:comment": "The author's rating of the item."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#valueType",
+      "@type": "rdf:Property",
+      "rdfs:label": "valueType",
+      "rdfs:comment": "One of `text`, `integer`, `number`, `date`, `yes_no`."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#withPerson",
+      "@type": "rdf:Property",
+      "rdfs:label": "withPerson",
+      "rdfs:comment": "with (a person)"
+    },
+    {
+      "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2",
+      "@type": "Event",
+      "itemType": "event",
+      "name": "Reunion weekend",
+      "dateCreated": "2026-09-18T16:00:00+02:00",
+      "dateModified": "2026-09-18T16:00:00+02:00",
+      "startDate": "2026-09-18T16:00:00",
+      "endDate": "2026-09-20T15:00:00"
+    },
+    {
+      "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b",
+      "@type": "Person",
+      "itemType": "person",
+      "name": "Joost",
+      "dateCreated": "2026-09-10T20:01:00+02:00",
+      "dateModified": "2026-09-10T20:01:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611",
+      "@type": "ImageObject",
+      "itemType": "image",
+      "name": "Board games night",
+      "dateCreated": "2026-09-18T22:30:00+02:00",
+      "dateModified": "2026-09-18T22:30:00+02:00",
+      "width": 1600,
+      "height": 1200,
+      "containsPerson": [
+        {
+          "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+        },
+        {
+          "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c"
+        }
+      ],
+      "atEvent": {
+        "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2"
+      }
+    },
+    {
+      "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c",
+      "@type": "Person",
+      "itemType": "person",
+      "name": "Fatima",
+      "dateCreated": "2026-09-10T20:02:00+02:00",
+      "dateModified": "2026-09-10T20:02:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:65d7cc28-5e10-5e84-bb2c-d938fa1969c0",
+      "@type": "NoteDigitalDocument",
+      "itemType": "note",
+      "name": "Twenty years since school",
+      "dateCreated": "2026-09-18T16:20:00+02:00",
+      "dateModified": "2026-09-18T16:20:00+02:00",
+      "withPerson": {
+        "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e"
+      }
+    },
+    {
+      "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6",
+      "@type": "ImageObject",
+      "itemType": "image",
+      "name": "Group photo at the lake",
+      "dateCreated": "2026-09-19T11:45:00+02:00",
+      "dateModified": "2026-09-19T11:45:00+02:00",
+      "stars": 4,
+      "width": 1600,
+      "height": 1200,
+      "containsPerson": [
+        {
+          "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e"
+        },
+        {
+          "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+        },
+        {
+          "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c"
+        }
+      ],
+      "atPlace": {
+        "@id": "urn:uuid:7a9524e2-b2f6-5e92-8f76-295e2f37c082"
+      }
+    },
+    {
+      "@id": "urn:uuid:7a9524e2-b2f6-5e92-8f76-295e2f37c082",
+      "@type": "Place",
+      "itemType": "place",
+      "name": "Cabin near La Roche",
+      "dateCreated": "2026-09-12T09:30:00+02:00",
+      "dateModified": "2026-09-12T09:30:00+02:00",
+      "geo": {
+        "@id": "#geo-7a9524e2-b2f6-5e92-8f76-295e2f37c082"
+      },
+      "radius": 150
+    },
+    {
+      "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021",
+      "@type": "ImageObject",
+      "itemType": "image",
+      "name": "The cabin",
+      "dateCreated": "2026-09-18T17:10:00+02:00",
+      "dateModified": "2026-09-18T17:10:00+02:00",
+      "width": 1600,
+      "height": 1200,
+      "atPlace": {
+        "@id": "urn:uuid:7a9524e2-b2f6-5e92-8f76-295e2f37c082"
+      },
+      "atEvent": {
+        "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2"
+      }
+    },
+    {
+      "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e",
+      "@type": "Person",
+      "itemType": "person",
+      "name": "Mila",
+      "dateCreated": "2026-09-10T20:00:00+02:00",
+      "dateModified": "2026-09-10T20:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:b8ed4ed9-d2d3-5baf-9531-2fdf3f4ac588",
+      "@type": "NoteDigitalDocument",
+      "itemType": "note",
+      "name": "Joost still can't light a fire",
+      "dateCreated": "2026-09-18T19:05:00+02:00",
+      "dateModified": "2026-09-18T19:05:00+02:00",
+      "withPerson": {
+        "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+      }
+    },
+    {
+      "@id": "urn:uuid:e6f3c1cf-ee28-5bc7-86b1-a8993525fd64",
+      "@type": "NoteDigitalDocument",
+      "itemType": "note",
+      "name": "Who won Catan",
+      "dateCreated": "2026-09-18T22:50:00+02:00",
+      "dateModified": "2026-09-18T22:50:00+02:00"
+    },
+    {
+      "@id": "#geo-7a9524e2-b2f6-5e92-8f76-295e2f37c082",
+      "@type": "GeoCoordinates",
+      "latitude": 50.1817,
+      "longitude": 5.5752
+    },
+    {
+      "@id": "urn:uuid:00628ce5-a2ee-545f-b25a-84a754e75b07",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#atEvent"
+      },
+      "to": {
+        "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2"
+      },
+      "edgeType": "at_event",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:047f3fdd-b48e-5a37-b318-89c20f9d9d32",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:65d7cc28-5e10-5e84-bb2c-d938fa1969c0"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#withPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e"
+      },
+      "edgeType": "with_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:066c6f81-ef8d-54b5-b6a4-ff39ca47af68",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#atPlace"
+      },
+      "to": {
+        "@id": "urn:uuid:7a9524e2-b2f6-5e92-8f76-295e2f37c082"
+      },
+      "edgeType": "at_place",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:4f4d620e-1e10-56c6-856c-957ca4310f02",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#atPlace"
+      },
+      "to": {
+        "@id": "urn:uuid:7a9524e2-b2f6-5e92-8f76-295e2f37c082"
+      },
+      "edgeType": "at_place",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:81b7b4ea-b7ca-5559-986f-072f9192b159",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#containsPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+      },
+      "edgeType": "contains_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:853ba58c-a117-58b5-b8a9-7b7ed3226456",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#containsPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e"
+      },
+      "edgeType": "contains_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:ac622c1f-1bc5-5ba4-8b77-9c0bb9a742da",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#atEvent"
+      },
+      "to": {
+        "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2"
+      },
+      "edgeType": "at_event",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:c2e858d4-b26e-56ed-a315-b75e89307c6f",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:b8ed4ed9-d2d3-5baf-9531-2fdf3f4ac588"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#withPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+      },
+      "edgeType": "with_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:c5d66b0a-16ad-5113-a835-c50e49f5aa27",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#containsPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c"
+      },
+      "edgeType": "contains_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:cb05a575-18db-5125-aab1-dd70b7a97bc6",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#containsPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+      },
+      "edgeType": "contains_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "urn:uuid:ea147aa1-f9dd-5914-b713-67393c569141",
+      "@type": "Relation",
+      "from": {
+        "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
+      },
+      "word": {
+        "@id": "https://w3id.org/souvenance/ns#containsPerson"
+      },
+      "to": {
+        "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c"
+      },
+      "edgeType": "contains_person",
+      "dateCreated": "2026-10-05T10:00:00+02:00"
+    },
+    {
+      "@id": "Board%20games%20night.jpg",
+      "@type": "File",
+      "name": "Board games night.jpg",
+      "encodingFormat": "image/jpeg",
+      "about": {
+        "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
+      }
+    },
+    {
+      "@id": "Fatima.vcf",
+      "@type": "File",
+      "name": "Fatima.vcf",
+      "encodingFormat": "text/vcard",
+      "about": {
+        "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c"
+      }
+    },
+    {
+      "@id": "Group%20photo%20at%20the%20lake.jpg",
+      "@type": "File",
+      "name": "Group photo at the lake.jpg",
+      "encodingFormat": "image/jpeg",
+      "about": {
+        "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
+      }
+    },
+    {
+      "@id": "Joost%20still%20can't%20light%20a%20fire.md",
+      "@type": "File",
+      "name": "Joost still can't light a fire.md",
+      "encodingFormat": "text/markdown",
+      "about": {
+        "@id": "urn:uuid:b8ed4ed9-d2d3-5baf-9531-2fdf3f4ac588"
+      }
+    },
+    {
+      "@id": "Joost.vcf",
+      "@type": "File",
+      "name": "Joost.vcf",
+      "encodingFormat": "text/vcard",
+      "about": {
+        "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+      }
+    },
+    {
+      "@id": "Mila.vcf",
+      "@type": "File",
+      "name": "Mila.vcf",
+      "encodingFormat": "text/vcard",
+      "about": {
+        "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e"
+      }
+    },
+    {
+      "@id": "Reunion%20weekend.ics",
+      "@type": "File",
+      "name": "Reunion weekend.ics",
+      "encodingFormat": "text/calendar",
+      "about": {
+        "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2"
+      }
+    },
+    {
+      "@id": "The%20cabin.jpg",
+      "@type": "File",
+      "name": "The cabin.jpg",
+      "encodingFormat": "image/jpeg",
+      "about": {
+        "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021"
+      }
+    },
+    {
+      "@id": "Twenty%20years%20since%20school.md",
+      "@type": "File",
+      "name": "Twenty years since school.md",
+      "encodingFormat": "text/markdown",
+      "about": {
+        "@id": "urn:uuid:65d7cc28-5e10-5e84-bb2c-d938fa1969c0"
+      }
+    },
+    {
+      "@id": "Who%20won%20Catan.md",
+      "@type": "File",
+      "name": "Who won Catan.md",
+      "encodingFormat": "text/markdown",
+      "about": {
+        "@id": "urn:uuid:e6f3c1cf-ee28-5bc7-86b1-a8993525fd64"
+      }
+    }
+  ]
+}

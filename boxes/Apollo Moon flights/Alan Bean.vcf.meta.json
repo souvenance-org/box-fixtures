@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1932-03-15T12:00:00-05:00",
+  "id": "6E8DD18E-E4CD-57F7-9AB1-2E313E14E29F",
+  "modified": "1932-03-15T12:00:00-05:00",
+  "note": "Fourth person on the Moon; later a painter of what he saw.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Alan Bean",
+  "type": "person"
+}

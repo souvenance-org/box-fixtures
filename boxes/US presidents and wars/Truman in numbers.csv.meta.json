@@ -1,0 +1,12 @@
+{
+  "circle": "all",
+  "created": "1953-12-31T12:00:00-05:00",
+  "id": "503A16FB-C646-5878-A56D-C13333E5FB6C",
+  "modified": "1953-12-31T12:00:00-05:00",
+  "note": "Rounded and approximate: population from the Census Bureau, nominal GDP from BEA (MeasuringWorth before 1929), federal debt at fiscal year end from the Treasury. Check them before use.",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [],
+  "title": "Truman in numbers",
+  "type": "data"
+}

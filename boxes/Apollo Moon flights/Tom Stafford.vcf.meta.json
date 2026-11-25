@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1930-09-17T12:00:00-05:00",
+  "id": "1A1BEEA1-4A2D-53D1-9865-6BC5E99E9CDB",
+  "modified": "1930-09-17T12:00:00-05:00",
+  "note": "Commander of Apollo 10, the dress rehearsal.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Tom Stafford",
+  "type": "person"
+}

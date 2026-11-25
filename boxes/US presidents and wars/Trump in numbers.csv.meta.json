@@ -1,0 +1,12 @@
+{
+  "circle": "all",
+  "created": "2021-12-31T12:00:00-05:00",
+  "id": "349F331B-6331-5859-8AA9-517F50A86641",
+  "modified": "2021-12-31T12:00:00-05:00",
+  "note": "Rounded and approximate: population from the Census Bureau, nominal GDP from BEA (MeasuringWorth before 1929), federal debt at fiscal year end from the Treasury. Check them before use.",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [],
+  "title": "Trump in numbers",
+  "type": "data"
+}

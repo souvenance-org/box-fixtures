@@ -1,0 +1,15 @@
+{
+  "circle": "all",
+  "created": "1930-08-05T12:00:00-05:00",
+  "id": "B68DBCD2-0C88-5CF1-93B3-EA34FC1BD1A0",
+  "modified": "1930-08-05T12:00:00-05:00",
+  "note": "First person on the Moon, 20 July 1969.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "stars": 5,
+  "tags": [
+    "apollo"
+  ],
+  "title": "Neil Armstrong",
+  "type": "person"
+}

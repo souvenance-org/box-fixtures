@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1923-11-18T12:00:00-05:00",
+  "id": "641017FC-9C6E-5B42-9417-4C71DB06803D",
+  "modified": "1923-11-18T12:00:00-05:00",
+  "note": "First American in space (1961); walked on the Moon on Apollo 14.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Alan Shepard",
+  "type": "person"
+}

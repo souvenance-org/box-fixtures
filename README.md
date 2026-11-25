@@ -1,0 +1,63 @@
+# Fixtures
+
+A boxes folder, four packages, and what the Swift core reads from them. They are the first tests
+of any other reader of the format (`Format.md`): read the same files, get the same record.
+
+| Path | What |
+|---|---|
+| `boxes/` | A boxes folder as it lies on a device: five Boxes and `.boxes/` with six relation logs |
+| `boxes/Old friends weekend`, `Grandma's 90th` | People, places, events, notes and painted pictures; Mila is in both. From `Scripts/mock-friends.py` |
+| `boxes/US presidents and wars` | Fourteen presidents, parties, wars, a table each. From `Scripts/mock-presidents.py` |
+| `boxes/Apollo Moon flights` | Nine flights, 24 astronauts, places, a table a flight. From `Scripts/mock-apollo.py` |
+| `boxes/Format corner cases` | One case for each rule that is easy to get wrong; the table is in `Format.md` §11. From `Scripts/mock-format.py` |
+| `mem/*.mem` | The four mock Boxes as packages, made by `Scripts/make-mem.py`, licensed CC BY 4.0 in `memory.json` |
+| `expected/index.json` | Read from `boxes/`: `folders`, `nodes` (newest first), `edges` (oldest first), `search` (query → item ids, newest first), `inferred` (the file without a sidecar → type and title), `unreadable` (the file whose sidecar cannot be read) |
+| `expected/mem.json` | Each package unpacked into an empty boxes folder: the Box it made, its items by path, the ids of its relations in file order |
+| `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package (`souv-cli-plan.md` §6.3), as `souv` makes it; the app's exporter must give the same after parsing |
+
+## Using them from another platform
+
+1. Copy this folder into the port's repository.
+2. Point the port's core at a **copy** of `boxes/` (a reader may write an index cache or create
+   `Inbox`) and compare what it reads with `expected/index.json`.
+3. Unpack each file of `mem/` into an empty folder and compare with `expected/mem.json`.
+4. Compare as values, not as text. Dates in the record are UTC; in the fixtures they carry
+   offsets. Numbers such as `1` and `1.0` are the same.
+
+Things to know before the first comparison:
+
+- `folders` contains `Inbox`: opening a boxes folder makes it.
+- `nodes` are `{meta, relativePath}`; `meta` is the sidecar as read, with every default filled
+  in and absent fields left out.
+- The file without a sidecar, the file with the torn sidecar and the hidden file are not in
+  `nodes`. A reader must leave the torn sidecar byte for byte as it is.
+- The packages carry `._<name>` entries, as zips made on a Mac do. They are not items. Their entry names are UTF-8
+  without the zip's UTF-8 flag, as packages from before Build 68 have them. Re-packing with `make-mem.py` today
+  makes neither: the license (2026-11-25) was put into each `memory.json` in place, every other entry as it was.
+- In "Format corner cases" the `.m4a` and the `.pdf` are not real media, and both pictures are
+  2 × 2 pixels. They test reading, not playing.
+
+## Changing them
+
+Never by hand. The Boxes come from the scripts above, which give the same bytes every time
+except for the painted pictures and the two events' ids in `mock-friends.py`. The record comes from
+the core:
+
+```bash
+python3 Scripts/mock-format.py Fixtures/boxes
+```
+
+```bash
+cd Packages/BoxesCore && UPDATE_FIXTURES=1 swift test --filter GoldenFixturesTests
+```
+
+The exports come from `souv`, cloned next to this repository:
+
+```bash
+cd souv && UPDATE_FIXTURES=1 python3 -m unittest tests.test_souv.SouvTests.test_exports_are_as_expected
+```
+
+Compare an export with `python3 souv/tools/compare_jsonld.py a.json b.json`.
+
+Then read the difference in `expected/` before committing it. `GoldenFixturesTests` runs with
+the rest of the core tests and fails when the core reads these files differently.

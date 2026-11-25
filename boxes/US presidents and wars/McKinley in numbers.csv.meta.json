@@ -1,0 +1,12 @@
+{
+  "circle": "all",
+  "created": "1901-12-31T12:00:00-05:00",
+  "id": "4A9F4FE5-89CC-5EF0-A866-36D877902FAE",
+  "modified": "1901-12-31T12:00:00-05:00",
+  "note": "Rounded and approximate: population from the Census Bureau, nominal GDP from BEA (MeasuringWorth before 1929), federal debt at fiscal year end from the Treasury. Check them before use.",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [],
+  "title": "McKinley in numbers",
+  "type": "data"
+}

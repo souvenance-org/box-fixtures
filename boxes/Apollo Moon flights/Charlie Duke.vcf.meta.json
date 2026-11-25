@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1935-10-03T12:00:00-05:00",
+  "id": "1EFBC097-7977-58FC-AB9B-C7B979BCF0B6",
+  "modified": "1935-10-03T12:00:00-05:00",
+  "note": "Youngest person to walk on the Moon, on Apollo 16.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Charlie Duke",
+  "type": "person"
+}

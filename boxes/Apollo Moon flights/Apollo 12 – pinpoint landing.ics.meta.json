@@ -1,0 +1,13 @@
+{
+  "circle": "all",
+  "created": "1969-11-14T16:22:00-05:00",
+  "id": "D9F00FB8-C73D-5268-9D75-0BCE3FBA07D9",
+  "modified": "1969-11-14T16:22:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Calendar",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 12 – pinpoint landing",
+  "type": "event"
+}

@@ -1,0 +1,13 @@
+{
+  "circle": "all",
+  "created": "1972-12-19T12:00:00-05:00",
+  "id": "BA197371-28FF-53E8-ACEB-3F0C46A3CB54",
+  "modified": "1972-12-19T12:00:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 17 in numbers",
+  "type": "data"
+}

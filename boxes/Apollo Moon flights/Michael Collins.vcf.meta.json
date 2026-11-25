@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1930-10-31T12:00:00-05:00",
+  "id": "0F3F7754-D5F3-552D-B7D6-2808F6A4D564",
+  "modified": "1930-10-31T12:00:00-05:00",
+  "note": "Orbited alone in Columbia while Eagle was on the surface.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Michael Collins",
+  "type": "person"
+}

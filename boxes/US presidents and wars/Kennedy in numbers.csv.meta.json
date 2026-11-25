@@ -1,0 +1,12 @@
+{
+  "circle": "all",
+  "created": "1963-12-31T12:00:00-05:00",
+  "id": "ED63D491-666F-5C43-A0CE-78779A4A9444",
+  "modified": "1963-12-31T12:00:00-05:00",
+  "note": "Rounded and approximate: population from the Census Bureau, nominal GDP from BEA (MeasuringWorth before 1929), federal debt at fiscal year end from the Treasury. Check them before use.",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [],
+  "title": "Kennedy in numbers",
+  "type": "data"
+}

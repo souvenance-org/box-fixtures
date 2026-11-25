@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1930-01-20T12:00:00-05:00",
+  "id": "75320BC7-4302-57F2-9964-DDFEFE6AC348",
+  "modified": "1930-01-20T12:00:00-05:00",
+  "note": "Second person on the Moon; lunar module pilot of Apollo 11.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Buzz Aldrin",
+  "type": "person"
+}

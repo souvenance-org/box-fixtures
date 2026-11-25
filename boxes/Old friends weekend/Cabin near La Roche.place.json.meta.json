@@ -1,0 +1,17 @@
+{
+  "circle": "all",
+  "created": "2026-09-12T09:30:00+02:00",
+  "id": "7A9524E2-B2F6-5E92-8F76-295E2F37C082",
+  "modified": "2026-09-12T09:30:00+02:00",
+  "place": {
+    "lat": 50.1817,
+    "lng": 5.5752,
+    "name": "Cabin near La Roche",
+    "radiusM": 150
+  },
+  "schemaVersion": 2,
+  "sourceApp": "Maps",
+  "tags": [],
+  "title": "Cabin near La Roche",
+  "type": "place"
+}

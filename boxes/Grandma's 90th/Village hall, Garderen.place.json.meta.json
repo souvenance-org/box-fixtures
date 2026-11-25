@@ -1,0 +1,17 @@
+{
+  "circle": "all",
+  "created": "2026-10-02T10:00:00+02:00",
+  "id": "05ABC64F-350A-5DB7-8F32-5862DF114F2D",
+  "modified": "2026-10-02T10:00:00+02:00",
+  "place": {
+    "lat": 52.2316,
+    "lng": 5.7121,
+    "name": "Village hall, Garderen",
+    "radiusM": 150
+  },
+  "schemaVersion": 2,
+  "sourceApp": "Maps",
+  "tags": [],
+  "title": "Village hall, Garderen",
+  "type": "place"
+}

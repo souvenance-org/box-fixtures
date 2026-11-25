@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1928-03-14T12:00:00-05:00",
+  "id": "64946711-3FEA-5255-94C0-862B49CA9F17",
+  "modified": "1928-03-14T12:00:00-05:00",
+  "note": "Commander of Apollo 8, the first flight to leave Earth orbit.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Frank Borman",
+  "type": "person"
+}

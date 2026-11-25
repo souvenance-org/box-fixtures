@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1928-03-25T12:00:00-05:00",
+  "id": "DD607AC1-5AC0-5CC6-8590-1EC6AB24E2AF",
+  "modified": "1928-03-25T12:00:00-05:00",
+  "note": "Flew to the Moon twice, on 8 and 13, and never landed.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Jim Lovell",
+  "type": "person"
+}

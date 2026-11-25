@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1933-11-14T12:00:00-05:00",
+  "id": "B897AE45-DE99-5F89-B6B2-B4148F7676FA",
+  "modified": "1933-11-14T12:00:00-05:00",
+  "note": "Lunar module pilot of Apollo 13; the landing he trained for never came.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Fred Haise",
+  "type": "person"
+}

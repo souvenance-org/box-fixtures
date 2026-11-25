@@ -1,0 +1,21 @@
+{
+  "circle": "all",
+  "created": "2026-09-19T11:45:00+02:00",
+  "id": "7799AF90-A651-558B-ABB1-C0EA50DBB6F6",
+  "media": {
+    "exifDate": "2026-09-19T11:45:00+02:00",
+    "gps": {
+      "lat": 50.1857,
+      "lng": 5.5752
+    },
+    "height": 1200,
+    "width": 1600
+  },
+  "modified": "2026-09-19T11:45:00+02:00",
+  "schemaVersion": 2,
+  "sourceApp": "Photos",
+  "stars": 4,
+  "tags": [],
+  "title": "Group photo at the lake",
+  "type": "image"
+}

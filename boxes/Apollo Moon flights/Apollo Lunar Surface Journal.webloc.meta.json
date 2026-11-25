@@ -1,0 +1,15 @@
+{
+  "circle": "all",
+  "created": "2025-01-20T12:00:00-05:00",
+  "id": "2AE4CC98-CD24-5D96-8835-FFC630BE1121",
+  "modified": "2025-01-20T12:00:00-05:00",
+  "note": "Every word spoken on the Moon, annotated.",
+  "originalURL": "https://www.nasa.gov/history/alsj/",
+  "schemaVersion": 2,
+  "sourceApp": "Safari",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo Lunar Surface Journal",
+  "type": "link"
+}

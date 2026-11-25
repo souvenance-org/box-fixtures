@@ -1,0 +1,18 @@
+{
+  "audio": {
+    "durationSec": 42,
+    "transcript": "Seagulls over the ferry terminal",
+    "transcriptLang": "en"
+  },
+  "circle": "all",
+  "created": "2026-03-01T10:20:00+01:00",
+  "dateAssumed": true,
+  "face": "player",
+  "id": "F4E3DF3F-544D-5EE9-BEC4-C64DF84A5646",
+  "modified": "2026-03-01T10:20:00+01:00",
+  "schemaVersion": 2,
+  "sourceApp": "Voice Memos",
+  "tags": [],
+  "title": "Harbour sounds",
+  "type": "voice_memo"
+}

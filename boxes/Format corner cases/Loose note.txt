@@ -1,0 +1,3 @@
+# A heading becomes the title
+
+No sidecar: the reader infers one.

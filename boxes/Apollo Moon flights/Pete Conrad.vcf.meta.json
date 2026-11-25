@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1930-06-02T12:00:00-05:00",
+  "id": "32201B58-C30A-5B5C-A14B-F779F327F2EF",
+  "modified": "1930-06-02T12:00:00-05:00",
+  "note": "Commander of Apollo 12; landed next to Surveyor 3.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Pete Conrad",
+  "type": "person"
+}

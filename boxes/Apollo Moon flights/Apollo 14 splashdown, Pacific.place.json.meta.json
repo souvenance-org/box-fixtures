@@ -1,0 +1,19 @@
+{
+  "circle": "all",
+  "created": "1968-12-21T12:00:00-05:00",
+  "id": "CC730776-14C1-56FA-9E4B-15638FB81477",
+  "modified": "1968-12-21T12:00:00-05:00",
+  "place": {
+    "lat": -27.02,
+    "lng": -172.67,
+    "name": "Apollo 14 splashdown, Pacific",
+    "radiusM": 5000
+  },
+  "schemaVersion": 2,
+  "sourceApp": "Maps",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 14 splashdown, Pacific",
+  "type": "place"
+}

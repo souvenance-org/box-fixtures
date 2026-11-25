@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1932-02-07T12:00:00-05:00",
+  "id": "B17EA38A-6404-52AD-906D-CA63EAF4FF45",
+  "modified": "1932-02-07T12:00:00-05:00",
+  "note": "Did the first deep-space walk, on the way home from the Moon.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Al Worden",
+  "type": "person"
+}

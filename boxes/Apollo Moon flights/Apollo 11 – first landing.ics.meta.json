@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1969-07-16T13:32:00-05:00",
+  "id": "6F236168-C03E-57CC-8BD8-53B6721EEC7D",
+  "modified": "1969-07-16T13:32:00-05:00",
+  "schemaVersion": 2,
+  "sourceApp": "Calendar",
+  "stars": 5,
+  "tags": [
+    "apollo"
+  ],
+  "title": "Apollo 11 – first landing",
+  "type": "event"
+}

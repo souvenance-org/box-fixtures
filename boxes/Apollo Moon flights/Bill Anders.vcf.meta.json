@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1933-10-17T12:00:00-05:00",
+  "id": "07A70F1C-3C0B-5B9D-A305-472E2202634D",
+  "modified": "1933-10-17T12:00:00-05:00",
+  "note": "Took the Earthrise photograph on Apollo 8.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Bill Anders",
+  "type": "person"
+}

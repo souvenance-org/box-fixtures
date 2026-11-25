@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1929-10-05T12:00:00-05:00",
+  "id": "9B53AB15-1557-514F-881B-C88D018F8DAB",
+  "modified": "1929-10-05T12:00:00-05:00",
+  "note": "Command module pilot of Apollo 12.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Dick Gordon",
+  "type": "person"
+}

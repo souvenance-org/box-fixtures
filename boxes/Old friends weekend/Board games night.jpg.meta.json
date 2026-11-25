@@ -1,0 +1,20 @@
+{
+  "circle": "all",
+  "created": "2026-09-18T22:30:00+02:00",
+  "id": "5BEBA793-7AC4-5A6E-931D-309C37A7F611",
+  "media": {
+    "exifDate": "2026-09-18T22:30:00+02:00",
+    "gps": {
+      "lat": 50.1817,
+      "lng": 5.5752
+    },
+    "height": 1200,
+    "width": 1600
+  },
+  "modified": "2026-09-18T22:30:00+02:00",
+  "schemaVersion": 2,
+  "sourceApp": "Photos",
+  "tags": [],
+  "title": "Board games night",
+  "type": "image"
+}

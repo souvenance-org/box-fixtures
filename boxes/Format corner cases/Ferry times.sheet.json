@@ -1,0 +1,16 @@
+{
+  "id": "039328A3-31A2-579D-934A-796F9152E41E",
+  "template": "words",
+  "cards": [
+    {
+      "id": "49DF2677-BF23-5902-AB89-96049DC9E392",
+      "text": "<p>Ferry times</p>",
+      "slot": "title"
+    },
+    {
+      "id": "D75329A0-96C6-5045-8743-68C47535C0D5",
+      "text": "<p>Vlissingen 10:15, Breskens 10:40</p>",
+      "slot": "body"
+    }
+  ]
+}

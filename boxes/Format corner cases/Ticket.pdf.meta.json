@@ -1,0 +1,16 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T10:05:00+01:00",
+  "document": {
+    "abstract": "Return ticket",
+    "author": "Westerschelde Ferry",
+    "pages": 2
+  },
+  "id": "6D86952D-9EF5-5CD1-93E6-280000A2B38A",
+  "modified": "2026-03-01T10:05:00+01:00",
+  "schemaVersion": 2,
+  "sourceApp": "Files",
+  "tags": [],
+  "title": "Ticket",
+  "type": "pdf"
+}

@@ -1,0 +1,15 @@
+{
+  "created": "2026-03-01T15:00:00+01:00",
+  "id": "66BF7913-47EB-5A23-A09D-9E8F54BA6C56",
+  "modified": "yesterday",
+  "place": {
+    "lat": 51.4425,
+    "lng": 3.5967
+  },
+  "stars": "three",
+  "tags": [
+    "kept"
+  ],
+  "title": "Broken payload",
+  "type": "note"
+}

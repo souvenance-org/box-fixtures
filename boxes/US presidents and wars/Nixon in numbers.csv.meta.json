@@ -1,0 +1,12 @@
+{
+  "circle": "all",
+  "created": "1974-12-31T12:00:00-05:00",
+  "id": "6F2F437A-AE11-529C-A2A7-6B1EB9C488EF",
+  "modified": "1974-12-31T12:00:00-05:00",
+  "note": "Rounded and approximate: population from the Census Bureau, nominal GDP from BEA (MeasuringWorth before 1929), federal debt at fiscal year end from the Treasury. Check them before use.",
+  "schemaVersion": 2,
+  "sourceApp": "Numbers",
+  "tags": [],
+  "title": "Nixon in numbers",
+  "type": "data"
+}

@@ -1,0 +1,14 @@
+{
+  "circle": "all",
+  "created": "1930-09-17T12:00:00-05:00",
+  "id": "D8F3AFEB-D878-524B-ABD7-645EACF799E8",
+  "modified": "1930-09-17T12:00:00-05:00",
+  "note": "Lunar module pilot of Apollo 14.",
+  "schemaVersion": 2,
+  "sourceApp": "Contacts",
+  "tags": [
+    "apollo"
+  ],
+  "title": "Edgar Mitchell",
+  "type": "person"
+}
