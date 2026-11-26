@@ -157,7 +157,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 | `picture` | object | absent | An image this item borrows for its face (a person, a place, an event): `item`, the image's id, and an optional `crop` shaped as `media.crop`. The image may be in another Box; one that is not there reads as absent. Never written into the image's own sidecar (Design/Faces.md §5) |
 | `dateAssumed` | boolean | absent | True while `created` is only the moment it was added |
 | `dateChosen` | boolean | absent | True when the person chose `created` (Change date, Keep this date). A reader that shows an item on the day it happened rather than on `created` (Design/Timeline.md, "When it happened": a date in a note's text, what it is related to, its Box) never does so for this one. Nothing is computed from it otherwise |
-| `stars` | integer 1–5 | absent | A favourite. Any other number is dropped |
+| `stars` | integer 1–5 | absent | Old: a favourite, from before reactions made favourites. Read as one; never written (Bas, 2026-11-26). Any other number is dropped |
 | `properties` | object: name → value | absent | Typed values (Design/Properties.md): `"Days aloft": 8.1`. A value is a string, a number or a boolean; a date is a string in ISO 8601, a day as `1969-07-16`. The property row of that name (§9) says how to read it; without one a value reads as what JSON makes it. A value that is not one of these (a list, an object, `null`) is dropped, the others stand |
 
 Payloads. A member marked **required** must be there when its payload is.

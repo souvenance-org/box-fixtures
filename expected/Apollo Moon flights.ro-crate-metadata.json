@@ -4,7 +4,6 @@
     {
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
       "itemType": "https://w3id.org/souvenance/ns#itemType",
-      "stars": "https://w3id.org/souvenance/ns#stars",
       "edgeType": "https://w3id.org/souvenance/ns#edgeType",
       "emoji": "https://w3id.org/souvenance/ns#emoji",
       "required": "https://w3id.org/souvenance/ns#required",
@@ -309,12 +308,6 @@
       "rdfs:comment": "Every member of the domain class must have a value."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#stars",
-      "@type": "rdf:Property",
-      "rdfs:label": "stars",
-      "rdfs:comment": "The author's rating of the item."
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#withPerson",
       "@type": [
         "rdf:Property",
@@ -528,7 +521,6 @@
       "dateCreated": "1970-04-11T19:13:00-05:00",
       "dateModified": "1970-04-11T19:13:00-05:00",
       "keywords": "apollo",
-      "stars": 4,
       "startDate": "1970-04-11T19:13:00Z",
       "endDate": "1970-04-17T18:07:00Z",
       "containsPerson": [
@@ -679,7 +671,6 @@
       "dateCreated": "1969-07-16T13:32:00-05:00",
       "dateModified": "1969-07-16T13:32:00-05:00",
       "keywords": "apollo",
-      "stars": 5,
       "startDate": "1969-07-16T13:32:00Z",
       "endDate": "1969-07-24T16:50:00Z",
       "containsPerson": [
@@ -864,8 +855,7 @@
       "description": "First person on the Moon, 20 July 1969.",
       "dateCreated": "1930-08-05T12:00:00-05:00",
       "dateModified": "1930-08-05T12:00:00-05:00",
-      "keywords": "apollo",
-      "stars": 5
+      "keywords": "apollo"
     },
     {
       "@id": "urn:uuid:b693cc7a-6780-53f7-9e24-43afff13b029",

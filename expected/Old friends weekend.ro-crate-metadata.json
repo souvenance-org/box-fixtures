@@ -4,7 +4,6 @@
     {
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
       "itemType": "https://w3id.org/souvenance/ns#itemType",
-      "stars": "https://w3id.org/souvenance/ns#stars",
       "edgeType": "https://w3id.org/souvenance/ns#edgeType",
       "emoji": "https://w3id.org/souvenance/ns#emoji",
       "required": "https://w3id.org/souvenance/ns#required",
@@ -195,12 +194,6 @@
       "rdfs:comment": "Every member of the domain class must have a value."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#stars",
-      "@type": "rdf:Property",
-      "rdfs:label": "stars",
-      "rdfs:comment": "The author's rating of the item."
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#withPerson",
       "@type": [
         "rdf:Property",
@@ -274,7 +267,6 @@
       "name": "Group photo at the lake",
       "dateCreated": "2026-09-19T11:45:00+02:00",
       "dateModified": "2026-09-19T11:45:00+02:00",
-      "stars": 4,
       "width": 1600,
       "height": 1200,
       "containsPerson": [

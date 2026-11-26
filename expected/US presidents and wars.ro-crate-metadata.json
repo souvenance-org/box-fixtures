@@ -4,7 +4,6 @@
     {
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
       "itemType": "https://w3id.org/souvenance/ns#itemType",
-      "stars": "https://w3id.org/souvenance/ns#stars",
       "edgeType": "https://w3id.org/souvenance/ns#edgeType",
       "emoji": "https://w3id.org/souvenance/ns#emoji",
       "required": "https://w3id.org/souvenance/ns#required",
@@ -282,12 +281,6 @@
       "rdfs:comment": "Every member of the domain class must have a value."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#stars",
-      "@type": "rdf:Property",
-      "rdfs:label": "stars",
-      "rdfs:comment": "The author's rating of the item."
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#withPerson",
       "@type": [
         "rdf:Property",
@@ -311,7 +304,6 @@
       "name": "Franklin D. Roosevelt",
       "dateCreated": "1933-03-04T12:00:00-05:00",
       "dateModified": "1933-03-04T12:00:00-05:00",
-      "stars": 4,
       "related": {
         "@id": "urn:uuid:50f9ab8a-1ba0-5c7d-94df-add2253c71e0"
       },
@@ -554,7 +546,6 @@
       "name": "Abraham Lincoln",
       "dateCreated": "1861-03-04T12:00:00-05:00",
       "dateModified": "1861-03-04T12:00:00-05:00",
-      "stars": 5,
       "related": {
         "@id": "urn:uuid:050fe44f-fa2d-5244-81f1-d18106e58afa"
       },
