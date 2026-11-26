@@ -2,17 +2,11 @@
   "@context": [
     "https://w3id.org/ro/crate/1.3/context",
     {
-      "Box": "https://w3id.org/souvenance/ns#Box",
-      "Relation": "https://w3id.org/souvenance/ns#Relation",
-      "formatVersion": "https://w3id.org/souvenance/ns#formatVersion",
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
       "itemType": "https://w3id.org/souvenance/ns#itemType",
       "stars": "https://w3id.org/souvenance/ns#stars",
-      "radius": "https://w3id.org/souvenance/ns#radius",
       "edgeType": "https://w3id.org/souvenance/ns#edgeType",
-      "inverseLabel": "https://w3id.org/souvenance/ns#inverseLabel",
       "emoji": "https://w3id.org/souvenance/ns#emoji",
-      "valueType": "https://w3id.org/souvenance/ns#valueType",
       "required": "https://w3id.org/souvenance/ns#required",
       "preset": "https://w3id.org/souvenance/ns#preset",
       "related": "https://w3id.org/souvenance/ns#related",
@@ -42,10 +36,10 @@
     },
     {
       "@id": "./",
-      "@type": [
-        "Dataset",
-        "Box"
-      ],
+      "@type": "Dataset",
+      "conformsTo": {
+        "@id": "https://w3id.org/souvenance/profile"
+      },
       "identifier": "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa",
       "name": "Grandma's 90th",
       "description": "A Souvenance Box with 8 items and 6 relations.",
@@ -53,7 +47,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "formatVersion": 2,
+      "schemaVersion": 2,
       "contentDigest": "sha256:79c3a44d7765f07ed0105efc1a91ebf5f8ee44841e25300eea9c6730692c3360",
       "hasPart": [
         {
@@ -97,22 +91,12 @@
       ]
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#Box",
-      "@type": "rdfs:Class",
-      "rdfs:label": "Box",
-      "rdfs:comment": "A Souvenance Box: items, the relations between them, and the words and properties its author defined.",
-      "rdfs:subClassOf": {
-        "@id": "http://schema.org/Dataset"
-      }
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#Relation",
-      "@type": "rdfs:Class",
-      "rdfs:label": "Relation",
-      "rdfs:comment": "One relation between two items. It has its own id and date, and may carry a note and property values.",
-      "rdfs:subClassOf": {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
-      }
+      "@id": "https://w3id.org/souvenance/profile",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Souvenance Box"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atEvent",
@@ -124,13 +108,19 @@
       "@id": "https://w3id.org/souvenance/ns#atPlace",
       "@type": "rdf:Property",
       "rdfs:label": "atPlace",
-      "rdfs:comment": "is at (a place)"
+      "rdfs:comment": "is at (a place)",
+      "rdfs:subPropertyOf": {
+        "@id": "http://schema.org/contentLocation"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#containsPerson",
       "@type": "rdf:Property",
       "rdfs:label": "containsPerson",
-      "rdfs:comment": "shows (a person)"
+      "rdfs:comment": "shows (a person)",
+      "rdfs:subPropertyOf": {
+        "@id": "http://xmlns.com/foaf/0.1/depicts"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#contentDigest",
@@ -151,22 +141,13 @@
       "rdfs:comment": "The emoji shown with the word."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#formatVersion",
-      "@type": "rdf:Property",
-      "rdfs:label": "formatVersion",
-      "rdfs:comment": "The highest `schemaVersion` found in the Box's sidecars and relations."
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#inverseLabel",
-      "@type": "rdf:Property",
-      "rdfs:label": "inverseLabel",
-      "rdfs:comment": "How the relation reads from the other end"
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#isSourceFor",
       "@type": "rdf:Property",
       "rdfs:label": "isSourceFor",
-      "rdfs:comment": "is a source for"
+      "rdfs:comment": "is a source for",
+      "owl:inverseOf": {
+        "@id": "http://schema.org/isBasedOn"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#itemType",
@@ -187,19 +168,16 @@
       "rdfs:comment": "The value a new member starts with."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#radius",
-      "@type": "rdf:Property",
-      "rdfs:label": "radius",
-      "rdfs:comment": "How far a place reaches around its coordinates."
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#related",
       "@type": [
         "rdf:Property",
         "owl:SymmetricProperty"
       ],
       "rdfs:label": "related",
-      "rdfs:comment": "is related to"
+      "rdfs:comment": "is related to",
+      "rdfs:subPropertyOf": {
+        "@id": "http://purl.org/dc/terms/relation"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#required",
@@ -212,12 +190,6 @@
       "@type": "rdf:Property",
       "rdfs:label": "stars",
       "rdfs:comment": "The author's rating of the item."
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#valueType",
-      "@type": "rdf:Property",
-      "rdfs:label": "valueType",
-      "rdfs:comment": "One of `text`, `integer`, `number`, `date`, `yes_no`."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#withPerson",
@@ -236,9 +208,8 @@
       "dateCreated": "2026-10-02T10:00:00+02:00",
       "dateModified": "2026-10-02T10:00:00+02:00",
       "geo": {
-        "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d"
-      },
-      "radius": 150
+        "@id": "#area-05abc64f-350a-5db7-8f32-5862df114f2d"
+      }
     },
     {
       "@id": "urn:uuid:09a50869-f8f2-5f30-a042-f127414d7a3b",
@@ -324,6 +295,14 @@
       }
     },
     {
+      "@id": "#area-05abc64f-350a-5db7-8f32-5862df114f2d",
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d"
+      },
+      "geoRadius": 150
+    },
+    {
       "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d",
       "@type": "GeoCoordinates",
       "latitude": 52.2316,
@@ -331,7 +310,7 @@
     },
     {
       "@id": "urn:uuid:18515fbb-7351-5606-bceb-c190fecf1d00",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
       },
@@ -346,7 +325,7 @@
     },
     {
       "@id": "urn:uuid:1b72a547-9cf5-5a2a-b153-67617229910a",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
       },
@@ -361,7 +340,7 @@
     },
     {
       "@id": "urn:uuid:837bbfac-d495-58aa-8e53-c1900e9b7173",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:d934aabf-4b5a-5c4a-94c7-f52cf095e08f"
       },
@@ -376,7 +355,7 @@
     },
     {
       "@id": "urn:uuid:9d4c45ee-7054-5667-9378-a04de506f50a",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -391,7 +370,7 @@
     },
     {
       "@id": "urn:uuid:c8de2446-a711-5e36-a77b-209b361e8064",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -406,7 +385,7 @@
     },
     {
       "@id": "urn:uuid:e6ea9286-e281-5810-b023-a5ad0fd571c5",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },

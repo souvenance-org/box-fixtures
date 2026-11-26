@@ -2,17 +2,11 @@
   "@context": [
     "https://w3id.org/ro/crate/1.3/context",
     {
-      "Box": "https://w3id.org/souvenance/ns#Box",
-      "Relation": "https://w3id.org/souvenance/ns#Relation",
-      "formatVersion": "https://w3id.org/souvenance/ns#formatVersion",
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
       "itemType": "https://w3id.org/souvenance/ns#itemType",
       "stars": "https://w3id.org/souvenance/ns#stars",
-      "radius": "https://w3id.org/souvenance/ns#radius",
       "edgeType": "https://w3id.org/souvenance/ns#edgeType",
-      "inverseLabel": "https://w3id.org/souvenance/ns#inverseLabel",
       "emoji": "https://w3id.org/souvenance/ns#emoji",
-      "valueType": "https://w3id.org/souvenance/ns#valueType",
       "required": "https://w3id.org/souvenance/ns#required",
       "preset": "https://w3id.org/souvenance/ns#preset",
       "related": "https://w3id.org/souvenance/ns#related",
@@ -42,10 +36,10 @@
     },
     {
       "@id": "./",
-      "@type": [
-        "Dataset",
-        "Box"
-      ],
+      "@type": "Dataset",
+      "conformsTo": {
+        "@id": "https://w3id.org/souvenance/profile"
+      },
       "identifier": "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e",
       "name": "US presidents and wars",
       "description": "A Souvenance Box with 40 items and 46 relations.",
@@ -53,7 +47,7 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "formatVersion": 2,
+      "schemaVersion": 2,
       "contentDigest": "sha256:f2c39a4dc4741eb6d5f0b9dc9889824e16c05945b7b5d49ae47c3e7a972d747c",
       "hasPart": [
         {
@@ -193,22 +187,12 @@
       ]
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#Box",
-      "@type": "rdfs:Class",
-      "rdfs:label": "Box",
-      "rdfs:comment": "A Souvenance Box: items, the relations between them, and the words and properties its author defined.",
-      "rdfs:subClassOf": {
-        "@id": "http://schema.org/Dataset"
-      }
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#Relation",
-      "@type": "rdfs:Class",
-      "rdfs:label": "Relation",
-      "rdfs:comment": "One relation between two items. It has its own id and date, and may carry a note and property values.",
-      "rdfs:subClassOf": {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
-      }
+      "@id": "https://w3id.org/souvenance/profile",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Souvenance Box"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atEvent",
@@ -220,13 +204,19 @@
       "@id": "https://w3id.org/souvenance/ns#atPlace",
       "@type": "rdf:Property",
       "rdfs:label": "atPlace",
-      "rdfs:comment": "is at (a place)"
+      "rdfs:comment": "is at (a place)",
+      "rdfs:subPropertyOf": {
+        "@id": "http://schema.org/contentLocation"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#containsPerson",
       "@type": "rdf:Property",
       "rdfs:label": "containsPerson",
-      "rdfs:comment": "shows (a person)"
+      "rdfs:comment": "shows (a person)",
+      "rdfs:subPropertyOf": {
+        "@id": "http://xmlns.com/foaf/0.1/depicts"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#contentDigest",
@@ -247,22 +237,13 @@
       "rdfs:comment": "The emoji shown with the word."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#formatVersion",
-      "@type": "rdf:Property",
-      "rdfs:label": "formatVersion",
-      "rdfs:comment": "The highest `schemaVersion` found in the Box's sidecars and relations."
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#inverseLabel",
-      "@type": "rdf:Property",
-      "rdfs:label": "inverseLabel",
-      "rdfs:comment": "How the relation reads from the other end"
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#isSourceFor",
       "@type": "rdf:Property",
       "rdfs:label": "isSourceFor",
-      "rdfs:comment": "is a source for"
+      "rdfs:comment": "is a source for",
+      "owl:inverseOf": {
+        "@id": "http://schema.org/isBasedOn"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#itemType",
@@ -283,19 +264,16 @@
       "rdfs:comment": "The value a new member starts with."
     },
     {
-      "@id": "https://w3id.org/souvenance/ns#radius",
-      "@type": "rdf:Property",
-      "rdfs:label": "radius",
-      "rdfs:comment": "How far a place reaches around its coordinates."
-    },
-    {
       "@id": "https://w3id.org/souvenance/ns#related",
       "@type": [
         "rdf:Property",
         "owl:SymmetricProperty"
       ],
       "rdfs:label": "related",
-      "rdfs:comment": "is related to"
+      "rdfs:comment": "is related to",
+      "rdfs:subPropertyOf": {
+        "@id": "http://purl.org/dc/terms/relation"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#required",
@@ -308,12 +286,6 @@
       "@type": "rdf:Property",
       "rdfs:label": "stars",
       "rdfs:comment": "The author's rating of the item."
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#valueType",
-      "@type": "rdf:Property",
-      "rdfs:label": "valueType",
-      "rdfs:comment": "One of `text`, `integer`, `number`, `date`, `yes_no`."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#withPerson",
@@ -824,7 +796,7 @@
     },
     {
       "@id": "urn:uuid:00140d59-8469-568c-aa26-57ac1e5d4809",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:e8598a62-8924-541c-a110-43609f07c6fb"
       },
@@ -839,7 +811,7 @@
     },
     {
       "@id": "urn:uuid:00ad09bd-0f45-5657-ac53-d46a9c702578",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:8ed2215d-cf00-539d-a37e-88e29f2b1555"
       },
@@ -854,7 +826,7 @@
     },
     {
       "@id": "urn:uuid:08722ed3-af6c-5295-9f57-4af1d19c5322",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:e5ebf8fc-cd10-5c05-8f2f-51fcfa5b9741"
       },
@@ -869,7 +841,7 @@
     },
     {
       "@id": "urn:uuid:0a45230e-2ca0-5f33-8600-77f9aac51ab6",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:45e55b96-9f3b-508d-8262-5dc096604537"
       },
@@ -884,7 +856,7 @@
     },
     {
       "@id": "urn:uuid:0dd8de1b-a054-5905-a3d5-ee412feae50f",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:0dbcf809-1f07-589d-9358-c3b62dfe70c8"
       },
@@ -899,7 +871,7 @@
     },
     {
       "@id": "urn:uuid:0e28950b-c578-508b-ac4d-f97083747aa3",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:1ae4ed1c-c36b-592e-b404-92cc247ba389"
       },
@@ -914,7 +886,7 @@
     },
     {
       "@id": "urn:uuid:15cb5856-b238-5f90-b1fa-d6a1bf7695f4",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -929,7 +901,7 @@
     },
     {
       "@id": "urn:uuid:172c9994-50ea-525c-8e5d-1f1a2c90dc3d",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:6f2f437a-ae11-529c-a2a7-6b1eb9c488ef"
       },
@@ -944,7 +916,7 @@
     },
     {
       "@id": "urn:uuid:1c9576d0-2db6-5830-bbf7-aa142a33010e",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -959,7 +931,7 @@
     },
     {
       "@id": "urn:uuid:2f90d724-d2c3-5d6a-a807-2b8e7b4910bf",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:86667af2-d298-53c7-b076-5c5cdf5fc819"
       },
@@ -974,7 +946,7 @@
     },
     {
       "@id": "urn:uuid:306c618a-27f7-5e69-8cf8-fef2629f8595",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:a05f608f-f29f-5e77-b7bb-2190fe4a494f"
       },
@@ -989,7 +961,7 @@
     },
     {
       "@id": "urn:uuid:311cff4a-54a1-5f0e-b2a0-81cf1acd1d77",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:65696aba-0cd9-5a47-aa83-88fa48b5d30b"
       },
@@ -1004,7 +976,7 @@
     },
     {
       "@id": "urn:uuid:37578870-35db-574a-a10d-df47e407323c",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:d9e5aae3-b964-56fb-b997-0ee774992ba5"
       },
@@ -1019,7 +991,7 @@
     },
     {
       "@id": "urn:uuid:3b1ad0ae-5328-5bfa-bc61-b7112ee9ebd7",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1034,7 +1006,7 @@
     },
     {
       "@id": "urn:uuid:3e8ea1ef-881d-5a1c-aa87-7d2294ab758b",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:605eab1e-ca48-5155-9fab-48981f93f65f"
       },
@@ -1049,7 +1021,7 @@
     },
     {
       "@id": "urn:uuid:3f3f0c65-ca0e-54a7-b9b7-71d6b86f50f9",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:3b90cbfa-16d2-5dcf-81f0-99d20fa8da67"
       },
@@ -1064,7 +1036,7 @@
     },
     {
       "@id": "urn:uuid:429f5556-5054-565b-87a1-cb4ae4fecdb0",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1079,7 +1051,7 @@
     },
     {
       "@id": "urn:uuid:46b332b6-d7fd-53b9-8f8e-b86d1a1ea50c",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:6dadad0c-21ee-5d28-888d-d453a7117a46"
       },
@@ -1094,7 +1066,7 @@
     },
     {
       "@id": "urn:uuid:55e03ede-8101-5ada-a738-a86331e50f08",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:62a7e784-6a15-59aa-9ba2-a9f9a7372b60"
       },
@@ -1109,7 +1081,7 @@
     },
     {
       "@id": "urn:uuid:590470af-44ac-5626-9b8b-e4ee68b7c308",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:0f4b2f7b-e5be-54e1-be77-d1fc9d0fcd22"
       },
@@ -1124,7 +1096,7 @@
     },
     {
       "@id": "urn:uuid:5d1b836d-dd3c-5a60-9427-1651e73b5214",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:349f331b-6331-5859-8aa9-517f50a86641"
       },
@@ -1139,7 +1111,7 @@
     },
     {
       "@id": "urn:uuid:639a45f1-8d97-5d4a-b050-e414d565d78a",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:0dbcf809-1f07-589d-9358-c3b62dfe70c8"
       },
@@ -1154,7 +1126,7 @@
     },
     {
       "@id": "urn:uuid:6970cc4a-761d-530f-9423-603803f98ea2",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -1169,7 +1141,7 @@
     },
     {
       "@id": "urn:uuid:768a8403-f5b3-53f2-be55-ff62047384e8",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:4a9f4fe5-89cc-5ef0-a866-36d877902fae"
       },
@@ -1184,7 +1156,7 @@
     },
     {
       "@id": "urn:uuid:774b67a9-af94-5fcc-b1c7-f258f877ee8e",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:503a16fb-c646-5878-a56d-c13333e5fb6c"
       },
@@ -1199,7 +1171,7 @@
     },
     {
       "@id": "urn:uuid:7c2b6ad0-e2b1-5d70-a00c-4b5a944784c6",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:1ab0ea88-6bdb-5912-ae30-0561c654941e"
       },
@@ -1214,7 +1186,7 @@
     },
     {
       "@id": "urn:uuid:85f848de-9f4d-56a2-bf31-c3e94b56d5c4",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -1229,7 +1201,7 @@
     },
     {
       "@id": "urn:uuid:88c946f8-7d6c-5164-9434-84a719459fe4",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:ed63d491-666f-5c43-a0ce-78779a4a9444"
       },
@@ -1244,7 +1216,7 @@
     },
     {
       "@id": "urn:uuid:8ab99025-3e21-5b2a-87e8-81b3fdca7e32",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:6cd784fc-a124-5dc7-b9a4-59488cc0fc87"
       },
@@ -1259,7 +1231,7 @@
     },
     {
       "@id": "urn:uuid:8b2a0c47-a0b4-5af5-ba9a-3c087b3ec294",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:6cd784fc-a124-5dc7-b9a4-59488cc0fc87"
       },
@@ -1274,7 +1246,7 @@
     },
     {
       "@id": "urn:uuid:8ecb1ef1-b841-56e4-a19a-99fd4ff70ff4",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1289,7 +1261,7 @@
     },
     {
       "@id": "urn:uuid:946838a4-e90b-56e7-9468-58336919ea7b",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"
       },
@@ -1304,7 +1276,7 @@
     },
     {
       "@id": "urn:uuid:9ff2c067-0732-529d-947b-f1c2faf68299",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:491aa4d9-0533-5836-aef1-69987cd13e7e"
       },
@@ -1319,7 +1291,7 @@
     },
     {
       "@id": "urn:uuid:a1a07646-8bb2-5e53-ba1a-cdda4f48e26d",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:62a7e784-6a15-59aa-9ba2-a9f9a7372b60"
       },
@@ -1334,7 +1306,7 @@
     },
     {
       "@id": "urn:uuid:cb47529a-215b-53aa-8cec-4ab5d8fa4446",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:e8598a62-8924-541c-a110-43609f07c6fb"
       },
@@ -1349,7 +1321,7 @@
     },
     {
       "@id": "urn:uuid:cdf7c93d-8378-5cdc-b1df-0f3b0147705b",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:1ae4ed1c-c36b-592e-b404-92cc247ba389"
       },
@@ -1364,7 +1336,7 @@
     },
     {
       "@id": "urn:uuid:d1456ac3-c57f-58f0-8d49-7252174df1de",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:3b90cbfa-16d2-5dcf-81f0-99d20fa8da67"
       },
@@ -1379,7 +1351,7 @@
     },
     {
       "@id": "urn:uuid:d7f72ece-a1ab-56c4-b14a-73575264269a",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:b87038c8-df13-508e-8059-673947460c88"
       },
@@ -1394,7 +1366,7 @@
     },
     {
       "@id": "urn:uuid:e2d129d0-9375-588c-9b97-f38470fb0448",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -1409,7 +1381,7 @@
     },
     {
       "@id": "urn:uuid:e3b3194d-cbeb-52ce-9846-4c543d7f0d86",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -1424,7 +1396,7 @@
     },
     {
       "@id": "urn:uuid:e47983ff-c300-5f82-9f02-1d56a359a59b",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:8ed2215d-cf00-539d-a37e-88e29f2b1555"
       },
@@ -1439,7 +1411,7 @@
     },
     {
       "@id": "urn:uuid:e4edef05-2501-5e9b-9fb5-0bad2787b998",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:d9e5aae3-b964-56fb-b997-0ee774992ba5"
       },
@@ -1454,7 +1426,7 @@
     },
     {
       "@id": "urn:uuid:e6e1e72d-2483-5f88-bbab-b73a48474b36",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:45e55b96-9f3b-508d-8262-5dc096604537"
       },
@@ -1469,7 +1441,7 @@
     },
     {
       "@id": "urn:uuid:f0dcc6cd-292d-5732-9a9e-f7e1ea22ca69",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:29308c97-1d2a-5395-a47e-eff29b26b7e3"
       },
@@ -1484,7 +1456,7 @@
     },
     {
       "@id": "urn:uuid:f3be55bc-be02-5303-8a9b-9ecd75414dbe",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"
       },
@@ -1499,7 +1471,7 @@
     },
     {
       "@id": "urn:uuid:f840b8fe-d014-5e9f-9f51-799d60a90406",
-      "@type": "Relation",
+      "@type": "rdf:Statement",
       "from": {
         "@id": "urn:uuid:6dadad0c-21ee-5d28-888d-d453a7117a46"
       },
