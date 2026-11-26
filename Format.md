@@ -34,7 +34,7 @@ the core reads them differently; a port passes when it reads the same. See §11.
 │                                  or a folder in iCloud Drive
 ├── Inbox/                         made when the folder is opened; where shared things land
 ├── <Box>/                         every folder is a Box; Boxes nest
-│   ├── .box.json                  the Box's stable id, {"id": "<uuid>"}
+│   ├── .box.json                  the Box's stable id and license, {"id": "<uuid>", "license": …}
 │   ├── Harbour.jpg                an item
 │   ├── Harbour.jpg.meta.json      its sidecar
 │   └── <Box>/…
@@ -94,6 +94,14 @@ that writes the first time it meets the Box. It moves with the folder, so a link
 finds it after a rename anywhere; the path is the fallback. A `.mem` carries it as `memory.json`'s `id`, and a Box
 received for the first time takes it, unless a Box here has it already. A Box copied in the Finder copies its id: the
 one created first keeps it, the copy gets a new one. A `.box.json` that does not read is left as it is.
+
+The same file may hold the Box's `license`: the terms on which others may reuse what its author made, a URL such as
+`https://creativecommons.org/licenses/by/4.0/` or a sentence. A Box without one falls under the nearest Box above it
+that has one; none anywhere is all rights reserved. A writer keeps every field of `.box.json` it does not change (a
+copy that gets a new id keeps its license). Packing copies the license the Box falls under into `memory.json`
+(§10); unpacking writes it into the receiving Box's `.box.json`, also when the Box was received before: the sender's
+newer terms, or none, replace the old. A sub-Box's own license does not travel in a package: on the other side it
+falls under the Box's.
 
 ## 3. Item types
 
@@ -383,9 +391,9 @@ Weekend in Zeeland.mem  (a zip)
 
 - **`memory.json`**: `id` is the package's own id and stays the same every time the same Box is
   exported; `name` is the Box's name; `exportedAt` a date; `madeBy` the sender's name, when they
-  signed it; `license` the terms on which others may reuse the Box, when the author chose them: a URL such as
-  `https://creativecommons.org/licenses/by/4.0/`, or a sentence. Optional, and absent in Boxes from before
-  2026-11-25; the RO-Crate export carries it on its root.
+  signed it; `license` the license the Box falls under (§2), when there is one: a URL such as
+  `https://creativecommons.org/licenses/by/4.0/`, or a sentence. Absent is all rights reserved; the RO-Crate export
+  carries it on its root.
 - **`relations.jsonl`** holds the relations whose two ends are both in the Box. Reactions and
   relations into other Boxes stay behind.
 - **`relation-labels.json`** is optional. Unpacked into a new Box it becomes that Box's own list; a Box that has
@@ -445,8 +453,8 @@ relations are left out. Other platforms should offer the same.
 |---|---|
 | `boxes/` | A boxes folder: four mock Boxes and "Format corner cases" (129 items, 138 live relations in all) |
 | `mem/` | The four mock Boxes as packages |
-| `expected/index.json` | What the Swift core reads from `boxes/`: folders, items, relations, the results of fourteen searches, what it infers for the file without a sidecar, and the file whose sidecar it cannot read |
-| `expected/mem.json` | What unpacking each package into an empty folder gives |
+| `expected/index.json` | What the Swift core reads from `boxes/`: folders, the license each Box falls under, items, relations, the results of fourteen searches, what it infers for the file without a sidecar, and the file whose sidecar it cannot read |
+| `expected/mem.json` | What unpacking each package into an empty folder gives, its license among it |
 | `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package, made by `souv` (`souv-cli-plan.md` §6.3) |
 
 "Format corner cases" holds one case for each rule that is easy to get wrong:
@@ -463,8 +471,8 @@ relations are left out. Other platforms should offer the same.
 | Every payload | The picture, recording, PDF, place and sketch | As written |
 | A borrowed face | `Harbour.place.json`: `picture` is the photo `Departure board.png`, with a crop | As written |
 | A Sheet | `Ferry times.sheet.json`, the Box's whole Stack in `.boxes/memory-stacks.json` | An item of type `sheet`, found by its title |
-| A Box id | `Format corner cases/.box.json` | The Box's `id`, never an item |
-| A sub-Box | `Inside/Nested note.md` | Folder `Format corner cases/Inside` |
+| A Box id and license | `Format corner cases/.box.json` | The Box's `id` and its `license`, never an item |
+| A sub-Box | `Inside/Nested note.md` | Folder `Format corner cases/Inside`, under the Box's license |
 | A hidden file | `.hidden.md` | Not an item |
 | A file without a sidecar | `Loose note.txt` | Not in the index until inferred: a `note` titled "A heading becomes the title" |
 | An older version in another log | The 📍 relation, also in log b with an earlier `written` | The 📍 version |

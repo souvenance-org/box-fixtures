@@ -1691,6 +1691,10 @@
       "type" : "note"
     }
   },
+  "licenses" : {
+    "Format corner cases" : "https://creativecommons.org/licenses/by/4.0/",
+    "Format corner cases/Inside" : "https://creativecommons.org/licenses/by/4.0/"
+  },
   "nodes" : [
     {
       "meta" : {

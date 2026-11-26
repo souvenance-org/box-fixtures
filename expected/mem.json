@@ -348,6 +348,7 @@
         "type" : "note"
       }
     ],
+    "license" : "https://creativecommons.org/licenses/by/4.0/",
     "relations" : [
       "ACD02B6E-A482-5ACF-B707-19C324EDAE65",
       "E61D3181-BA00-5766-9714-5B6693F02BE6",
@@ -464,6 +465,7 @@
         "type" : "place"
       }
     ],
+    "license" : "https://creativecommons.org/licenses/by/4.0/",
     "relations" : [
       "18515FBB-7351-5606-BCEB-C190FECF1D00",
       "1B72A547-9CF5-5A2A-B153-67617229910A",
@@ -546,6 +548,7 @@
         "type" : "note"
       }
     ],
+    "license" : "https://creativecommons.org/licenses/by/4.0/",
     "relations" : [
       "4F4D620E-1E10-56C6-856C-957CA4310F02",
       "AC622C1F-1BC5-5BA4-8B77-9C0BB9A742DA",
@@ -807,6 +810,7 @@
         "type" : "event"
       }
     ],
+    "license" : "https://creativecommons.org/licenses/by/4.0/",
     "relations" : [
       "55E03EDE-8101-5ADA-A738-A86331E50F08",
       "A1A07646-8BB2-5E53-BA1A-CDDA4F48E26D",
