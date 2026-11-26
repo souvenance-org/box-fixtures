@@ -4,7 +4,6 @@
     {
       "Box": "https://w3id.org/souvenance/ns#Box",
       "Relation": "https://w3id.org/souvenance/ns#Relation",
-      "madeBy": "https://w3id.org/souvenance/ns#madeBy",
       "formatVersion": "https://w3id.org/souvenance/ns#formatVersion",
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
       "itemType": "https://w3id.org/souvenance/ns#itemType",
@@ -270,12 +269,6 @@
       "@type": "rdf:Property",
       "rdfs:label": "itemType",
       "rdfs:comment": "The item's type exactly as the Box stores it"
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#madeBy",
-      "@type": "rdf:Property",
-      "rdfs:label": "madeBy",
-      "rdfs:comment": "Who made the Box (`madeBy` in `memory.json`)."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#parentOf",

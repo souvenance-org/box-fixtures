@@ -380,7 +380,7 @@ platform.
 Weekend in Zeeland.mem  (a zip)
 └── Weekend in Zeeland/            one top-level folder: the Box
     ├── …files and sidecars…       sub-Boxes as sub-folders
-    ├── memory.json                {"id", "name", "exportedAt", "madeBy", "license"}
+    ├── memory.json                {"id", "name", "exportedAt", "madeBy", "email", "orcid", "license"}
     ├── relations.jsonl            the Box's relations, one per line, without "written"
     ├── relation-labels.json       the Box's relation list: the rows with a word of their own (property rows
     │                              and hidden rows among them), an array as in §9
@@ -390,8 +390,10 @@ Weekend in Zeeland.mem  (a zip)
 ```
 
 - **`memory.json`**: `id` is the package's own id and stays the same every time the same Box is
-  exported; `name` is the Box's name; `exportedAt` a date; `madeBy` the sender's name, when they
-  signed it; `license` the license the Box falls under (§2), when there is one: a URL such as
+  exported; `name` is the Box's name; `exportedAt` a date; `madeBy` the sender's name (the Swift app asks for it
+  before any Box goes out); `email` and `orcid`, optional, how to reach the sender: an address, and an ORCID iD
+  written as its URL, `https://orcid.org/0000-0002-1825-0097`. All three are as the sender gives them: nothing checks
+  them, and a reader shows them as the sender's word. `license` the license the Box falls under (§2), when there is one: a URL such as
   `https://creativecommons.org/licenses/by/4.0/`, or a sentence. Absent is all rights reserved; the RO-Crate export
   carries it on its root.
 - **`relations.jsonl`** holds the relations whose two ends are both in the Box. Reactions and
