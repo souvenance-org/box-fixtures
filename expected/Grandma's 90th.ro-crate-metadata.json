@@ -78,6 +78,23 @@
         {
           "@id": "The%20cake.jpg"
         }
+      ],
+      "mentions": [
+        {
+          "@id": "#from-calendar"
+        },
+        {
+          "@id": "#from-contacts"
+        },
+        {
+          "@id": "#from-maps"
+        },
+        {
+          "@id": "#from-notes"
+        },
+        {
+          "@id": "#from-photos"
+        }
       ]
     },
     {
@@ -470,6 +487,125 @@
       "encodingFormat": "image/jpeg",
       "about": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
+      }
+    },
+    {
+      "@id": "#app-calendar",
+      "@type": "CreativeWork",
+      "name": "Calendar",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q306184"
+      }
+    },
+    {
+      "@id": "#app-contacts",
+      "@type": "CreativeWork",
+      "name": "Contacts",
+      "sameAs": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q621217"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q69949224"
+        }
+      ]
+    },
+    {
+      "@id": "#app-maps",
+      "@type": "CreativeWork",
+      "name": "Maps",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q70050414"
+      }
+    },
+    {
+      "@id": "#app-notes",
+      "@type": "CreativeWork",
+      "name": "Notes",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q4653740"
+      }
+    },
+    {
+      "@id": "#app-photos",
+      "@type": "CreativeWork",
+      "name": "Photos",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q19788937"
+      }
+    },
+    {
+      "@id": "#from-calendar",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Calendar",
+      "result": [
+        {
+          "@id": "urn:uuid:9ba6b0bf-8ed8-5e4f-bc8e-c814d037a2af"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-calendar"
+      }
+    },
+    {
+      "@id": "#from-contacts",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Contacts",
+      "result": [
+        {
+          "@id": "urn:uuid:09a50869-f8f2-5f30-a042-f127414d7a3b"
+        },
+        {
+          "@id": "urn:uuid:58dbf5de-84d6-5bc5-b695-1a534696e86f"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-contacts"
+      }
+    },
+    {
+      "@id": "#from-maps",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Maps",
+      "result": [
+        {
+          "@id": "urn:uuid:05abc64f-350a-5db7-8f32-5862df114f2d"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-maps"
+      }
+    },
+    {
+      "@id": "#from-notes",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Notes",
+      "result": [
+        {
+          "@id": "urn:uuid:9d0cff9b-b8da-5564-9129-2229e46be861"
+        },
+        {
+          "@id": "urn:uuid:d934aabf-4b5a-5c4a-94c7-f52cf095e08f"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-notes"
+      }
+    },
+    {
+      "@id": "#from-photos",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Photos",
+      "result": [
+        {
+          "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
+        },
+        {
+          "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-photos"
       }
     }
   ]

@@ -87,6 +87,23 @@
         {
           "@id": "Who%20won%20Catan.md"
         }
+      ],
+      "mentions": [
+        {
+          "@id": "#from-calendar"
+        },
+        {
+          "@id": "#from-contacts"
+        },
+        {
+          "@id": "#from-maps"
+        },
+        {
+          "@id": "#from-notes"
+        },
+        {
+          "@id": "#from-photos"
+        }
       ]
     },
     {
@@ -624,6 +641,134 @@
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:e6f3c1cf-ee28-5bc7-86b1-a8993525fd64"
+      }
+    },
+    {
+      "@id": "#app-calendar",
+      "@type": "CreativeWork",
+      "name": "Calendar",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q306184"
+      }
+    },
+    {
+      "@id": "#app-contacts",
+      "@type": "CreativeWork",
+      "name": "Contacts",
+      "sameAs": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q621217"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q69949224"
+        }
+      ]
+    },
+    {
+      "@id": "#app-maps",
+      "@type": "CreativeWork",
+      "name": "Maps",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q70050414"
+      }
+    },
+    {
+      "@id": "#app-notes",
+      "@type": "CreativeWork",
+      "name": "Notes",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q4653740"
+      }
+    },
+    {
+      "@id": "#app-photos",
+      "@type": "CreativeWork",
+      "name": "Photos",
+      "sameAs": {
+        "@id": "http://www.wikidata.org/entity/Q19788937"
+      }
+    },
+    {
+      "@id": "#from-calendar",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Calendar",
+      "result": [
+        {
+          "@id": "urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-calendar"
+      }
+    },
+    {
+      "@id": "#from-contacts",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Contacts",
+      "result": [
+        {
+          "@id": "urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b"
+        },
+        {
+          "@id": "urn:uuid:63802aa7-af4d-552d-924a-945232c15c3c"
+        },
+        {
+          "@id": "urn:uuid:9470266e-17ae-5ad3-a031-de5d9562ab4e"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-contacts"
+      }
+    },
+    {
+      "@id": "#from-maps",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Maps",
+      "result": [
+        {
+          "@id": "urn:uuid:7a9524e2-b2f6-5e92-8f76-295e2f37c082"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-maps"
+      }
+    },
+    {
+      "@id": "#from-notes",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Notes",
+      "result": [
+        {
+          "@id": "urn:uuid:65d7cc28-5e10-5e84-bb2c-d938fa1969c0"
+        },
+        {
+          "@id": "urn:uuid:b8ed4ed9-d2d3-5baf-9531-2fdf3f4ac588"
+        },
+        {
+          "@id": "urn:uuid:e6f3c1cf-ee28-5bc7-86b1-a8993525fd64"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-notes"
+      }
+    },
+    {
+      "@id": "#from-photos",
+      "@type": "CreateAction",
+      "name": "Brought into the Box from Photos",
+      "result": [
+        {
+          "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
+        },
+        {
+          "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
+        },
+        {
+          "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021"
+        }
+      ],
+      "instrument": {
+        "@id": "#app-photos"
       }
     }
   ]
