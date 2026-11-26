@@ -407,8 +407,10 @@ Weekend in Zeeland.mem  (a zip)
   so what is sent can be opened.
 - A package also arrives as `.zip`, and as `.bin` when its bytes are a zip (some apps rename it).
 - `deck.json`, the Stack of packages from before Stacks were Sheet files, is skipped on unpacking.
-- `ro-crate-metadata.json` and `ro-crate-preview.html`, the export `souv` adds so a Box reads without the app
-  (its own repository, `souv`: `souv-cli-plan.md`), are derived and are skipped on unpacking, in a sub-Box too.
+- `ro-crate-metadata.json` and `ro-crate-preview.html`, the Box as an RO-Crate so it reads without the app, are
+  derived: the Swift app writes them into every package it makes (`ROCrate`), `souv` into a Box it exports or packs
+  (`souv-cli-plan.md` §6.3; the two agree after JSON parsing), and both are skipped on unpacking, in a sub-Box too. The
+  folder inside the zip is the RO-Crate's root, as in RO-Crate's own `.eln` example (Design/Interop.md, C3).
 - The Share Extension never unpacks a package: it puts it in `.boxes/waiting/`, and the app unpacks it whole.
 
 ### Unpacking
