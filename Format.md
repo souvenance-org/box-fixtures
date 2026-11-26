@@ -409,7 +409,10 @@ Weekend in Zeeland.mem  (a zip)
 - `deck.json`, the Stack of packages from before Stacks were Sheet files, is skipped on unpacking.
 - `ro-crate-metadata.json` and `ro-crate-preview.html`, the Box as an RO-Crate so it reads without the app, are
   derived: the Swift app writes them into every package it makes (`ROCrate`), `souv` into a Box it exports or packs
-  (`souv-cli-plan.md` §6.3; the two agree after JSON parsing), and both are skipped on unpacking, in a sub-Box too. The
+  (`souv-cli-plan.md` §6.3; the two agree after JSON parsing), and both are skipped on unpacking, in a sub-Box too.
+  So are the viewer beside them: `index.html` at the Box's top when it carries the viewer's mark
+  (`<meta name="generator" content="Souvenance Box viewer">`; a Box's own `index.html` is an item, and gets no viewer),
+  and the folder `ro-crate-preview_files/`. The
   folder inside the zip is the RO-Crate's root, as in RO-Crate's own `.eln` example (Design/Interop.md, C3).
 - The Share Extension never unpacks a package: it puts it in `.boxes/waiting/`, and the app unpacks it whole.
 
