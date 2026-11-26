@@ -4,8 +4,6 @@
     {
       "Box": "https://w3id.org/souvenance/ns#Box",
       "Relation": "https://w3id.org/souvenance/ns#Relation",
-      "RelationWord": "https://w3id.org/souvenance/ns#RelationWord",
-      "ValueProperty": "https://w3id.org/souvenance/ns#ValueProperty",
       "madeBy": "https://w3id.org/souvenance/ns#madeBy",
       "formatVersion": "https://w3id.org/souvenance/ns#formatVersion",
       "contentDigest": "https://w3id.org/souvenance/ns#contentDigest",
@@ -28,7 +26,8 @@
       "from": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
       "word": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
       "to": "http://www.w3.org/1999/02/22-rdf-syntax-ns#object",
-      "uuid": "urn:uuid:"
+      "uuid": "urn:uuid:",
+      "owl": "http://www.w3.org/2002/07/owl#"
     }
   ],
   "@graph": [
@@ -106,24 +105,6 @@
       "rdfs:comment": "One relation between two items. It has its own id and date, and may carry a note and property values.",
       "rdfs:subClassOf": {
         "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"
-      }
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#RelationWord",
-      "@type": "rdfs:Class",
-      "rdfs:label": "RelationWord",
-      "rdfs:comment": "A word a Box defines to name a kind of relation, such as \"orbits\".",
-      "rdfs:subClassOf": {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
-      }
-    },
-    {
-      "@id": "https://w3id.org/souvenance/ns#ValueProperty",
-      "@type": "rdfs:Class",
-      "rdfs:label": "ValueProperty",
-      "rdfs:comment": "A typed value that members of a class, or relations made with a word, can carry, such as \"Diameter\" in km.",
-      "rdfs:subClassOf": {
-        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
       }
     },
     {
@@ -212,7 +193,10 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#related",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "owl:SymmetricProperty"
+      ],
       "rdfs:label": "related",
       "rdfs:comment": "is related to"
     },
@@ -236,7 +220,10 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#withPerson",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "owl:SymmetricProperty"
+      ],
       "rdfs:label": "withPerson",
       "rdfs:comment": "with (a person)"
     },
