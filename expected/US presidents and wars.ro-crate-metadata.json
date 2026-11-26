@@ -39,7 +39,9 @@
       "conformsTo": {
         "@id": "https://w3id.org/souvenance/profile"
       },
-      "identifier": "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e",
+      "identifier": {
+        "@id": "#identifier"
+      },
       "name": "US presidents and wars",
       "description": "A Souvenance Box with 40 items and 46 relations.",
       "datePublished": "2026-11-11T09:02:25Z",
@@ -182,6 +184,174 @@
         },
         {
           "@id": "#from-numbers"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#atPlace"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#containsPerson"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#contentDigest"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#edgeType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#emoji"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#itemType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#parentOf"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#preset"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#required"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#withPerson"
+        },
+        {
+          "@id": "urn:uuid:00140d59-8469-568c-aa26-57ac1e5d4809"
+        },
+        {
+          "@id": "urn:uuid:00ad09bd-0f45-5657-ac53-d46a9c702578"
+        },
+        {
+          "@id": "urn:uuid:08722ed3-af6c-5295-9f57-4af1d19c5322"
+        },
+        {
+          "@id": "urn:uuid:0a45230e-2ca0-5f33-8600-77f9aac51ab6"
+        },
+        {
+          "@id": "urn:uuid:0dd8de1b-a054-5905-a3d5-ee412feae50f"
+        },
+        {
+          "@id": "urn:uuid:0e28950b-c578-508b-ac4d-f97083747aa3"
+        },
+        {
+          "@id": "urn:uuid:15cb5856-b238-5f90-b1fa-d6a1bf7695f4"
+        },
+        {
+          "@id": "urn:uuid:172c9994-50ea-525c-8e5d-1f1a2c90dc3d"
+        },
+        {
+          "@id": "urn:uuid:1c9576d0-2db6-5830-bbf7-aa142a33010e"
+        },
+        {
+          "@id": "urn:uuid:2f90d724-d2c3-5d6a-a807-2b8e7b4910bf"
+        },
+        {
+          "@id": "urn:uuid:306c618a-27f7-5e69-8cf8-fef2629f8595"
+        },
+        {
+          "@id": "urn:uuid:311cff4a-54a1-5f0e-b2a0-81cf1acd1d77"
+        },
+        {
+          "@id": "urn:uuid:37578870-35db-574a-a10d-df47e407323c"
+        },
+        {
+          "@id": "urn:uuid:3b1ad0ae-5328-5bfa-bc61-b7112ee9ebd7"
+        },
+        {
+          "@id": "urn:uuid:3e8ea1ef-881d-5a1c-aa87-7d2294ab758b"
+        },
+        {
+          "@id": "urn:uuid:3f3f0c65-ca0e-54a7-b9b7-71d6b86f50f9"
+        },
+        {
+          "@id": "urn:uuid:429f5556-5054-565b-87a1-cb4ae4fecdb0"
+        },
+        {
+          "@id": "urn:uuid:46b332b6-d7fd-53b9-8f8e-b86d1a1ea50c"
+        },
+        {
+          "@id": "urn:uuid:55e03ede-8101-5ada-a738-a86331e50f08"
+        },
+        {
+          "@id": "urn:uuid:590470af-44ac-5626-9b8b-e4ee68b7c308"
+        },
+        {
+          "@id": "urn:uuid:5d1b836d-dd3c-5a60-9427-1651e73b5214"
+        },
+        {
+          "@id": "urn:uuid:639a45f1-8d97-5d4a-b050-e414d565d78a"
+        },
+        {
+          "@id": "urn:uuid:6970cc4a-761d-530f-9423-603803f98ea2"
+        },
+        {
+          "@id": "urn:uuid:768a8403-f5b3-53f2-be55-ff62047384e8"
+        },
+        {
+          "@id": "urn:uuid:774b67a9-af94-5fcc-b1c7-f258f877ee8e"
+        },
+        {
+          "@id": "urn:uuid:7c2b6ad0-e2b1-5d70-a00c-4b5a944784c6"
+        },
+        {
+          "@id": "urn:uuid:85f848de-9f4d-56a2-bf31-c3e94b56d5c4"
+        },
+        {
+          "@id": "urn:uuid:88c946f8-7d6c-5164-9434-84a719459fe4"
+        },
+        {
+          "@id": "urn:uuid:8ab99025-3e21-5b2a-87e8-81b3fdca7e32"
+        },
+        {
+          "@id": "urn:uuid:8b2a0c47-a0b4-5af5-ba9a-3c087b3ec294"
+        },
+        {
+          "@id": "urn:uuid:8ecb1ef1-b841-56e4-a19a-99fd4ff70ff4"
+        },
+        {
+          "@id": "urn:uuid:946838a4-e90b-56e7-9468-58336919ea7b"
+        },
+        {
+          "@id": "urn:uuid:9ff2c067-0732-529d-947b-f1c2faf68299"
+        },
+        {
+          "@id": "urn:uuid:a1a07646-8bb2-5e53-ba1a-cdda4f48e26d"
+        },
+        {
+          "@id": "urn:uuid:cb47529a-215b-53aa-8cec-4ab5d8fa4446"
+        },
+        {
+          "@id": "urn:uuid:cdf7c93d-8378-5cdc-b1df-0f3b0147705b"
+        },
+        {
+          "@id": "urn:uuid:d1456ac3-c57f-58f0-8d49-7252174df1de"
+        },
+        {
+          "@id": "urn:uuid:d7f72ece-a1ab-56c4-b14a-73575264269a"
+        },
+        {
+          "@id": "urn:uuid:e2d129d0-9375-588c-9b97-f38470fb0448"
+        },
+        {
+          "@id": "urn:uuid:e3b3194d-cbeb-52ce-9846-4c543d7f0d86"
+        },
+        {
+          "@id": "urn:uuid:e47983ff-c300-5f82-9f02-1d56a359a59b"
+        },
+        {
+          "@id": "urn:uuid:e4edef05-2501-5e9b-9fb5-0bad2787b998"
+        },
+        {
+          "@id": "urn:uuid:e6e1e72d-2483-5f88-bbab-b73a48474b36"
+        },
+        {
+          "@id": "urn:uuid:f0dcc6cd-292d-5732-9a9e-f7e1ea22ca69"
+        },
+        {
+          "@id": "urn:uuid:f3be55bc-be02-5303-8a9b-9ecd75414dbe"
+        },
+        {
+          "@id": "urn:uuid:f840b8fe-d014-5e9f-9f51-799d60a90406"
         }
       ]
     },
@@ -194,14 +364,35 @@
       "name": "Souvenance Box"
     },
     {
+      "@id": "#identifier",
+      "@type": "PropertyValue",
+      "name": "Box id",
+      "propertyID": "https://www.rfc-editor.org/rfc/rfc9562",
+      "value": "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "CC BY 4.0"
+    },
+    {
       "@id": "https://w3id.org/souvenance/ns#atEvent",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "atEvent",
       "rdfs:label": "atEvent",
       "rdfs:comment": "is part of (an event)"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atPlace",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "atPlace",
       "rdfs:label": "atPlace",
       "rdfs:comment": "is at (a place)",
       "rdfs:subPropertyOf": {
@@ -210,7 +401,11 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#containsPerson",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "containsPerson",
       "rdfs:label": "containsPerson",
       "rdfs:comment": "shows (a person)",
       "rdfs:subPropertyOf": {
@@ -219,25 +414,41 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#contentDigest",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "contentDigest",
       "rdfs:label": "contentDigest",
       "rdfs:comment": "A digest of the Box files the export was made from, so a tool can tell when the export is out of date."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#edgeType",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "edgeType",
       "rdfs:label": "edgeType",
       "rdfs:comment": "The relation's type or types exactly as the Box stores them"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#emoji",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "emoji",
       "rdfs:label": "emoji",
       "rdfs:comment": "The emoji shown with the word."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#isSourceFor",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "isSourceFor",
       "rdfs:label": "isSourceFor",
       "rdfs:comment": "is a source for",
       "owl:inverseOf": {
@@ -246,19 +457,31 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#itemType",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "itemType",
       "rdfs:label": "itemType",
       "rdfs:comment": "The item's type exactly as the Box stores it"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#parentOf",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "parentOf",
       "rdfs:label": "parentOf",
       "rdfs:comment": "is a parent of"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#preset",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "preset",
       "rdfs:label": "preset",
       "rdfs:comment": "The value a new member starts with."
     },
@@ -266,8 +489,10 @@
       "@id": "https://w3id.org/souvenance/ns#related",
       "@type": [
         "rdf:Property",
+        "Property",
         "owl:SymmetricProperty"
       ],
+      "name": "related",
       "rdfs:label": "related",
       "rdfs:comment": "is related to",
       "rdfs:subPropertyOf": {
@@ -276,7 +501,11 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#required",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "required",
       "rdfs:label": "required",
       "rdfs:comment": "Every member of the domain class must have a value."
     },
@@ -284,8 +513,10 @@
       "@id": "https://w3id.org/souvenance/ns#withPerson",
       "@type": [
         "rdf:Property",
+        "Property",
         "owl:SymmetricProperty"
       ],
+      "name": "withPerson",
       "rdfs:label": "withPerson",
       "rdfs:comment": "with (a person)"
     },
@@ -787,7 +1018,11 @@
     },
     {
       "@id": "urn:uuid:00140d59-8469-568c-aa26-57ac1e5d4809",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "John F. Kennedy is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:e8598a62-8924-541c-a110-43609f07c6fb"
       },
@@ -802,7 +1037,11 @@
     },
     {
       "@id": "urn:uuid:00ad09bd-0f45-5657-ac53-d46a9c702578",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Joe Biden is part of (an event) War in Afghanistan",
       "from": {
         "@id": "urn:uuid:8ed2215d-cf00-539d-a37e-88e29f2b1555"
       },
@@ -817,7 +1056,11 @@
     },
     {
       "@id": "urn:uuid:08722ed3-af6c-5295-9f57-4af1d19c5322",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Johnson in numbers is a source for Lyndon B. Johnson",
       "from": {
         "@id": "urn:uuid:e5ebf8fc-cd10-5c05-8f2f-51fcfa5b9741"
       },
@@ -832,7 +1075,11 @@
     },
     {
       "@id": "urn:uuid:0a45230e-2ca0-5f33-8600-77f9aac51ab6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Dwight D. Eisenhower is related to Republican Party",
       "from": {
         "@id": "urn:uuid:45e55b96-9f3b-508d-8262-5dc096604537"
       },
@@ -847,7 +1094,11 @@
     },
     {
       "@id": "urn:uuid:0dd8de1b-a054-5905-a3d5-ee412feae50f",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George H. W. Bush is part of (an event) Gulf War",
       "from": {
         "@id": "urn:uuid:0dbcf809-1f07-589d-9358-c3b62dfe70c8"
       },
@@ -862,7 +1113,11 @@
     },
     {
       "@id": "urn:uuid:0e28950b-c578-508b-ac4d-f97083747aa3",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Richard Nixon is related to Republican Party",
       "from": {
         "@id": "urn:uuid:1ae4ed1c-c36b-592e-b404-92cc247ba389"
       },
@@ -877,7 +1132,11 @@
     },
     {
       "@id": "urn:uuid:15cb5856-b238-5f90-b1fa-d6a1bf7695f4",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George W. Bush is related to Republican Party",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -892,7 +1151,11 @@
     },
     {
       "@id": "urn:uuid:172c9994-50ea-525c-8e5d-1f1a2c90dc3d",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Nixon in numbers is a source for Richard Nixon",
       "from": {
         "@id": "urn:uuid:6f2f437a-ae11-529c-a2a7-6b1eb9c488ef"
       },
@@ -907,7 +1170,11 @@
     },
     {
       "@id": "urn:uuid:1c9576d0-2db6-5830-bbf7-aa142a33010e",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Harry S. Truman is part of (an event) Korean War",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -922,7 +1189,11 @@
     },
     {
       "@id": "urn:uuid:2f90d724-d2c3-5d6a-a807-2b8e7b4910bf",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George H. W. Bush in numbers is a source for George H. W. Bush",
       "from": {
         "@id": "urn:uuid:86667af2-d298-53c7-b076-5c5cdf5fc819"
       },
@@ -937,7 +1208,11 @@
     },
     {
       "@id": "urn:uuid:306c618a-27f7-5e69-8cf8-fef2629f8595",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Obama in numbers is a source for Barack Obama",
       "from": {
         "@id": "urn:uuid:a05f608f-f29f-5e77-b7bb-2190fe4a494f"
       },
@@ -952,7 +1227,11 @@
     },
     {
       "@id": "urn:uuid:311cff4a-54a1-5f0e-b2a0-81cf1acd1d77",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Biden in numbers is a source for Joe Biden",
       "from": {
         "@id": "urn:uuid:65696aba-0cd9-5a47-aa83-88fa48b5d30b"
       },
@@ -967,7 +1246,11 @@
     },
     {
       "@id": "urn:uuid:37578870-35db-574a-a10d-df47e407323c",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Lyndon B. Johnson is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:d9e5aae3-b964-56fb-b997-0ee774992ba5"
       },
@@ -982,7 +1265,11 @@
     },
     {
       "@id": "urn:uuid:3b1ad0ae-5328-5bfa-bc61-b7112ee9ebd7",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Barack Obama is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -997,7 +1284,11 @@
     },
     {
       "@id": "urn:uuid:3e8ea1ef-881d-5a1c-aa87-7d2294ab758b",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George W. Bush in numbers is a source for George W. Bush",
       "from": {
         "@id": "urn:uuid:605eab1e-ca48-5155-9fab-48981f93f65f"
       },
@@ -1012,7 +1303,11 @@
     },
     {
       "@id": "urn:uuid:3f3f0c65-ca0e-54a7-b9b7-71d6b86f50f9",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Woodrow Wilson is part of (an event) World War I (US)",
       "from": {
         "@id": "urn:uuid:3b90cbfa-16d2-5dcf-81f0-99d20fa8da67"
       },
@@ -1027,7 +1322,11 @@
     },
     {
       "@id": "urn:uuid:429f5556-5054-565b-87a1-cb4ae4fecdb0",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Barack Obama is part of (an event) War in Afghanistan",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1042,7 +1341,11 @@
     },
     {
       "@id": "urn:uuid:46b332b6-d7fd-53b9-8f8e-b86d1a1ea50c",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "William McKinley is part of (an event) Spanish–American War",
       "from": {
         "@id": "urn:uuid:6dadad0c-21ee-5d28-888d-d453a7117a46"
       },
@@ -1057,7 +1360,11 @@
     },
     {
       "@id": "urn:uuid:55e03ede-8101-5ada-a738-a86331e50f08",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Abraham Lincoln is related to Republican Party",
       "from": {
         "@id": "urn:uuid:62a7e784-6a15-59aa-9ba2-a9f9a7372b60"
       },
@@ -1072,7 +1379,11 @@
     },
     {
       "@id": "urn:uuid:590470af-44ac-5626-9b8b-e4ee68b7c308",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "About these numbers is related to Republican Party",
       "from": {
         "@id": "urn:uuid:0f4b2f7b-e5be-54e1-be77-d1fc9d0fcd22"
       },
@@ -1087,7 +1398,11 @@
     },
     {
       "@id": "urn:uuid:5d1b836d-dd3c-5a60-9427-1651e73b5214",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Trump in numbers is a source for Donald Trump",
       "from": {
         "@id": "urn:uuid:349f331b-6331-5859-8aa9-517f50a86641"
       },
@@ -1102,7 +1417,11 @@
     },
     {
       "@id": "urn:uuid:639a45f1-8d97-5d4a-b050-e414d565d78a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George H. W. Bush is related to Republican Party",
       "from": {
         "@id": "urn:uuid:0dbcf809-1f07-589d-9358-c3b62dfe70c8"
       },
@@ -1117,7 +1436,11 @@
     },
     {
       "@id": "urn:uuid:6970cc4a-761d-530f-9423-603803f98ea2",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George W. Bush is part of (an event) Iraq War",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -1132,7 +1455,11 @@
     },
     {
       "@id": "urn:uuid:768a8403-f5b3-53f2-be55-ff62047384e8",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "McKinley in numbers is a source for William McKinley",
       "from": {
         "@id": "urn:uuid:4a9f4fe5-89cc-5ef0-a866-36d877902fae"
       },
@@ -1147,7 +1474,11 @@
     },
     {
       "@id": "urn:uuid:774b67a9-af94-5fcc-b1c7-f258f877ee8e",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Truman in numbers is a source for Harry S. Truman",
       "from": {
         "@id": "urn:uuid:503a16fb-c646-5878-a56d-c13333e5fb6c"
       },
@@ -1162,7 +1493,11 @@
     },
     {
       "@id": "urn:uuid:7c2b6ad0-e2b1-5d70-a00c-4b5a944784c6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Lincoln in numbers is a source for Abraham Lincoln",
       "from": {
         "@id": "urn:uuid:1ab0ea88-6bdb-5912-ae30-0561c654941e"
       },
@@ -1177,7 +1512,11 @@
     },
     {
       "@id": "urn:uuid:85f848de-9f4d-56a2-bf31-c3e94b56d5c4",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Harry S. Truman is part of (an event) World War II (US)",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -1192,7 +1531,11 @@
     },
     {
       "@id": "urn:uuid:88c946f8-7d6c-5164-9434-84a719459fe4",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Kennedy in numbers is a source for John F. Kennedy",
       "from": {
         "@id": "urn:uuid:ed63d491-666f-5c43-a0ce-78779a4a9444"
       },
@@ -1207,7 +1550,11 @@
     },
     {
       "@id": "urn:uuid:8ab99025-3e21-5b2a-87e8-81b3fdca7e32",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Donald Trump is related to Republican Party",
       "from": {
         "@id": "urn:uuid:6cd784fc-a124-5dc7-b9a4-59488cc0fc87"
       },
@@ -1222,7 +1569,11 @@
     },
     {
       "@id": "urn:uuid:8b2a0c47-a0b4-5af5-ba9a-3c087b3ec294",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Donald Trump is part of (an event) War in Afghanistan",
       "from": {
         "@id": "urn:uuid:6cd784fc-a124-5dc7-b9a4-59488cc0fc87"
       },
@@ -1237,7 +1588,11 @@
     },
     {
       "@id": "urn:uuid:8ecb1ef1-b841-56e4-a19a-99fd4ff70ff4",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Barack Obama is part of (an event) Iraq War",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1252,7 +1607,11 @@
     },
     {
       "@id": "urn:uuid:946838a4-e90b-56e7-9468-58336919ea7b",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Franklin D. Roosevelt is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"
       },
@@ -1267,7 +1626,11 @@
     },
     {
       "@id": "urn:uuid:9ff2c067-0732-529d-947b-f1c2faf68299",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Wilson in numbers is a source for Woodrow Wilson",
       "from": {
         "@id": "urn:uuid:491aa4d9-0533-5836-aef1-69987cd13e7e"
       },
@@ -1282,7 +1645,11 @@
     },
     {
       "@id": "urn:uuid:a1a07646-8bb2-5e53-ba1a-cdda4f48e26d",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Abraham Lincoln is part of (an event) American Civil War",
       "from": {
         "@id": "urn:uuid:62a7e784-6a15-59aa-9ba2-a9f9a7372b60"
       },
@@ -1297,7 +1664,11 @@
     },
     {
       "@id": "urn:uuid:cb47529a-215b-53aa-8cec-4ab5d8fa4446",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "John F. Kennedy is part of (an event) Vietnam War (US combat)",
       "from": {
         "@id": "urn:uuid:e8598a62-8924-541c-a110-43609f07c6fb"
       },
@@ -1312,7 +1683,11 @@
     },
     {
       "@id": "urn:uuid:cdf7c93d-8378-5cdc-b1df-0f3b0147705b",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Richard Nixon is part of (an event) Vietnam War (US combat)",
       "from": {
         "@id": "urn:uuid:1ae4ed1c-c36b-592e-b404-92cc247ba389"
       },
@@ -1327,7 +1702,11 @@
     },
     {
       "@id": "urn:uuid:d1456ac3-c57f-58f0-8d49-7252174df1de",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Woodrow Wilson is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:3b90cbfa-16d2-5dcf-81f0-99d20fa8da67"
       },
@@ -1342,7 +1721,11 @@
     },
     {
       "@id": "urn:uuid:d7f72ece-a1ab-56c4-b14a-73575264269a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Eisenhower in numbers is a source for Dwight D. Eisenhower",
       "from": {
         "@id": "urn:uuid:b87038c8-df13-508e-8059-673947460c88"
       },
@@ -1357,7 +1740,11 @@
     },
     {
       "@id": "urn:uuid:e2d129d0-9375-588c-9b97-f38470fb0448",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "George W. Bush is part of (an event) War in Afghanistan",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -1372,7 +1759,11 @@
     },
     {
       "@id": "urn:uuid:e3b3194d-cbeb-52ce-9846-4c543d7f0d86",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Harry S. Truman is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -1387,7 +1778,11 @@
     },
     {
       "@id": "urn:uuid:e47983ff-c300-5f82-9f02-1d56a359a59b",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Joe Biden is related to Democratic Party",
       "from": {
         "@id": "urn:uuid:8ed2215d-cf00-539d-a37e-88e29f2b1555"
       },
@@ -1402,7 +1797,11 @@
     },
     {
       "@id": "urn:uuid:e4edef05-2501-5e9b-9fb5-0bad2787b998",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Lyndon B. Johnson is part of (an event) Vietnam War (US combat)",
       "from": {
         "@id": "urn:uuid:d9e5aae3-b964-56fb-b997-0ee774992ba5"
       },
@@ -1417,7 +1816,11 @@
     },
     {
       "@id": "urn:uuid:e6e1e72d-2483-5f88-bbab-b73a48474b36",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Dwight D. Eisenhower is part of (an event) Korean War",
       "from": {
         "@id": "urn:uuid:45e55b96-9f3b-508d-8262-5dc096604537"
       },
@@ -1432,7 +1835,11 @@
     },
     {
       "@id": "urn:uuid:f0dcc6cd-292d-5732-9a9e-f7e1ea22ca69",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Roosevelt in numbers is a source for Franklin D. Roosevelt",
       "from": {
         "@id": "urn:uuid:29308c97-1d2a-5395-a47e-eff29b26b7e3"
       },
@@ -1447,7 +1854,11 @@
     },
     {
       "@id": "urn:uuid:f3be55bc-be02-5303-8a9b-9ecd75414dbe",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Franklin D. Roosevelt is part of (an event) World War II (US)",
       "from": {
         "@id": "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"
       },
@@ -1462,7 +1873,11 @@
     },
     {
       "@id": "urn:uuid:f840b8fe-d014-5e9f-9f51-799d60a90406",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "William McKinley is related to Republican Party",
       "from": {
         "@id": "urn:uuid:6dadad0c-21ee-5d28-888d-d453a7117a46"
       },
@@ -1479,6 +1894,8 @@
       "@id": "About%20these%20numbers.md",
       "@type": "File",
       "name": "About these numbers.md",
+      "contentSize": "208",
+      "description": "The file of “About these numbers”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:0f4b2f7b-e5be-54e1-be77-d1fc9d0fcd22"
@@ -1488,6 +1905,8 @@
       "@id": "Abraham%20Lincoln.vcf",
       "@type": "File",
       "name": "Abraham Lincoln.vcf",
+      "contentSize": "108",
+      "description": "The file of “Abraham Lincoln”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:62a7e784-6a15-59aa-9ba2-a9f9a7372b60"
@@ -1497,6 +1916,8 @@
       "@id": "American%20Civil%20War.ics",
       "@type": "File",
       "name": "American Civil War.ics",
+      "contentSize": "228",
+      "description": "The file of “American Civil War”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:d2256c39-ea1b-545a-8dcb-b468eb524def"
@@ -1506,6 +1927,8 @@
       "@id": "Barack%20Obama.vcf",
       "@type": "File",
       "name": "Barack Obama.vcf",
+      "contentSize": "102",
+      "description": "The file of “Barack Obama”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
@@ -1515,6 +1938,8 @@
       "@id": "Biden%20in%20numbers.csv",
       "@type": "File",
       "name": "Biden in numbers.csv",
+      "contentSize": "126",
+      "description": "The file of “Biden in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:65696aba-0cd9-5a47-aa83-88fa48b5d30b"
@@ -1524,6 +1949,8 @@
       "@id": "Democratic%20Party.md",
       "@type": "File",
       "name": "Democratic Party.md",
+      "contentSize": "105",
+      "description": "The file of “Democratic Party”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:50f9ab8a-1ba0-5c7d-94df-add2253c71e0"
@@ -1533,6 +1960,8 @@
       "@id": "Donald%20Trump.vcf",
       "@type": "File",
       "name": "Donald Trump.vcf",
+      "contentSize": "102",
+      "description": "The file of “Donald Trump”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:6cd784fc-a124-5dc7-b9a4-59488cc0fc87"
@@ -1542,6 +1971,8 @@
       "@id": "Dwight%20D.%20Eisenhower.vcf",
       "@type": "File",
       "name": "Dwight D. Eisenhower.vcf",
+      "contentSize": "118",
+      "description": "The file of “Dwight D. Eisenhower”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:45e55b96-9f3b-508d-8262-5dc096604537"
@@ -1551,6 +1982,8 @@
       "@id": "Eisenhower%20in%20numbers.csv",
       "@type": "File",
       "name": "Eisenhower in numbers.csv",
+      "contentSize": "118",
+      "description": "The file of “Eisenhower in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:b87038c8-df13-508e-8059-673947460c88"
@@ -1560,6 +1993,8 @@
       "@id": "Franklin%20D.%20Roosevelt.vcf",
       "@type": "File",
       "name": "Franklin D. Roosevelt.vcf",
+      "contentSize": "120",
+      "description": "The file of “Franklin D. Roosevelt”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"
@@ -1569,6 +2004,8 @@
       "@id": "George%20H.%20W.%20Bush%20in%20numbers.csv",
       "@type": "File",
       "name": "George H. W. Bush in numbers.csv",
+      "contentSize": "122",
+      "description": "The file of “George H. W. Bush in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:86667af2-d298-53c7-b076-5c5cdf5fc819"
@@ -1578,6 +2015,8 @@
       "@id": "George%20H.%20W.%20Bush.vcf",
       "@type": "File",
       "name": "George H. W. Bush.vcf",
+      "contentSize": "112",
+      "description": "The file of “George H. W. Bush”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:0dbcf809-1f07-589d-9358-c3b62dfe70c8"
@@ -1587,6 +2026,8 @@
       "@id": "George%20W.%20Bush%20in%20numbers.csv",
       "@type": "File",
       "name": "George W. Bush in numbers.csv",
+      "contentSize": "125",
+      "description": "The file of “George W. Bush in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:605eab1e-ca48-5155-9fab-48981f93f65f"
@@ -1596,6 +2037,8 @@
       "@id": "George%20W.%20Bush.vcf",
       "@type": "File",
       "name": "George W. Bush.vcf",
+      "contentSize": "106",
+      "description": "The file of “George W. Bush”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
@@ -1605,6 +2048,8 @@
       "@id": "Gulf%20War.ics",
       "@type": "File",
       "name": "Gulf War.ics",
+      "contentSize": "218",
+      "description": "The file of “Gulf War”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:870a5275-af33-5319-87c4-d2fc6ad1fa2f"
@@ -1614,6 +2059,8 @@
       "@id": "Harry%20S.%20Truman.vcf",
       "@type": "File",
       "name": "Harry S. Truman.vcf",
+      "contentSize": "108",
+      "description": "The file of “Harry S. Truman”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
@@ -1623,6 +2070,8 @@
       "@id": "Iraq%20War.ics",
       "@type": "File",
       "name": "Iraq War.ics",
+      "contentSize": "218",
+      "description": "The file of “Iraq War”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:0ce00a1a-fa6e-582c-9955-76c11d229f43"
@@ -1632,6 +2081,8 @@
       "@id": "Joe%20Biden.vcf",
       "@type": "File",
       "name": "Joe Biden.vcf",
+      "contentSize": "96",
+      "description": "The file of “Joe Biden”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:8ed2215d-cf00-539d-a37e-88e29f2b1555"
@@ -1641,6 +2092,8 @@
       "@id": "John%20F.%20Kennedy.vcf",
       "@type": "File",
       "name": "John F. Kennedy.vcf",
+      "contentSize": "108",
+      "description": "The file of “John F. Kennedy”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:e8598a62-8924-541c-a110-43609f07c6fb"
@@ -1650,6 +2103,8 @@
       "@id": "Johnson%20in%20numbers.csv",
       "@type": "File",
       "name": "Johnson in numbers.csv",
+      "contentSize": "119",
+      "description": "The file of “Johnson in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:e5ebf8fc-cd10-5c05-8f2f-51fcfa5b9741"
@@ -1659,6 +2114,8 @@
       "@id": "Kennedy%20in%20numbers.csv",
       "@type": "File",
       "name": "Kennedy in numbers.csv",
+      "contentSize": "118",
+      "description": "The file of “Kennedy in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:ed63d491-666f-5c43-a0ce-78779a4a9444"
@@ -1668,6 +2125,8 @@
       "@id": "Korean%20War.ics",
       "@type": "File",
       "name": "Korean War.ics",
+      "contentSize": "220",
+      "description": "The file of “Korean War”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:0c02d695-5937-5794-a4cc-3f6c9c38e952"
@@ -1677,6 +2136,8 @@
       "@id": "Lincoln%20in%20numbers.csv",
       "@type": "File",
       "name": "Lincoln in numbers.csv",
+      "contentSize": "110",
+      "description": "The file of “Lincoln in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:1ab0ea88-6bdb-5912-ae30-0561c654941e"
@@ -1686,6 +2147,8 @@
       "@id": "Lyndon%20B.%20Johnson.vcf",
       "@type": "File",
       "name": "Lyndon B. Johnson.vcf",
+      "contentSize": "112",
+      "description": "The file of “Lyndon B. Johnson”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:d9e5aae3-b964-56fb-b997-0ee774992ba5"
@@ -1695,6 +2158,8 @@
       "@id": "McKinley%20in%20numbers.csv",
       "@type": "File",
       "name": "McKinley in numbers.csv",
+      "contentSize": "112",
+      "description": "The file of “McKinley in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:4a9f4fe5-89cc-5ef0-a866-36d877902fae"
@@ -1704,6 +2169,8 @@
       "@id": "Nixon%20in%20numbers.csv",
       "@type": "File",
       "name": "Nixon in numbers.csv",
+      "contentSize": "120",
+      "description": "The file of “Nixon in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:6f2f437a-ae11-529c-a2a7-6b1eb9c488ef"
@@ -1713,6 +2180,8 @@
       "@id": "Obama%20in%20numbers.csv",
       "@type": "File",
       "name": "Obama in numbers.csv",
+      "contentSize": "126",
+      "description": "The file of “Obama in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:a05f608f-f29f-5e77-b7bb-2190fe4a494f"
@@ -1722,6 +2191,8 @@
       "@id": "Republican%20Party.md",
       "@type": "File",
       "name": "Republican Party.md",
+      "contentSize": "100",
+      "description": "The file of “Republican Party”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:050fe44f-fa2d-5244-81f1-d18106e58afa"
@@ -1731,6 +2202,8 @@
       "@id": "Richard%20Nixon.vcf",
       "@type": "File",
       "name": "Richard Nixon.vcf",
+      "contentSize": "104",
+      "description": "The file of “Richard Nixon”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:1ae4ed1c-c36b-592e-b404-92cc247ba389"
@@ -1740,6 +2213,8 @@
       "@id": "Roosevelt%20in%20numbers.csv",
       "@type": "File",
       "name": "Roosevelt in numbers.csv",
+      "contentSize": "116",
+      "description": "The file of “Roosevelt in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:29308c97-1d2a-5395-a47e-eff29b26b7e3"
@@ -1749,6 +2224,8 @@
       "@id": "Spanish–American%20War.ics",
       "@type": "File",
       "name": "Spanish–American War.ics",
+      "contentSize": "232",
+      "description": "The file of “Spanish–American War”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:cecca9cd-7c72-59e8-84bc-4c294c298bd5"
@@ -1758,6 +2235,8 @@
       "@id": "Truman%20in%20numbers.csv",
       "@type": "File",
       "name": "Truman in numbers.csv",
+      "contentSize": "118",
+      "description": "The file of “Truman in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:503a16fb-c646-5878-a56d-c13333e5fb6c"
@@ -1767,6 +2246,8 @@
       "@id": "Trump%20in%20numbers.csv",
       "@type": "File",
       "name": "Trump in numbers.csv",
+      "contentSize": "126",
+      "description": "The file of “Trump in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:349f331b-6331-5859-8aa9-517f50a86641"
@@ -1776,6 +2257,8 @@
       "@id": "Vietnam%20War%20(US%20combat).ics",
       "@type": "File",
       "name": "Vietnam War (US combat).ics",
+      "contentSize": "233",
+      "description": "The file of “Vietnam War (US combat)”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:df961372-395f-5299-9427-11c25ea59226"
@@ -1785,6 +2268,8 @@
       "@id": "War%20in%20Afghanistan.ics",
       "@type": "File",
       "name": "War in Afghanistan.ics",
+      "contentSize": "228",
+      "description": "The file of “War in Afghanistan”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:0a53f939-121f-514b-b652-82353c147773"
@@ -1794,6 +2279,8 @@
       "@id": "William%20McKinley.vcf",
       "@type": "File",
       "name": "William McKinley.vcf",
+      "contentSize": "110",
+      "description": "The file of “William McKinley”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:6dadad0c-21ee-5d28-888d-d453a7117a46"
@@ -1803,6 +2290,8 @@
       "@id": "Wilson%20in%20numbers.csv",
       "@type": "File",
       "name": "Wilson in numbers.csv",
+      "contentSize": "114",
+      "description": "The file of “Wilson in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:491aa4d9-0533-5836-aef1-69987cd13e7e"
@@ -1812,6 +2301,8 @@
       "@id": "Woodrow%20Wilson.vcf",
       "@type": "File",
       "name": "Woodrow Wilson.vcf",
+      "contentSize": "106",
+      "description": "The file of “Woodrow Wilson”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:3b90cbfa-16d2-5dcf-81f0-99d20fa8da67"
@@ -1821,6 +2312,8 @@
       "@id": "World%20War%20I%20(US).ics",
       "@type": "File",
       "name": "World War I (US).ics",
+      "contentSize": "226",
+      "description": "The file of “World War I (US)”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:3277397a-780e-52d9-a035-891c363e3d46"
@@ -1830,6 +2323,8 @@
       "@id": "World%20War%20II%20(US).ics",
       "@type": "File",
       "name": "World War II (US).ics",
+      "contentSize": "227",
+      "description": "The file of “World War II (US)”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:366b8c01-e1f9-556e-b8ff-b27cae22c4c3"
@@ -2031,6 +2526,63 @@
       "instrument": {
         "@id": "#app-numbers"
       }
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q1056778",
+      "@type": "CreativeWork",
+      "name": "Numbers on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q306184",
+      "@type": "CreativeWork",
+      "name": "Calendar on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q4653740",
+      "@type": "CreativeWork",
+      "name": "Notes on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q621217",
+      "@type": "CreativeWork",
+      "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q69949224",
+      "@type": "CreativeWork",
+      "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "http://purl.org/dc/terms/relation",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "relation"
+    },
+    {
+      "@id": "http://schema.org/contentLocation",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "contentLocation"
+    },
+    {
+      "@id": "http://schema.org/isBasedOn",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "isBasedOn"
+    },
+    {
+      "@id": "http://xmlns.com/foaf/0.1/depicts",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "depicts"
     }
   ]
 }

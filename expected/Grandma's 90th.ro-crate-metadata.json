@@ -39,7 +39,9 @@
       "conformsTo": {
         "@id": "https://w3id.org/souvenance/profile"
       },
-      "identifier": "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa",
+      "identifier": {
+        "@id": "#identifier"
+      },
       "name": "Grandma's 90th",
       "description": "A Souvenance Box with 8 items and 6 relations.",
       "datePublished": "2026-11-11T09:02:25Z",
@@ -86,6 +88,51 @@
         },
         {
           "@id": "#from-photos"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#contentDigest"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#edgeType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#emoji"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#isSourceFor"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#itemType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#parentOf"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#preset"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#related"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#required"
+        },
+        {
+          "@id": "urn:uuid:18515fbb-7351-5606-bceb-c190fecf1d00"
+        },
+        {
+          "@id": "urn:uuid:1b72a547-9cf5-5a2a-b153-67617229910a"
+        },
+        {
+          "@id": "urn:uuid:837bbfac-d495-58aa-8e53-c1900e9b7173"
+        },
+        {
+          "@id": "urn:uuid:9d4c45ee-7054-5667-9378-a04de506f50a"
+        },
+        {
+          "@id": "urn:uuid:c8de2446-a711-5e36-a77b-209b361e8064"
+        },
+        {
+          "@id": "urn:uuid:e6ea9286-e281-5810-b023-a5ad0fd571c5"
         }
       ]
     },
@@ -98,14 +145,35 @@
       "name": "Souvenance Box"
     },
     {
+      "@id": "#identifier",
+      "@type": "PropertyValue",
+      "name": "Box id",
+      "propertyID": "https://www.rfc-editor.org/rfc/rfc9562",
+      "value": "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "CC BY 4.0"
+    },
+    {
       "@id": "https://w3id.org/souvenance/ns#atEvent",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "atEvent",
       "rdfs:label": "atEvent",
       "rdfs:comment": "is part of (an event)"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atPlace",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "atPlace",
       "rdfs:label": "atPlace",
       "rdfs:comment": "is at (a place)",
       "rdfs:subPropertyOf": {
@@ -114,7 +182,11 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#containsPerson",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "containsPerson",
       "rdfs:label": "containsPerson",
       "rdfs:comment": "shows (a person)",
       "rdfs:subPropertyOf": {
@@ -123,25 +195,41 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#contentDigest",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "contentDigest",
       "rdfs:label": "contentDigest",
       "rdfs:comment": "A digest of the Box files the export was made from, so a tool can tell when the export is out of date."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#edgeType",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "edgeType",
       "rdfs:label": "edgeType",
       "rdfs:comment": "The relation's type or types exactly as the Box stores them"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#emoji",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "emoji",
       "rdfs:label": "emoji",
       "rdfs:comment": "The emoji shown with the word."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#isSourceFor",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "isSourceFor",
       "rdfs:label": "isSourceFor",
       "rdfs:comment": "is a source for",
       "owl:inverseOf": {
@@ -150,19 +238,31 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#itemType",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "itemType",
       "rdfs:label": "itemType",
       "rdfs:comment": "The item's type exactly as the Box stores it"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#parentOf",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "parentOf",
       "rdfs:label": "parentOf",
       "rdfs:comment": "is a parent of"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#preset",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "preset",
       "rdfs:label": "preset",
       "rdfs:comment": "The value a new member starts with."
     },
@@ -170,8 +270,10 @@
       "@id": "https://w3id.org/souvenance/ns#related",
       "@type": [
         "rdf:Property",
+        "Property",
         "owl:SymmetricProperty"
       ],
+      "name": "related",
       "rdfs:label": "related",
       "rdfs:comment": "is related to",
       "rdfs:subPropertyOf": {
@@ -180,7 +282,11 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#required",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "required",
       "rdfs:label": "required",
       "rdfs:comment": "Every member of the domain class must have a value."
     },
@@ -188,8 +294,10 @@
       "@id": "https://w3id.org/souvenance/ns#withPerson",
       "@type": [
         "rdf:Property",
+        "Property",
         "owl:SymmetricProperty"
       ],
+      "name": "withPerson",
       "rdfs:label": "withPerson",
       "rdfs:comment": "with (a person)"
     },
@@ -201,7 +309,10 @@
       "dateCreated": "2026-10-02T10:00:00+02:00",
       "dateModified": "2026-10-02T10:00:00+02:00",
       "geo": {
-        "@id": "#area-05abc64f-350a-5db7-8f32-5862df114f2d"
+        "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d"
+      },
+      "additionalProperty": {
+        "@id": "#value-05abc64f-350a-5db7-8f32-5862df114f2d-radius"
       }
     },
     {
@@ -287,22 +398,30 @@
       }
     },
     {
-      "@id": "#area-05abc64f-350a-5db7-8f32-5862df114f2d",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d"
-      },
-      "geoRadius": 150
+      "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Village hall, Garderen is",
+      "latitude": 52.2316,
+      "longitude": 5.7121,
+      "asWKT": "POINT (5.7121 52.2316)"
     },
     {
-      "@id": "#geo-05abc64f-350a-5db7-8f32-5862df114f2d",
-      "@type": "GeoCoordinates",
-      "latitude": 52.2316,
-      "longitude": 5.7121
+      "@id": "#value-05abc64f-350a-5db7-8f32-5862df114f2d-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 150,
+      "unitCode": "MTR"
     },
     {
       "@id": "urn:uuid:18515fbb-7351-5606-bceb-c190fecf1d00",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "The cake shows (a person) Oma Riet",
       "from": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
       },
@@ -317,7 +436,11 @@
     },
     {
       "@id": "urn:uuid:1b72a547-9cf5-5a2a-b153-67617229910a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "The cake is part of (an event) Grandma's 90th",
       "from": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
       },
@@ -332,7 +455,11 @@
     },
     {
       "@id": "urn:uuid:837bbfac-d495-58aa-8e53-c1900e9b7173",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Speech for Oma with (a person) Oma Riet",
       "from": {
         "@id": "urn:uuid:d934aabf-4b5a-5c4a-94c7-f52cf095e08f"
       },
@@ -347,7 +474,11 @@
     },
     {
       "@id": "urn:uuid:9d4c45ee-7054-5667-9378-a04de506f50a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Garden party shows (a person) Lotte",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -362,7 +493,11 @@
     },
     {
       "@id": "urn:uuid:c8de2446-a711-5e36-a77b-209b361e8064",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Garden party is at (a place) Village hall, Garderen",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -377,7 +512,11 @@
     },
     {
       "@id": "urn:uuid:e6ea9286-e281-5810-b023-a5ad0fd571c5",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Garden party shows (a person) Oma Riet",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -394,6 +533,8 @@
       "@id": "Cake%20recipe%20from%20Lotte.md",
       "@type": "File",
       "name": "Cake recipe from Lotte.md",
+      "contentSize": "86",
+      "description": "The file of “Cake recipe from Lotte”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:9d0cff9b-b8da-5564-9129-2229e46be861"
@@ -403,6 +544,8 @@
       "@id": "Garden%20party.jpg",
       "@type": "File",
       "name": "Garden party.jpg",
+      "contentSize": "93557",
+      "description": "The file of “Garden party”",
       "encodingFormat": "image/jpeg",
       "about": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
@@ -412,6 +555,8 @@
       "@id": "Grandma's%2090th.ics",
       "@type": "File",
       "name": "Grandma's 90th.ics",
+      "contentSize": "224",
+      "description": "The file of “Grandma's 90th”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:9ba6b0bf-8ed8-5e4f-bc8e-c814d037a2af"
@@ -421,6 +566,8 @@
       "@id": "Lotte.vcf",
       "@type": "File",
       "name": "Lotte.vcf",
+      "contentSize": "60",
+      "description": "The file of “Lotte”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:58dbf5de-84d6-5bc5-b695-1a534696e86f"
@@ -430,6 +577,8 @@
       "@id": "Oma%20Riet.vcf",
       "@type": "File",
       "name": "Oma Riet.vcf",
+      "contentSize": "66",
+      "description": "The file of “Oma Riet”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:09a50869-f8f2-5f30-a042-f127414d7a3b"
@@ -439,6 +588,8 @@
       "@id": "Speech%20for%20Oma.md",
       "@type": "File",
       "name": "Speech for Oma.md",
+      "contentSize": "93",
+      "description": "The file of “Speech for Oma”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:d934aabf-4b5a-5c4a-94c7-f52cf095e08f"
@@ -448,6 +599,8 @@
       "@id": "The%20cake.jpg",
       "@type": "File",
       "name": "The cake.jpg",
+      "contentSize": "54706",
+      "description": "The file of “The cake”",
       "encodingFormat": "image/jpeg",
       "about": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
@@ -502,11 +655,9 @@
       "@id": "#from-calendar",
       "@type": "CreateAction",
       "name": "Brought into the Box from Calendar",
-      "result": [
-        {
-          "@id": "urn:uuid:9ba6b0bf-8ed8-5e4f-bc8e-c814d037a2af"
-        }
-      ],
+      "result": {
+        "@id": "urn:uuid:9ba6b0bf-8ed8-5e4f-bc8e-c814d037a2af"
+      },
       "instrument": {
         "@id": "#app-calendar"
       }
@@ -531,11 +682,9 @@
       "@id": "#from-maps",
       "@type": "CreateAction",
       "name": "Brought into the Box from Maps",
-      "result": [
-        {
-          "@id": "urn:uuid:05abc64f-350a-5db7-8f32-5862df114f2d"
-        }
-      ],
+      "result": {
+        "@id": "urn:uuid:05abc64f-350a-5db7-8f32-5862df114f2d"
+      },
       "instrument": {
         "@id": "#app-maps"
       }
@@ -571,6 +720,68 @@
       "instrument": {
         "@id": "#app-photos"
       }
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q19788937",
+      "@type": "CreativeWork",
+      "name": "Photos on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q306184",
+      "@type": "CreativeWork",
+      "name": "Calendar on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q4653740",
+      "@type": "CreativeWork",
+      "name": "Notes on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q621217",
+      "@type": "CreativeWork",
+      "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q69949224",
+      "@type": "CreativeWork",
+      "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q70050414",
+      "@type": "CreativeWork",
+      "name": "Maps on Wikidata"
+    },
+    {
+      "@id": "http://purl.org/dc/terms/relation",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "relation"
+    },
+    {
+      "@id": "http://schema.org/contentLocation",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "contentLocation"
+    },
+    {
+      "@id": "http://schema.org/isBasedOn",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "isBasedOn"
+    },
+    {
+      "@id": "http://xmlns.com/foaf/0.1/depicts",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "depicts"
     }
   ]
 }

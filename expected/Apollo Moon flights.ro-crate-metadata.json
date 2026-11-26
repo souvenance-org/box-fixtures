@@ -39,7 +39,9 @@
       "conformsTo": {
         "@id": "https://w3id.org/souvenance/profile"
       },
-      "identifier": "urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10",
+      "identifier": {
+        "@id": "#identifier"
+      },
       "name": "Apollo Moon flights",
       "description": "A Souvenance Box with 57 items and 58 relations.",
       "datePublished": "2026-11-11T09:02:25Z",
@@ -209,6 +211,207 @@
         },
         {
           "@id": "#from-safari"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#atEvent"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#contentDigest"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#edgeType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#emoji"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#itemType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#parentOf"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#preset"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#required"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#withPerson"
+        },
+        {
+          "@id": "urn:uuid:05802076-8fe4-5922-b299-aa81946c1f30"
+        },
+        {
+          "@id": "urn:uuid:06a0646a-3cdb-5992-955a-f55d84090b91"
+        },
+        {
+          "@id": "urn:uuid:06ff8bdf-a863-5ace-a4b5-b828cea38438"
+        },
+        {
+          "@id": "urn:uuid:09f5212c-7858-537e-91f7-935042175476"
+        },
+        {
+          "@id": "urn:uuid:0f42ae8d-4815-5baa-801b-1aefdaf3a8ed"
+        },
+        {
+          "@id": "urn:uuid:14ba27c7-ef4a-57f7-8b74-dbad7ab46c49"
+        },
+        {
+          "@id": "urn:uuid:153fdd16-7753-551a-b035-b832e45f0789"
+        },
+        {
+          "@id": "urn:uuid:16049b3d-b387-581d-8ba1-b01c1ff2ae1e"
+        },
+        {
+          "@id": "urn:uuid:1b910296-c944-550b-b837-c3513cfc2418"
+        },
+        {
+          "@id": "urn:uuid:2325f964-b371-5003-867b-00686102b134"
+        },
+        {
+          "@id": "urn:uuid:24104831-24da-5ef4-897b-336072b9f23a"
+        },
+        {
+          "@id": "urn:uuid:2b910eb2-a898-5dad-a001-ad53bced5be0"
+        },
+        {
+          "@id": "urn:uuid:2df9d68a-936b-5f3b-b35a-feffbf9cb78a"
+        },
+        {
+          "@id": "urn:uuid:30798d11-dc06-563c-bb19-eab43529830c"
+        },
+        {
+          "@id": "urn:uuid:30c7b5d4-cd73-5733-8486-57e4140cbbce"
+        },
+        {
+          "@id": "urn:uuid:30cfd46c-28e1-55f0-944e-48c59d91b8a6"
+        },
+        {
+          "@id": "urn:uuid:39ac5a65-9600-5c08-9ceb-23212fa82848"
+        },
+        {
+          "@id": "urn:uuid:39f67518-f61b-5a82-bc90-ca95aa4e0fb6"
+        },
+        {
+          "@id": "urn:uuid:3aaa657f-9226-500e-8866-7eee33302492"
+        },
+        {
+          "@id": "urn:uuid:422c9a60-4c0f-5316-b35d-2f004fafb8f2"
+        },
+        {
+          "@id": "urn:uuid:48f230c4-6bc3-5605-9dac-330aa4336052"
+        },
+        {
+          "@id": "urn:uuid:4af46a06-f331-5d4e-ba0f-799370de9e08"
+        },
+        {
+          "@id": "urn:uuid:4bb43c12-7079-587d-a7a6-ea3e67976dc6"
+        },
+        {
+          "@id": "urn:uuid:5150d4e2-f8f6-5686-bb1d-3ab3ac225aa2"
+        },
+        {
+          "@id": "urn:uuid:516a8138-e3a3-539a-b0a8-96fd0e152bd3"
+        },
+        {
+          "@id": "urn:uuid:5544076d-8ae1-5522-b783-522354de6125"
+        },
+        {
+          "@id": "urn:uuid:556fe588-f2e1-5ea3-b8ce-01cbe6962165"
+        },
+        {
+          "@id": "urn:uuid:573ff70f-9a3f-54dd-a6c3-43b942a473f4"
+        },
+        {
+          "@id": "urn:uuid:5b586e77-8d51-5f46-b436-1fa67c2f4fc4"
+        },
+        {
+          "@id": "urn:uuid:5c62d92b-d1fa-5bef-abc7-c2071b16fd9a"
+        },
+        {
+          "@id": "urn:uuid:5e35c7d8-b8aa-59d4-ad40-ba2df33a4093"
+        },
+        {
+          "@id": "urn:uuid:69d7ed06-7840-515c-b072-bedb2c605d7e"
+        },
+        {
+          "@id": "urn:uuid:6cd3c9ab-eb3f-5152-be37-201ec50ba69f"
+        },
+        {
+          "@id": "urn:uuid:6f01aae7-dbe8-5899-b6b6-6e9ec48cbe93"
+        },
+        {
+          "@id": "urn:uuid:757d55fa-cbc3-5dce-958d-4401f455a538"
+        },
+        {
+          "@id": "urn:uuid:76a4b921-96b6-54b5-8228-118ba7f28c5a"
+        },
+        {
+          "@id": "urn:uuid:79560a36-5774-55ae-91df-90c88a94c59a"
+        },
+        {
+          "@id": "urn:uuid:7d31b9bf-d734-5498-a8ba-0ff5272b06ff"
+        },
+        {
+          "@id": "urn:uuid:84b27a62-76b3-5335-bb95-59761038b7d6"
+        },
+        {
+          "@id": "urn:uuid:89fd2e50-acf0-5a95-be11-fc65798f5771"
+        },
+        {
+          "@id": "urn:uuid:8dcf056e-436d-538a-8989-ae039e094adc"
+        },
+        {
+          "@id": "urn:uuid:90629493-1df8-56e6-a730-a2db2b4d5758"
+        },
+        {
+          "@id": "urn:uuid:95cef1ca-589d-508c-95b9-63a8d529e50b"
+        },
+        {
+          "@id": "urn:uuid:9afc3b37-1e85-5b73-8cfd-abdc246f75d0"
+        },
+        {
+          "@id": "urn:uuid:9b0cb424-cc70-5bd9-8c60-f7499a5fd553"
+        },
+        {
+          "@id": "urn:uuid:9cb3ed28-540f-5572-b8ca-8edae82276f9"
+        },
+        {
+          "@id": "urn:uuid:aa28944b-7e97-5a73-97db-d764c981bec8"
+        },
+        {
+          "@id": "urn:uuid:acd02b6e-a482-5acf-b707-19c324edae65"
+        },
+        {
+          "@id": "urn:uuid:b12cd513-ae15-5e0b-890a-0632cb15d0b7"
+        },
+        {
+          "@id": "urn:uuid:b4776561-ee92-5897-a012-8decffaca6d3"
+        },
+        {
+          "@id": "urn:uuid:b4bdd218-142b-5ade-a3da-9005e0fa73c0"
+        },
+        {
+          "@id": "urn:uuid:c6bb3775-6306-5c00-8325-5d4de5415f1c"
+        },
+        {
+          "@id": "urn:uuid:e61d3181-ba00-5766-9714-5b6693f02be6"
+        },
+        {
+          "@id": "urn:uuid:ee0292b0-027e-5698-a9fe-8759e9dc7382"
+        },
+        {
+          "@id": "urn:uuid:efde4d4c-ea16-5b4f-b122-290e69641cf5"
+        },
+        {
+          "@id": "urn:uuid:f05e11d4-c120-5a98-99fb-9f9286cd2bd6"
+        },
+        {
+          "@id": "urn:uuid:fbf4d20c-652d-56d2-a62b-dbce3f282d77"
+        },
+        {
+          "@id": "urn:uuid:fd4a2d4f-6ab9-5e0d-972a-0065032faff5"
         }
       ]
     },
@@ -221,14 +424,35 @@
       "name": "Souvenance Box"
     },
     {
+      "@id": "#identifier",
+      "@type": "PropertyValue",
+      "name": "Box id",
+      "propertyID": "https://www.rfc-editor.org/rfc/rfc9562",
+      "value": "urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "CC BY 4.0"
+    },
+    {
       "@id": "https://w3id.org/souvenance/ns#atEvent",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "atEvent",
       "rdfs:label": "atEvent",
       "rdfs:comment": "is part of (an event)"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atPlace",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "atPlace",
       "rdfs:label": "atPlace",
       "rdfs:comment": "is at (a place)",
       "rdfs:subPropertyOf": {
@@ -237,7 +461,11 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#containsPerson",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "containsPerson",
       "rdfs:label": "containsPerson",
       "rdfs:comment": "shows (a person)",
       "rdfs:subPropertyOf": {
@@ -246,25 +474,41 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#contentDigest",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "contentDigest",
       "rdfs:label": "contentDigest",
       "rdfs:comment": "A digest of the Box files the export was made from, so a tool can tell when the export is out of date."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#edgeType",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "edgeType",
       "rdfs:label": "edgeType",
       "rdfs:comment": "The relation's type or types exactly as the Box stores them"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#emoji",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "emoji",
       "rdfs:label": "emoji",
       "rdfs:comment": "The emoji shown with the word."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#isSourceFor",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "isSourceFor",
       "rdfs:label": "isSourceFor",
       "rdfs:comment": "is a source for",
       "owl:inverseOf": {
@@ -273,19 +517,31 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#itemType",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "itemType",
       "rdfs:label": "itemType",
       "rdfs:comment": "The item's type exactly as the Box stores it"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#parentOf",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "parentOf",
       "rdfs:label": "parentOf",
       "rdfs:comment": "is a parent of"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#preset",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "preset",
       "rdfs:label": "preset",
       "rdfs:comment": "The value a new member starts with."
     },
@@ -293,8 +549,10 @@
       "@id": "https://w3id.org/souvenance/ns#related",
       "@type": [
         "rdf:Property",
+        "Property",
         "owl:SymmetricProperty"
       ],
+      "name": "related",
       "rdfs:label": "related",
       "rdfs:comment": "is related to",
       "rdfs:subPropertyOf": {
@@ -303,7 +561,11 @@
     },
     {
       "@id": "https://w3id.org/souvenance/ns#required",
-      "@type": "rdf:Property",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "required",
       "rdfs:label": "required",
       "rdfs:comment": "Every member of the domain class must have a value."
     },
@@ -311,8 +573,10 @@
       "@id": "https://w3id.org/souvenance/ns#withPerson",
       "@type": [
         "rdf:Property",
+        "Property",
         "owl:SymmetricProperty"
       ],
+      "name": "withPerson",
       "rdfs:label": "withPerson",
       "rdfs:comment": "with (a person)"
     },
@@ -359,7 +623,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-0f0cc245-d568-527d-9075-b4b0f82d0b78"
+        "@id": "#geo-0f0cc245-d568-527d-9075-b4b0f82d0b78"
+      },
+      "additionalProperty": {
+        "@id": "#value-0f0cc245-d568-527d-9075-b4b0f82d0b78-radius"
       }
     },
     {
@@ -423,7 +690,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-1a899878-563b-5ef9-b36e-046e87daafda"
+        "@id": "#geo-1a899878-563b-5ef9-b36e-046e87daafda"
+      },
+      "additionalProperty": {
+        "@id": "#value-1a899878-563b-5ef9-b36e-046e87daafda-radius"
       }
     },
     {
@@ -435,7 +705,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-1c8ec391-4ae0-540c-9b09-11d48430efbc"
+        "@id": "#geo-1c8ec391-4ae0-540c-9b09-11d48430efbc"
+      },
+      "additionalProperty": {
+        "@id": "#value-1c8ec391-4ae0-540c-9b09-11d48430efbc-radius"
       }
     },
     {
@@ -552,7 +825,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-43ba6a5d-2c89-5e86-a8f2-f215a15ac235"
+        "@id": "#geo-43ba6a5d-2c89-5e86-a8f2-f215a15ac235"
+      },
+      "additionalProperty": {
+        "@id": "#value-43ba6a5d-2c89-5e86-a8f2-f215a15ac235-radius"
       }
     },
     {
@@ -618,7 +894,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-6132cf2c-cf03-5838-acee-60d10eff58ed"
+        "@id": "#geo-6132cf2c-cf03-5838-acee-60d10eff58ed"
+      },
+      "additionalProperty": {
+        "@id": "#value-6132cf2c-cf03-5838-acee-60d10eff58ed-radius"
       }
     },
     {
@@ -742,7 +1021,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-7739fc85-37dd-5d77-aea8-3b38d7521bd8"
+        "@id": "#geo-7739fc85-37dd-5d77-aea8-3b38d7521bd8"
+      },
+      "additionalProperty": {
+        "@id": "#value-7739fc85-37dd-5d77-aea8-3b38d7521bd8-radius"
       }
     },
     {
@@ -940,7 +1222,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-cc730776-14c1-56fa-9e4b-15638fb81477"
+        "@id": "#geo-cc730776-14c1-56fa-9e4b-15638fb81477"
+      },
+      "additionalProperty": {
+        "@id": "#value-cc730776-14c1-56fa-9e4b-15638fb81477-radius"
       }
     },
     {
@@ -962,7 +1247,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce"
+        "@id": "#geo-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce"
+      },
+      "additionalProperty": {
+        "@id": "#value-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce-radius"
       }
     },
     {
@@ -974,7 +1262,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-d2a47a36-822e-53a3-8d07-b16af904d267"
+        "@id": "#geo-d2a47a36-822e-53a3-8d07-b16af904d267"
+      },
+      "additionalProperty": {
+        "@id": "#value-d2a47a36-822e-53a3-8d07-b16af904d267-radius"
       }
     },
     {
@@ -986,7 +1277,10 @@
       "dateModified": "1968-12-21T12:00:00-05:00",
       "keywords": "apollo",
       "geo": {
-        "@id": "#area-d351b5b5-e341-51ec-aedc-99780f690006"
+        "@id": "#geo-d351b5b5-e341-51ec-aedc-99780f690006"
+      },
+      "additionalProperty": {
+        "@id": "#value-d351b5b5-e341-51ec-aedc-99780f690006-radius"
       }
     },
     {
@@ -1116,148 +1410,192 @@
       "keywords": "apollo"
     },
     {
-      "@id": "#area-0f0cc245-d568-527d-9075-b4b0f82d0b78",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-0f0cc245-d568-527d-9075-b4b0f82d0b78"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-1a899878-563b-5ef9-b36e-046e87daafda",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-1a899878-563b-5ef9-b36e-046e87daafda"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-1c8ec391-4ae0-540c-9b09-11d48430efbc",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-1c8ec391-4ae0-540c-9b09-11d48430efbc"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-43ba6a5d-2c89-5e86-a8f2-f215a15ac235",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-43ba6a5d-2c89-5e86-a8f2-f215a15ac235"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-6132cf2c-cf03-5838-acee-60d10eff58ed",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-6132cf2c-cf03-5838-acee-60d10eff58ed"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-7739fc85-37dd-5d77-aea8-3b38d7521bd8",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-7739fc85-37dd-5d77-aea8-3b38d7521bd8"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-cc730776-14c1-56fa-9e4b-15638fb81477",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-cc730776-14c1-56fa-9e4b-15638fb81477"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-d2a47a36-822e-53a3-8d07-b16af904d267",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-d2a47a36-822e-53a3-8d07-b16af904d267"
-      },
-      "geoRadius": 5000
-    },
-    {
-      "@id": "#area-d351b5b5-e341-51ec-aedc-99780f690006",
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@id": "#geo-d351b5b5-e341-51ec-aedc-99780f690006"
-      },
-      "geoRadius": 5000
-    },
-    {
       "@id": "#geo-0f0cc245-d568-527d-9075-b4b0f82d0b78",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 10 splashdown, Pacific is",
       "latitude": -15.07,
-      "longitude": -164.65
+      "longitude": -164.65,
+      "asWKT": "POINT (-164.65 -15.07)"
     },
     {
       "@id": "#geo-1a899878-563b-5ef9-b36e-046e87daafda",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Launch Complex 39A, Kennedy Space Center is",
       "latitude": 28.6083,
-      "longitude": -80.6041
+      "longitude": -80.6041,
+      "asWKT": "POINT (-80.6041 28.6083)"
     },
     {
       "@id": "#geo-1c8ec391-4ae0-540c-9b09-11d48430efbc",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 13 splashdown, Pacific is",
       "latitude": -21.63,
-      "longitude": -165.37
+      "longitude": -165.37,
+      "asWKT": "POINT (-165.37 -21.63)"
     },
     {
       "@id": "#geo-43ba6a5d-2c89-5e86-a8f2-f215a15ac235",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 11 splashdown, Pacific is",
       "latitude": 13.32,
-      "longitude": -169.15
+      "longitude": -169.15,
+      "asWKT": "POINT (-169.15 13.32)"
     },
     {
       "@id": "#geo-6132cf2c-cf03-5838-acee-60d10eff58ed",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 12 splashdown, Pacific is",
       "latitude": -15.78,
-      "longitude": -165.15
+      "longitude": -165.15,
+      "asWKT": "POINT (-165.15 -15.78)"
     },
     {
       "@id": "#geo-7739fc85-37dd-5d77-aea8-3b38d7521bd8",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 16 splashdown, Pacific is",
       "latitude": -0.72,
-      "longitude": -156.22
+      "longitude": -156.22,
+      "asWKT": "POINT (-156.22 -0.72)"
     },
     {
       "@id": "#geo-cc730776-14c1-56fa-9e4b-15638fb81477",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 14 splashdown, Pacific is",
       "latitude": -27.02,
-      "longitude": -172.67
+      "longitude": -172.67,
+      "asWKT": "POINT (-172.67 -27.02)"
     },
     {
       "@id": "#geo-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 17 splashdown, Pacific is",
       "latitude": -17.88,
-      "longitude": -166.11
+      "longitude": -166.11,
+      "asWKT": "POINT (-166.11 -17.88)"
     },
     {
       "@id": "#geo-d2a47a36-822e-53a3-8d07-b16af904d267",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 8 splashdown, Pacific is",
       "latitude": 8.1,
-      "longitude": -165.0
+      "longitude": -165.0,
+      "asWKT": "POINT (-165.0 8.1)"
     },
     {
       "@id": "#geo-d351b5b5-e341-51ec-aedc-99780f690006",
-      "@type": "GeoCoordinates",
+      "@type": [
+        "GeoCoordinates",
+        "Geometry"
+      ],
+      "name": "Where Apollo 15 splashdown, Pacific is",
       "latitude": 26.12,
-      "longitude": -158.13
+      "longitude": -158.13,
+      "asWKT": "POINT (-158.13 26.12)"
+    },
+    {
+      "@id": "#value-0f0cc245-d568-527d-9075-b4b0f82d0b78-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-1a899878-563b-5ef9-b36e-046e87daafda-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-1c8ec391-4ae0-540c-9b09-11d48430efbc-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-43ba6a5d-2c89-5e86-a8f2-f215a15ac235-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-6132cf2c-cf03-5838-acee-60d10eff58ed-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-7739fc85-37dd-5d77-aea8-3b38d7521bd8-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-cc730776-14c1-56fa-9e4b-15638fb81477-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-d2999b0d-2c95-5fd9-a3a4-bdb763a5a9ce-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-d2a47a36-822e-53a3-8d07-b16af904d267-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
+    },
+    {
+      "@id": "#value-d351b5b5-e341-51ec-aedc-99780f690006-radius",
+      "@type": "PropertyValue",
+      "name": "radius",
+      "value": 5000,
+      "unitCode": "MTR"
     },
     {
       "@id": "urn:uuid:05802076-8fe4-5922-b299-aa81946c1f30",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 14 – Fra Mauro is at (a place) Apollo 14 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1272,7 +1610,11 @@
     },
     {
       "@id": "urn:uuid:06a0646a-3cdb-5992-955a-f55d84090b91",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 15 – the first rover shows (a person) James Irwin",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -1287,7 +1629,11 @@
     },
     {
       "@id": "urn:uuid:06ff8bdf-a863-5ace-a4b5-b828cea38438",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 17 – the last footsteps shows (a person) Harrison Schmitt",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -1302,7 +1648,11 @@
     },
     {
       "@id": "urn:uuid:09f5212c-7858-537e-91f7-935042175476",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Why these numbers is related to Apollo 11 – first landing",
       "from": {
         "@id": "urn:uuid:e63dfbe2-88af-53c1-9397-6a35e82e2b9f"
       },
@@ -1317,7 +1667,11 @@
     },
     {
       "@id": "urn:uuid:0f42ae8d-4815-5baa-801b-1aefdaf3a8ed",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 12 – pinpoint landing shows (a person) Dick Gordon",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1332,7 +1686,11 @@
     },
     {
       "@id": "urn:uuid:14ba27c7-ef4a-57f7-8b74-dbad7ab46c49",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 10 – the dress rehearsal is at (a place) Apollo 10 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -1347,7 +1705,11 @@
     },
     {
       "@id": "urn:uuid:153fdd16-7753-551a-b035-b832e45f0789",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 8 – first around the Moon shows (a person) Bill Anders",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1362,7 +1724,11 @@
     },
     {
       "@id": "urn:uuid:16049b3d-b387-581d-8ba1-b01c1ff2ae1e",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 8 – first around the Moon is at (a place) Apollo 8 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1377,7 +1743,11 @@
     },
     {
       "@id": "urn:uuid:1b910296-c944-550b-b837-c3513cfc2418",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 11 – first landing shows (a person) Michael Collins",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -1392,7 +1762,11 @@
     },
     {
       "@id": "urn:uuid:2325f964-b371-5003-867b-00686102b134",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 13 – a successful failure is at (a place) Apollo 13 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1407,7 +1781,11 @@
     },
     {
       "@id": "urn:uuid:24104831-24da-5ef4-897b-336072b9f23a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 14 – Fra Mauro shows (a person) Stuart Roosa",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1422,7 +1800,11 @@
     },
     {
       "@id": "urn:uuid:2b910eb2-a898-5dad-a001-ad53bced5be0",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 12 – pinpoint landing shows (a person) Alan Bean",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1437,7 +1819,11 @@
     },
     {
       "@id": "urn:uuid:2df9d68a-936b-5f3b-b35a-feffbf9cb78a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 13 – a successful failure shows (a person) Jack Swigert",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1452,7 +1838,11 @@
     },
     {
       "@id": "urn:uuid:30798d11-dc06-563c-bb19-eab43529830c",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 12 – pinpoint landing is at (a place) Apollo 12 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1467,7 +1857,11 @@
     },
     {
       "@id": "urn:uuid:30c7b5d4-cd73-5733-8486-57e4140cbbce",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 12 in numbers is a source for Apollo 12 – pinpoint landing",
       "from": {
         "@id": "urn:uuid:05cb9562-359c-5fec-bf5c-c9ab304ef4cc"
       },
@@ -1482,7 +1876,11 @@
     },
     {
       "@id": "urn:uuid:30cfd46c-28e1-55f0-944e-48c59d91b8a6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 14 – Fra Mauro shows (a person) Edgar Mitchell",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1497,7 +1895,11 @@
     },
     {
       "@id": "urn:uuid:39ac5a65-9600-5c08-9ceb-23212fa82848",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 8 – first around the Moon shows (a person) Frank Borman",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1512,7 +1914,11 @@
     },
     {
       "@id": "urn:uuid:39f67518-f61b-5a82-bc90-ca95aa4e0fb6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 8 – first around the Moon shows (a person) Jim Lovell",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1527,7 +1933,11 @@
     },
     {
       "@id": "urn:uuid:3aaa657f-9226-500e-8866-7eee33302492",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 13 – a successful failure shows (a person) Fred Haise",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1542,7 +1952,11 @@
     },
     {
       "@id": "urn:uuid:422c9a60-4c0f-5316-b35d-2f004fafb8f2",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 11 – first landing shows (a person) Neil Armstrong",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -1557,7 +1971,11 @@
     },
     {
       "@id": "urn:uuid:48f230c4-6bc3-5605-9dac-330aa4336052",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 13 – a successful failure is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1572,7 +1990,11 @@
     },
     {
       "@id": "urn:uuid:4af46a06-f331-5d4e-ba0f-799370de9e08",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 16 – the highlands shows (a person) Ken Mattingly",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -1587,7 +2009,11 @@
     },
     {
       "@id": "urn:uuid:4bb43c12-7079-587d-a7a6-ea3e67976dc6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 17 – the last footsteps is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -1602,7 +2028,11 @@
     },
     {
       "@id": "urn:uuid:5150d4e2-f8f6-5686-bb1d-3ab3ac225aa2",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 8 – first around the Moon is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1617,7 +2047,11 @@
     },
     {
       "@id": "urn:uuid:516a8138-e3a3-539a-b0a8-96fd0e152bd3",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 10 – the dress rehearsal shows (a person) Tom Stafford",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -1632,7 +2066,11 @@
     },
     {
       "@id": "urn:uuid:5544076d-8ae1-5522-b783-522354de6125",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 12 – pinpoint landing shows (a person) Pete Conrad",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1647,7 +2085,11 @@
     },
     {
       "@id": "urn:uuid:556fe588-f2e1-5ea3-b8ce-01cbe6962165",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 16 – the highlands is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -1662,7 +2104,11 @@
     },
     {
       "@id": "urn:uuid:573ff70f-9a3f-54dd-a6c3-43b942a473f4",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 14 – Fra Mauro shows (a person) Alan Shepard",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1677,7 +2123,11 @@
     },
     {
       "@id": "urn:uuid:5b586e77-8d51-5f46-b436-1fa67c2f4fc4",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 12 – pinpoint landing is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1692,7 +2142,11 @@
     },
     {
       "@id": "urn:uuid:5c62d92b-d1fa-5bef-abc7-c2071b16fd9a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 15 – the first rover shows (a person) David Scott",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -1707,7 +2161,11 @@
     },
     {
       "@id": "urn:uuid:5e35c7d8-b8aa-59d4-ad40-ba2df33a4093",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 14 in numbers is a source for Apollo 14 – Fra Mauro",
       "from": {
         "@id": "urn:uuid:d841cb8d-7c20-5a8d-84e3-ceca0a040fbb"
       },
@@ -1722,7 +2180,11 @@
     },
     {
       "@id": "urn:uuid:69d7ed06-7840-515c-b072-bedb2c605d7e",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 10 in numbers is a source for Apollo 10 – the dress rehearsal",
       "from": {
         "@id": "urn:uuid:e0a294b7-1e21-5b10-b580-1bb1fe9ac0ba"
       },
@@ -1737,7 +2199,11 @@
     },
     {
       "@id": "urn:uuid:6cd3c9ab-eb3f-5152-be37-201ec50ba69f",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 13 – a successful failure shows (a person) Jim Lovell",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1752,7 +2218,11 @@
     },
     {
       "@id": "urn:uuid:6f01aae7-dbe8-5899-b6b6-6e9ec48cbe93",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 11 in numbers is a source for Apollo 11 – first landing",
       "from": {
         "@id": "urn:uuid:6aff1408-04a4-5681-8046-8b002c1e0501"
       },
@@ -1767,7 +2237,11 @@
     },
     {
       "@id": "urn:uuid:757d55fa-cbc3-5dce-958d-4401f455a538",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 15 – the first rover is at (a place) Apollo 15 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -1782,7 +2256,11 @@
     },
     {
       "@id": "urn:uuid:76a4b921-96b6-54b5-8228-118ba7f28c5a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 15 in numbers is a source for Apollo 15 – the first rover",
       "from": {
         "@id": "urn:uuid:44aba5e1-cf2e-50c7-bcf4-d8ea9069f288"
       },
@@ -1797,7 +2275,11 @@
     },
     {
       "@id": "urn:uuid:79560a36-5774-55ae-91df-90c88a94c59a",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 11 – first landing shows (a person) Buzz Aldrin",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -1812,7 +2294,11 @@
     },
     {
       "@id": "urn:uuid:7d31b9bf-d734-5498-a8ba-0ff5272b06ff",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 16 – the highlands shows (a person) John Young",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -1827,7 +2313,11 @@
     },
     {
       "@id": "urn:uuid:84b27a62-76b3-5335-bb95-59761038b7d6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 17 in numbers is a source for Apollo 17 – the last footsteps",
       "from": {
         "@id": "urn:uuid:ba197371-28ff-53e8-aceb-3f0c46a3cb54"
       },
@@ -1842,7 +2332,11 @@
     },
     {
       "@id": "urn:uuid:89fd2e50-acf0-5a95-be11-fc65798f5771",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 16 – the highlands is at (a place) Apollo 16 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -1857,7 +2351,11 @@
     },
     {
       "@id": "urn:uuid:8dcf056e-436d-538a-8989-ae039e094adc",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 16 in numbers is a source for Apollo 16 – the highlands",
       "from": {
         "@id": "urn:uuid:1484a9a8-d110-595e-8ab9-315121add7bb"
       },
@@ -1872,7 +2370,11 @@
     },
     {
       "@id": "urn:uuid:90629493-1df8-56e6-a730-a2db2b4d5758",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 15 – the first rover is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -1887,7 +2389,11 @@
     },
     {
       "@id": "urn:uuid:95cef1ca-589d-508c-95b9-63a8d529e50b",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo program, NASA is a source for Apollo 11 – first landing",
       "from": {
         "@id": "urn:uuid:2b397f47-7aee-5c7f-8835-0e56ee933ba7"
       },
@@ -1902,7 +2408,11 @@
     },
     {
       "@id": "urn:uuid:9afc3b37-1e85-5b73-8cfd-abdc246f75d0",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 11 – first landing is at (a place) Apollo 11 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -1917,7 +2427,11 @@
     },
     {
       "@id": "urn:uuid:9b0cb424-cc70-5bd9-8c60-f7499a5fd553",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 16 – the highlands shows (a person) Charlie Duke",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -1932,7 +2446,11 @@
     },
     {
       "@id": "urn:uuid:9cb3ed28-540f-5572-b8ca-8edae82276f9",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 10 – the dress rehearsal is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -1947,7 +2465,11 @@
     },
     {
       "@id": "urn:uuid:aa28944b-7e97-5a73-97db-d764c981bec8",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 17 – the last footsteps shows (a person) Ron Evans",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -1962,7 +2484,11 @@
     },
     {
       "@id": "urn:uuid:acd02b6e-a482-5acf-b707-19c324edae65",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Earthrise is related to Apollo 8 – first around the Moon",
       "from": {
         "@id": "urn:uuid:c365fdcf-c3b3-5112-9fe2-84d035954d0e"
       },
@@ -1977,7 +2503,11 @@
     },
     {
       "@id": "urn:uuid:b12cd513-ae15-5e0b-890a-0632cb15d0b7",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 13 in numbers is a source for Apollo 13 – a successful failure",
       "from": {
         "@id": "urn:uuid:501a3065-f8b3-5eb6-8ba9-5fec8ec69ca3"
       },
@@ -1992,7 +2522,11 @@
     },
     {
       "@id": "urn:uuid:b4776561-ee92-5897-a012-8decffaca6d3",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 15 – the first rover shows (a person) Al Worden",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -2007,7 +2541,11 @@
     },
     {
       "@id": "urn:uuid:b4bdd218-142b-5ade-a3da-9005e0fa73c0",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 11 – first landing is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -2022,7 +2560,11 @@
     },
     {
       "@id": "urn:uuid:c6bb3775-6306-5c00-8325-5d4de5415f1c",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 17 – the last footsteps is at (a place) Apollo 17 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -2037,7 +2579,11 @@
     },
     {
       "@id": "urn:uuid:e61d3181-ba00-5766-9714-5b6693f02be6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "The Saturn V is related to Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:9221c4f3-d3f4-5ca3-a094-9aac7e776739"
       },
@@ -2052,7 +2598,11 @@
     },
     {
       "@id": "urn:uuid:ee0292b0-027e-5698-a9fe-8759e9dc7382",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 17 – the last footsteps shows (a person) Gene Cernan",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -2067,7 +2617,11 @@
     },
     {
       "@id": "urn:uuid:efde4d4c-ea16-5b4f-b122-290e69641cf5",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 10 – the dress rehearsal shows (a person) John Young",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -2082,7 +2636,11 @@
     },
     {
       "@id": "urn:uuid:f05e11d4-c120-5a98-99fb-9f9286cd2bd6",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 10 – the dress rehearsal shows (a person) Gene Cernan",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -2097,7 +2655,11 @@
     },
     {
       "@id": "urn:uuid:fbf4d20c-652d-56d2-a62b-dbce3f282d77",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 14 – Fra Mauro is at (a place) Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -2112,7 +2674,11 @@
     },
     {
       "@id": "urn:uuid:fd4a2d4f-6ab9-5e0d-972a-0065032faff5",
-      "@type": "rdf:Statement",
+      "@type": [
+        "rdf:Statement",
+        "Statement"
+      ],
+      "name": "Apollo 8 in numbers is a source for Apollo 8 – first around the Moon",
       "from": {
         "@id": "urn:uuid:0a428af9-8ea7-5af6-9a7c-4238debdd427"
       },
@@ -2129,6 +2695,8 @@
       "@id": "Al%20Worden.vcf",
       "@type": "File",
       "name": "Al Worden.vcf",
+      "contentSize": "136",
+      "description": "The file of “Al Worden”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:b17ea38a-6404-52ad-906d-ca63eaf4ff45"
@@ -2138,6 +2706,8 @@
       "@id": "Alan%20Bean.vcf",
       "@type": "File",
       "name": "Alan Bean.vcf",
+      "contentSize": "133",
+      "description": "The file of “Alan Bean”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:6e8dd18e-e4cd-57f7-9ab1-2e313e14e29f"
@@ -2147,6 +2717,8 @@
       "@id": "Alan%20Shepard.vcf",
       "@type": "File",
       "name": "Alan Shepard.vcf",
+      "contentSize": "145",
+      "description": "The file of “Alan Shepard”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:641017fc-9c6e-5b42-9417-4c71db06803d"
@@ -2156,6 +2728,8 @@
       "@id": "Apollo%2010%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 10 in numbers.csv",
+      "contentSize": "67",
+      "description": "The file of “Apollo 10 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:e0a294b7-1e21-5b10-b580-1bb1fe9ac0ba"
@@ -2165,6 +2739,8 @@
       "@id": "Apollo%2010%20–%20the%20dress%20rehearsal.ics",
       "@type": "File",
       "name": "Apollo 10 – the dress rehearsal.ics",
+      "contentSize": "276",
+      "description": "The file of “Apollo 10 – the dress rehearsal”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
@@ -2174,6 +2750,8 @@
       "@id": "Apollo%2011%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 11 in numbers.csv",
+      "contentSize": "72",
+      "description": "The file of “Apollo 11 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:6aff1408-04a4-5681-8046-8b002c1e0501"
@@ -2183,6 +2761,8 @@
       "@id": "Apollo%2011%20–%20first%20landing.ics",
       "@type": "File",
       "name": "Apollo 11 – first landing.ics",
+      "contentSize": "270",
+      "description": "The file of “Apollo 11 – first landing”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
@@ -2192,6 +2772,8 @@
       "@id": "Apollo%2012%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 12 in numbers.csv",
+      "contentSize": "73",
+      "description": "The file of “Apollo 12 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:05cb9562-359c-5fec-bf5c-c9ab304ef4cc"
@@ -2201,6 +2783,8 @@
       "@id": "Apollo%2012%20–%20pinpoint%20landing.ics",
       "@type": "File",
       "name": "Apollo 12 – pinpoint landing.ics",
+      "contentSize": "273",
+      "description": "The file of “Apollo 12 – pinpoint landing”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
@@ -2210,6 +2794,8 @@
       "@id": "Apollo%2013%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 13 in numbers.csv",
+      "contentSize": "67",
+      "description": "The file of “Apollo 13 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:501a3065-f8b3-5eb6-8ba9-5fec8ec69ca3"
@@ -2219,6 +2805,8 @@
       "@id": "Apollo%2013%20–%20a%20successful%20failure.ics",
       "@type": "File",
       "name": "Apollo 13 – a successful failure.ics",
+      "contentSize": "277",
+      "description": "The file of “Apollo 13 – a successful failure”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
@@ -2228,6 +2816,8 @@
       "@id": "Apollo%2014%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 14 in numbers.csv",
+      "contentSize": "72",
+      "description": "The file of “Apollo 14 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:d841cb8d-7c20-5a8d-84e3-ceca0a040fbb"
@@ -2237,6 +2827,8 @@
       "@id": "Apollo%2014%20–%20Fra%20Mauro.ics",
       "@type": "File",
       "name": "Apollo 14 – Fra Mauro.ics",
+      "contentSize": "266",
+      "description": "The file of “Apollo 14 – Fra Mauro”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
@@ -2246,6 +2838,8 @@
       "@id": "Apollo%2015%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 15 in numbers.csv",
+      "contentSize": "74",
+      "description": "The file of “Apollo 15 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:44aba5e1-cf2e-50c7-bcf4-d8ea9069f288"
@@ -2255,6 +2849,8 @@
       "@id": "Apollo%2015%20–%20the%20first%20rover.ics",
       "@type": "File",
       "name": "Apollo 15 – the first rover.ics",
+      "contentSize": "272",
+      "description": "The file of “Apollo 15 – the first rover”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
@@ -2264,6 +2860,8 @@
       "@id": "Apollo%2016%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 16 in numbers.csv",
+      "contentSize": "74",
+      "description": "The file of “Apollo 16 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:1484a9a8-d110-595e-8ab9-315121add7bb"
@@ -2273,6 +2871,8 @@
       "@id": "Apollo%2016%20–%20the%20highlands.ics",
       "@type": "File",
       "name": "Apollo 16 – the highlands.ics",
+      "contentSize": "270",
+      "description": "The file of “Apollo 16 – the highlands”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
@@ -2282,6 +2882,8 @@
       "@id": "Apollo%2017%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 17 in numbers.csv",
+      "contentSize": "75",
+      "description": "The file of “Apollo 17 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:ba197371-28ff-53e8-aceb-3f0c46a3cb54"
@@ -2291,6 +2893,8 @@
       "@id": "Apollo%2017%20–%20the%20last%20footsteps.ics",
       "@type": "File",
       "name": "Apollo 17 – the last footsteps.ics",
+      "contentSize": "275",
+      "description": "The file of “Apollo 17 – the last footsteps”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
@@ -2300,6 +2904,8 @@
       "@id": "Apollo%208%20in%20numbers.csv",
       "@type": "File",
       "name": "Apollo 8 in numbers.csv",
+      "contentSize": "66",
+      "description": "The file of “Apollo 8 in numbers”",
       "encodingFormat": "text/csv",
       "about": {
         "@id": "urn:uuid:0a428af9-8ea7-5af6-9a7c-4238debdd427"
@@ -2309,6 +2915,8 @@
       "@id": "Apollo%208%20–%20first%20around%20the%20Moon.ics",
       "@type": "File",
       "name": "Apollo 8 – first around the Moon.ics",
+      "contentSize": "277",
+      "description": "The file of “Apollo 8 – first around the Moon”",
       "encodingFormat": "text/calendar",
       "about": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
@@ -2318,6 +2926,8 @@
       "@id": "Apollo%20Lunar%20Surface%20Journal.webloc",
       "@type": "File",
       "name": "Apollo Lunar Surface Journal.webloc",
+      "contentSize": "250",
+      "description": "The file of “Apollo Lunar Surface Journal”",
       "encodingFormat": "application/x-apple-plist",
       "about": {
         "@id": "urn:uuid:2ae4cc98-cd24-5d96-8835-ffc630be1121"
@@ -2327,6 +2937,8 @@
       "@id": "Apollo%20program,%20NASA.webloc",
       "@type": "File",
       "name": "Apollo program, NASA.webloc",
+      "contentSize": "256",
+      "description": "The file of “Apollo program, NASA”",
       "encodingFormat": "application/x-apple-plist",
       "about": {
         "@id": "urn:uuid:2b397f47-7aee-5c7f-8835-0e56ee933ba7"
@@ -2336,6 +2948,8 @@
       "@id": "Bill%20Anders.vcf",
       "@type": "File",
       "name": "Bill Anders.vcf",
+      "contentSize": "121",
+      "description": "The file of “Bill Anders”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:07a70f1c-3c0b-5b9d-a305-472e2202634d"
@@ -2345,6 +2959,8 @@
       "@id": "Buzz%20Aldrin.vcf",
       "@type": "File",
       "name": "Buzz Aldrin.vcf",
+      "contentSize": "138",
+      "description": "The file of “Buzz Aldrin”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:75320bc7-4302-57f2-9964-ddfefe6ac348"
@@ -2354,6 +2970,8 @@
       "@id": "Charlie%20Duke.vcf",
       "@type": "File",
       "name": "Charlie Duke.vcf",
+      "contentSize": "131",
+      "description": "The file of “Charlie Duke”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:1efbc097-7977-58fc-ab9b-c7b979bcf0b6"
@@ -2363,6 +2981,8 @@
       "@id": "David%20Scott.vcf",
       "@type": "File",
       "name": "David Scott.vcf",
+      "contentSize": "143",
+      "description": "The file of “David Scott”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:eb189743-c959-5b68-be9e-9484dd7cbe2c"
@@ -2372,6 +2992,8 @@
       "@id": "Dick%20Gordon.vcf",
       "@type": "File",
       "name": "Dick Gordon.vcf",
+      "contentSize": "113",
+      "description": "The file of “Dick Gordon”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:9b53ab15-1557-514f-881b-c88d018f8dab"
@@ -2381,6 +3003,8 @@
       "@id": "Earthrise.md",
       "@type": "File",
       "name": "Earthrise.md",
+      "contentSize": "115",
+      "description": "The file of “Earthrise”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:c365fdcf-c3b3-5112-9fe2-84d035954d0e"
@@ -2390,6 +3014,8 @@
       "@id": "Edgar%20Mitchell.vcf",
       "@type": "File",
       "name": "Edgar Mitchell.vcf",
+      "contentSize": "117",
+      "description": "The file of “Edgar Mitchell”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:d8f3afeb-d878-524b-abd7-645eacf799e8"
@@ -2399,6 +3025,8 @@
       "@id": "Frank%20Borman.vcf",
       "@type": "File",
       "name": "Frank Borman.vcf",
+      "contentSize": "142",
+      "description": "The file of “Frank Borman”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:64946711-3fea-5255-94c0-862b49ca9f17"
@@ -2408,6 +3036,8 @@
       "@id": "Fred%20Haise.vcf",
       "@type": "File",
       "name": "Fred Haise.vcf",
+      "contentSize": "148",
+      "description": "The file of “Fred Haise”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:b897ae45-de99-5f89-b6b2-b4148f7676fa"
@@ -2417,6 +3047,8 @@
       "@id": "Gene%20Cernan.vcf",
       "@type": "File",
       "name": "Gene Cernan.vcf",
+      "contentSize": "135",
+      "description": "The file of “Gene Cernan”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:b693cc7a-6780-53f7-9e24-43afff13b029"
@@ -2426,6 +3058,8 @@
       "@id": "Harrison%20Schmitt.vcf",
       "@type": "File",
       "name": "Harrison Schmitt.vcf",
+      "contentSize": "128",
+      "description": "The file of “Harrison Schmitt”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:19f96763-bc82-5b94-a9ad-2450567e9ae7"
@@ -2435,6 +3069,8 @@
       "@id": "Jack%20Swigert.vcf",
       "@type": "File",
       "name": "Jack Swigert.vcf",
+      "contentSize": "123",
+      "description": "The file of “Jack Swigert”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:d89fed33-7566-51b1-820f-a65bbae684c1"
@@ -2444,6 +3080,8 @@
       "@id": "James%20Irwin.vcf",
       "@type": "File",
       "name": "James Irwin.vcf",
+      "contentSize": "115",
+      "description": "The file of “James Irwin”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:0f7ad089-7a4c-5466-a485-03bb7f9c3c4b"
@@ -2453,6 +3091,8 @@
       "@id": "Jim%20Lovell.vcf",
       "@type": "File",
       "name": "Jim Lovell.vcf",
+      "contentSize": "131",
+      "description": "The file of “Jim Lovell”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:dd607ac1-5ac0-5cc6-8590-1ec6ab24e2af"
@@ -2462,6 +3102,8 @@
       "@id": "John%20Young.vcf",
       "@type": "File",
       "name": "John Young.vcf",
+      "contentSize": "127",
+      "description": "The file of “John Young”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:d22b064e-a184-5de3-bc67-23795f042dc0"
@@ -2471,6 +3113,8 @@
       "@id": "Ken%20Mattingly.vcf",
       "@type": "File",
       "name": "Ken Mattingly.vcf",
+      "contentSize": "140",
+      "description": "The file of “Ken Mattingly”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:f4def2f2-d4e5-525a-830f-933d55aa2ea4"
@@ -2480,6 +3124,8 @@
       "@id": "Michael%20Collins.vcf",
       "@type": "File",
       "name": "Michael Collins.vcf",
+      "contentSize": "144",
+      "description": "The file of “Michael Collins”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:0f3f7754-d5f3-552d-b7d6-2808f6a4d564"
@@ -2489,6 +3135,8 @@
       "@id": "Neil%20Armstrong.vcf",
       "@type": "File",
       "name": "Neil Armstrong.vcf",
+      "contentSize": "124",
+      "description": "The file of “Neil Armstrong”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:b68dbcd2-0c88-5cf1-93b3-ea34fc1bd1a0"
@@ -2498,6 +3146,8 @@
       "@id": "Pete%20Conrad.vcf",
       "@type": "File",
       "name": "Pete Conrad.vcf",
+      "contentSize": "129",
+      "description": "The file of “Pete Conrad”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:32201b58-c30a-5b5c-a14b-f779f327f2ef"
@@ -2507,6 +3157,8 @@
       "@id": "Ron%20Evans.vcf",
       "@type": "File",
       "name": "Ron Evans.vcf",
+      "contentSize": "109",
+      "description": "The file of “Ron Evans”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:fc8cdba7-ac09-55ad-a503-35a5258afa5e"
@@ -2516,6 +3168,8 @@
       "@id": "Stuart%20Roosa.vcf",
       "@type": "File",
       "name": "Stuart Roosa.vcf",
+      "contentSize": "132",
+      "description": "The file of “Stuart Roosa”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:a0374ae8-9f4c-5ce8-b1aa-89f971be972f"
@@ -2525,6 +3179,8 @@
       "@id": "The%20Saturn%20V.md",
       "@type": "File",
       "name": "The Saturn V.md",
+      "contentSize": "94",
+      "description": "The file of “The Saturn V”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:9221c4f3-d3f4-5ca3-a094-9aac7e776739"
@@ -2534,6 +3190,8 @@
       "@id": "Tom%20Stafford.vcf",
       "@type": "File",
       "name": "Tom Stafford.vcf",
+      "contentSize": "125",
+      "description": "The file of “Tom Stafford”",
       "encodingFormat": "text/vcard",
       "about": {
         "@id": "urn:uuid:1a1beea1-4a2d-53d1-9865-6bc5e99e9cdb"
@@ -2543,6 +3201,8 @@
       "@id": "Why%20these%20numbers.md",
       "@type": "File",
       "name": "Why these numbers.md",
+      "contentSize": "182",
+      "description": "The file of “Why these numbers”",
       "encodingFormat": "text/markdown",
       "about": {
         "@id": "urn:uuid:e63dfbe2-88af-53c1-9397-6a35e82e2b9f"
@@ -2831,6 +3491,73 @@
       "instrument": {
         "@id": "#app-safari"
       }
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q1056778",
+      "@type": "CreativeWork",
+      "name": "Numbers on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q306184",
+      "@type": "CreativeWork",
+      "name": "Calendar on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q35773",
+      "@type": "CreativeWork",
+      "name": "Safari on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q4653740",
+      "@type": "CreativeWork",
+      "name": "Notes on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q621217",
+      "@type": "CreativeWork",
+      "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q69949224",
+      "@type": "CreativeWork",
+      "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q70050414",
+      "@type": "CreativeWork",
+      "name": "Maps on Wikidata"
+    },
+    {
+      "@id": "http://purl.org/dc/terms/relation",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "relation"
+    },
+    {
+      "@id": "http://schema.org/contentLocation",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "contentLocation"
+    },
+    {
+      "@id": "http://schema.org/isBasedOn",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "isBasedOn"
+    },
+    {
+      "@id": "http://xmlns.com/foaf/0.1/depicts",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "depicts"
     }
   ]
 }
