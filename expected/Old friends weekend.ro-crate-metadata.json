@@ -492,7 +492,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Board games night is part of (an event) Reunion weekend",
+      "name": "Board games night is part of Reunion weekend",
       "from": {
         "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
       },
@@ -511,7 +511,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Twenty years since school with (a person) Mila",
+      "name": "Twenty years since school is with Mila",
       "from": {
         "@id": "urn:uuid:65d7cc28-5e10-5e84-bb2c-d938fa1969c0"
       },
@@ -530,7 +530,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Group photo at the lake is at (a place) Cabin near La Roche",
+      "name": "Group photo at the lake is at Cabin near La Roche",
       "from": {
         "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
       },
@@ -549,7 +549,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "The cabin is at (a place) Cabin near La Roche",
+      "name": "The cabin is at Cabin near La Roche",
       "from": {
         "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021"
       },
@@ -568,7 +568,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Group photo at the lake shows (a person) Joost",
+      "name": "Group photo at the lake shows Joost",
       "from": {
         "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
       },
@@ -587,7 +587,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Group photo at the lake shows (a person) Mila",
+      "name": "Group photo at the lake shows Mila",
       "from": {
         "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
       },
@@ -606,7 +606,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "The cabin is part of (an event) Reunion weekend",
+      "name": "The cabin is part of Reunion weekend",
       "from": {
         "@id": "urn:uuid:7e5c9cc1-5a36-51dc-833e-312a8d4a9021"
       },
@@ -625,7 +625,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Joost still can't light a fire with (a person) Joost",
+      "name": "Joost still can't light a fire is with Joost",
       "from": {
         "@id": "urn:uuid:b8ed4ed9-d2d3-5baf-9531-2fdf3f4ac588"
       },
@@ -644,7 +644,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Group photo at the lake shows (a person) Fatima",
+      "name": "Group photo at the lake shows Fatima",
       "from": {
         "@id": "urn:uuid:7799af90-a651-558b-abb1-c0ea50dbb6f6"
       },
@@ -663,7 +663,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Board games night shows (a person) Joost",
+      "name": "Board games night shows Joost",
       "from": {
         "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
       },
@@ -682,7 +682,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Board games night shows (a person) Fatima",
+      "name": "Board games night shows Fatima",
       "from": {
         "@id": "urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611"
       },

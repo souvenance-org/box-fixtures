@@ -425,7 +425,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "The cake shows (a person) Oma Riet",
+      "name": "The cake shows Oma Riet",
       "from": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
       },
@@ -444,7 +444,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "The cake is part of (an event) Grandma's 90th",
+      "name": "The cake is part of Grandma's 90th",
       "from": {
         "@id": "urn:uuid:dbc8fb2e-0a16-5272-ab2d-f98165cb0a07"
       },
@@ -463,7 +463,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Speech for Oma with (a person) Oma Riet",
+      "name": "Speech for Oma is with Oma Riet",
       "from": {
         "@id": "urn:uuid:d934aabf-4b5a-5c4a-94c7-f52cf095e08f"
       },
@@ -482,7 +482,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Garden party shows (a person) Lotte",
+      "name": "Garden party shows Lotte",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -501,7 +501,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Garden party is at (a place) Village hall, Garderen",
+      "name": "Garden party is at Village hall, Garderen",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },
@@ -520,7 +520,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Garden party shows (a person) Oma Riet",
+      "name": "Garden party shows Oma Riet",
       "from": {
         "@id": "urn:uuid:e27436e5-e5bf-517a-956c-86862d4080ad"
       },

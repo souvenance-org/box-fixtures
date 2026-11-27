@@ -1045,7 +1045,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Joe Biden is part of (an event) War in Afghanistan",
+      "name": "Joe Biden is part of War in Afghanistan",
       "from": {
         "@id": "urn:uuid:8ed2215d-cf00-539d-a37e-88e29f2b1555"
       },
@@ -1064,7 +1064,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Johnson in numbers is a source for Lyndon B. Johnson",
+      "name": "Johnson in numbers is the source for Lyndon B. Johnson",
       "from": {
         "@id": "urn:uuid:e5ebf8fc-cd10-5c05-8f2f-51fcfa5b9741"
       },
@@ -1102,7 +1102,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "George H. W. Bush is part of (an event) Gulf War",
+      "name": "George H. W. Bush is part of Gulf War",
       "from": {
         "@id": "urn:uuid:0dbcf809-1f07-589d-9358-c3b62dfe70c8"
       },
@@ -1159,7 +1159,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Nixon in numbers is a source for Richard Nixon",
+      "name": "Nixon in numbers is the source for Richard Nixon",
       "from": {
         "@id": "urn:uuid:6f2f437a-ae11-529c-a2a7-6b1eb9c488ef"
       },
@@ -1178,7 +1178,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Harry S. Truman is part of (an event) Korean War",
+      "name": "Harry S. Truman is part of Korean War",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -1197,7 +1197,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "George H. W. Bush in numbers is a source for George H. W. Bush",
+      "name": "George H. W. Bush in numbers is the source for George H. W. Bush",
       "from": {
         "@id": "urn:uuid:86667af2-d298-53c7-b076-5c5cdf5fc819"
       },
@@ -1216,7 +1216,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Obama in numbers is a source for Barack Obama",
+      "name": "Obama in numbers is the source for Barack Obama",
       "from": {
         "@id": "urn:uuid:a05f608f-f29f-5e77-b7bb-2190fe4a494f"
       },
@@ -1235,7 +1235,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Biden in numbers is a source for Joe Biden",
+      "name": "Biden in numbers is the source for Joe Biden",
       "from": {
         "@id": "urn:uuid:65696aba-0cd9-5a47-aa83-88fa48b5d30b"
       },
@@ -1292,7 +1292,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "George W. Bush in numbers is a source for George W. Bush",
+      "name": "George W. Bush in numbers is the source for George W. Bush",
       "from": {
         "@id": "urn:uuid:605eab1e-ca48-5155-9fab-48981f93f65f"
       },
@@ -1311,7 +1311,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Woodrow Wilson is part of (an event) World War I (US)",
+      "name": "Woodrow Wilson is part of World War I (US)",
       "from": {
         "@id": "urn:uuid:3b90cbfa-16d2-5dcf-81f0-99d20fa8da67"
       },
@@ -1330,7 +1330,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Barack Obama is part of (an event) War in Afghanistan",
+      "name": "Barack Obama is part of War in Afghanistan",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1349,7 +1349,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "William McKinley is part of (an event) Spanish–American War",
+      "name": "William McKinley is part of Spanish–American War",
       "from": {
         "@id": "urn:uuid:6dadad0c-21ee-5d28-888d-d453a7117a46"
       },
@@ -1406,7 +1406,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Trump in numbers is a source for Donald Trump",
+      "name": "Trump in numbers is the source for Donald Trump",
       "from": {
         "@id": "urn:uuid:349f331b-6331-5859-8aa9-517f50a86641"
       },
@@ -1444,7 +1444,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "George W. Bush is part of (an event) Iraq War",
+      "name": "George W. Bush is part of Iraq War",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -1463,7 +1463,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "McKinley in numbers is a source for William McKinley",
+      "name": "McKinley in numbers is the source for William McKinley",
       "from": {
         "@id": "urn:uuid:4a9f4fe5-89cc-5ef0-a866-36d877902fae"
       },
@@ -1482,7 +1482,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Truman in numbers is a source for Harry S. Truman",
+      "name": "Truman in numbers is the source for Harry S. Truman",
       "from": {
         "@id": "urn:uuid:503a16fb-c646-5878-a56d-c13333e5fb6c"
       },
@@ -1501,7 +1501,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Lincoln in numbers is a source for Abraham Lincoln",
+      "name": "Lincoln in numbers is the source for Abraham Lincoln",
       "from": {
         "@id": "urn:uuid:1ab0ea88-6bdb-5912-ae30-0561c654941e"
       },
@@ -1520,7 +1520,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Harry S. Truman is part of (an event) World War II (US)",
+      "name": "Harry S. Truman is part of World War II (US)",
       "from": {
         "@id": "urn:uuid:f1097019-2bfa-525a-8f06-8b5602daeb7e"
       },
@@ -1539,7 +1539,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Kennedy in numbers is a source for John F. Kennedy",
+      "name": "Kennedy in numbers is the source for John F. Kennedy",
       "from": {
         "@id": "urn:uuid:ed63d491-666f-5c43-a0ce-78779a4a9444"
       },
@@ -1577,7 +1577,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Donald Trump is part of (an event) War in Afghanistan",
+      "name": "Donald Trump is part of War in Afghanistan",
       "from": {
         "@id": "urn:uuid:6cd784fc-a124-5dc7-b9a4-59488cc0fc87"
       },
@@ -1596,7 +1596,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Barack Obama is part of (an event) Iraq War",
+      "name": "Barack Obama is part of Iraq War",
       "from": {
         "@id": "urn:uuid:8e4e282e-60b8-5048-9852-c11061648351"
       },
@@ -1634,7 +1634,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Wilson in numbers is a source for Woodrow Wilson",
+      "name": "Wilson in numbers is the source for Woodrow Wilson",
       "from": {
         "@id": "urn:uuid:491aa4d9-0533-5836-aef1-69987cd13e7e"
       },
@@ -1653,7 +1653,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Abraham Lincoln is part of (an event) American Civil War",
+      "name": "Abraham Lincoln is part of American Civil War",
       "from": {
         "@id": "urn:uuid:62a7e784-6a15-59aa-9ba2-a9f9a7372b60"
       },
@@ -1672,7 +1672,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "John F. Kennedy is part of (an event) Vietnam War (US combat)",
+      "name": "John F. Kennedy is part of Vietnam War (US combat)",
       "from": {
         "@id": "urn:uuid:e8598a62-8924-541c-a110-43609f07c6fb"
       },
@@ -1691,7 +1691,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Richard Nixon is part of (an event) Vietnam War (US combat)",
+      "name": "Richard Nixon is part of Vietnam War (US combat)",
       "from": {
         "@id": "urn:uuid:1ae4ed1c-c36b-592e-b404-92cc247ba389"
       },
@@ -1729,7 +1729,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Eisenhower in numbers is a source for Dwight D. Eisenhower",
+      "name": "Eisenhower in numbers is the source for Dwight D. Eisenhower",
       "from": {
         "@id": "urn:uuid:b87038c8-df13-508e-8059-673947460c88"
       },
@@ -1748,7 +1748,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "George W. Bush is part of (an event) War in Afghanistan",
+      "name": "George W. Bush is part of War in Afghanistan",
       "from": {
         "@id": "urn:uuid:3431b35e-db20-53d0-ade6-65ead3997778"
       },
@@ -1805,7 +1805,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Lyndon B. Johnson is part of (an event) Vietnam War (US combat)",
+      "name": "Lyndon B. Johnson is part of Vietnam War (US combat)",
       "from": {
         "@id": "urn:uuid:d9e5aae3-b964-56fb-b997-0ee774992ba5"
       },
@@ -1824,7 +1824,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Dwight D. Eisenhower is part of (an event) Korean War",
+      "name": "Dwight D. Eisenhower is part of Korean War",
       "from": {
         "@id": "urn:uuid:45e55b96-9f3b-508d-8262-5dc096604537"
       },
@@ -1843,7 +1843,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Roosevelt in numbers is a source for Franklin D. Roosevelt",
+      "name": "Roosevelt in numbers is the source for Franklin D. Roosevelt",
       "from": {
         "@id": "urn:uuid:29308c97-1d2a-5395-a47e-eff29b26b7e3"
       },
@@ -1862,7 +1862,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Franklin D. Roosevelt is part of (an event) World War II (US)",
+      "name": "Franklin D. Roosevelt is part of World War II (US)",
       "from": {
         "@id": "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"
       },

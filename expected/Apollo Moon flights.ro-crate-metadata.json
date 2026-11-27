@@ -1599,7 +1599,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 14 – Fra Mauro is at (a place) Apollo 14 splashdown, Pacific",
+      "name": "Apollo 14 – Fra Mauro is at Apollo 14 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1618,7 +1618,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 15 – the first rover shows (a person) James Irwin",
+      "name": "Apollo 15 – the first rover shows James Irwin",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -1637,7 +1637,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 17 – the last footsteps shows (a person) Harrison Schmitt",
+      "name": "Apollo 17 – the last footsteps shows Harrison Schmitt",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -1675,7 +1675,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 12 – pinpoint landing shows (a person) Dick Gordon",
+      "name": "Apollo 12 – pinpoint landing shows Dick Gordon",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1694,7 +1694,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 10 – the dress rehearsal is at (a place) Apollo 10 splashdown, Pacific",
+      "name": "Apollo 10 – the dress rehearsal is at Apollo 10 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -1713,7 +1713,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 8 – first around the Moon shows (a person) Bill Anders",
+      "name": "Apollo 8 – first around the Moon shows Bill Anders",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1732,7 +1732,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 8 – first around the Moon is at (a place) Apollo 8 splashdown, Pacific",
+      "name": "Apollo 8 – first around the Moon is at Apollo 8 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1751,7 +1751,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 11 – first landing shows (a person) Michael Collins",
+      "name": "Apollo 11 – first landing shows Michael Collins",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -1770,7 +1770,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 13 – a successful failure is at (a place) Apollo 13 splashdown, Pacific",
+      "name": "Apollo 13 – a successful failure is at Apollo 13 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1789,7 +1789,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 14 – Fra Mauro shows (a person) Stuart Roosa",
+      "name": "Apollo 14 – Fra Mauro shows Stuart Roosa",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1808,7 +1808,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 12 – pinpoint landing shows (a person) Alan Bean",
+      "name": "Apollo 12 – pinpoint landing shows Alan Bean",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1827,7 +1827,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 13 – a successful failure shows (a person) Jack Swigert",
+      "name": "Apollo 13 – a successful failure shows Jack Swigert",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1846,7 +1846,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 12 – pinpoint landing is at (a place) Apollo 12 splashdown, Pacific",
+      "name": "Apollo 12 – pinpoint landing is at Apollo 12 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -1865,7 +1865,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 12 in numbers is a source for Apollo 12 – pinpoint landing",
+      "name": "Apollo 12 in numbers is the source for Apollo 12 – pinpoint landing",
       "from": {
         "@id": "urn:uuid:05cb9562-359c-5fec-bf5c-c9ab304ef4cc"
       },
@@ -1884,7 +1884,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 14 – Fra Mauro shows (a person) Edgar Mitchell",
+      "name": "Apollo 14 – Fra Mauro shows Edgar Mitchell",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -1903,7 +1903,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 8 – first around the Moon shows (a person) Frank Borman",
+      "name": "Apollo 8 – first around the Moon shows Frank Borman",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1922,7 +1922,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 8 – first around the Moon shows (a person) Jim Lovell",
+      "name": "Apollo 8 – first around the Moon shows Jim Lovell",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -1941,7 +1941,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 13 – a successful failure shows (a person) Fred Haise",
+      "name": "Apollo 13 – a successful failure shows Fred Haise",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1960,7 +1960,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 11 – first landing shows (a person) Neil Armstrong",
+      "name": "Apollo 11 – first landing shows Neil Armstrong",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -1979,7 +1979,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 13 – a successful failure is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 13 – a successful failure is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -1998,7 +1998,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 16 – the highlands shows (a person) Ken Mattingly",
+      "name": "Apollo 16 – the highlands shows Ken Mattingly",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -2017,7 +2017,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 17 – the last footsteps is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 17 – the last footsteps is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -2036,7 +2036,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 8 – first around the Moon is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 8 – first around the Moon is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:c6181c7b-2256-5d2a-98c4-797b81f902c3"
       },
@@ -2055,7 +2055,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 10 – the dress rehearsal shows (a person) Tom Stafford",
+      "name": "Apollo 10 – the dress rehearsal shows Tom Stafford",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -2074,7 +2074,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 12 – pinpoint landing shows (a person) Pete Conrad",
+      "name": "Apollo 12 – pinpoint landing shows Pete Conrad",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -2093,7 +2093,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 16 – the highlands is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 16 – the highlands is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -2112,7 +2112,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 14 – Fra Mauro shows (a person) Alan Shepard",
+      "name": "Apollo 14 – Fra Mauro shows Alan Shepard",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -2131,7 +2131,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 12 – pinpoint landing is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 12 – pinpoint landing is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:d9f00fb8-c73d-5268-9d75-0bce3fba07d9"
       },
@@ -2150,7 +2150,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 15 – the first rover shows (a person) David Scott",
+      "name": "Apollo 15 – the first rover shows David Scott",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -2169,7 +2169,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 14 in numbers is a source for Apollo 14 – Fra Mauro",
+      "name": "Apollo 14 in numbers is the source for Apollo 14 – Fra Mauro",
       "from": {
         "@id": "urn:uuid:d841cb8d-7c20-5a8d-84e3-ceca0a040fbb"
       },
@@ -2188,7 +2188,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 10 in numbers is a source for Apollo 10 – the dress rehearsal",
+      "name": "Apollo 10 in numbers is the source for Apollo 10 – the dress rehearsal",
       "from": {
         "@id": "urn:uuid:e0a294b7-1e21-5b10-b580-1bb1fe9ac0ba"
       },
@@ -2207,7 +2207,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 13 – a successful failure shows (a person) Jim Lovell",
+      "name": "Apollo 13 – a successful failure shows Jim Lovell",
       "from": {
         "@id": "urn:uuid:3cc53f14-a65e-58d6-9c2d-eea9b402ddcd"
       },
@@ -2226,7 +2226,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 11 in numbers is a source for Apollo 11 – first landing",
+      "name": "Apollo 11 in numbers is the source for Apollo 11 – first landing",
       "from": {
         "@id": "urn:uuid:6aff1408-04a4-5681-8046-8b002c1e0501"
       },
@@ -2245,7 +2245,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 15 – the first rover is at (a place) Apollo 15 splashdown, Pacific",
+      "name": "Apollo 15 – the first rover is at Apollo 15 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -2264,7 +2264,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 15 in numbers is a source for Apollo 15 – the first rover",
+      "name": "Apollo 15 in numbers is the source for Apollo 15 – the first rover",
       "from": {
         "@id": "urn:uuid:44aba5e1-cf2e-50c7-bcf4-d8ea9069f288"
       },
@@ -2283,7 +2283,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 11 – first landing shows (a person) Buzz Aldrin",
+      "name": "Apollo 11 – first landing shows Buzz Aldrin",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -2302,7 +2302,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 16 – the highlands shows (a person) John Young",
+      "name": "Apollo 16 – the highlands shows John Young",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -2321,7 +2321,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 17 in numbers is a source for Apollo 17 – the last footsteps",
+      "name": "Apollo 17 in numbers is the source for Apollo 17 – the last footsteps",
       "from": {
         "@id": "urn:uuid:ba197371-28ff-53e8-aceb-3f0c46a3cb54"
       },
@@ -2340,7 +2340,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 16 – the highlands is at (a place) Apollo 16 splashdown, Pacific",
+      "name": "Apollo 16 – the highlands is at Apollo 16 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -2359,7 +2359,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 16 in numbers is a source for Apollo 16 – the highlands",
+      "name": "Apollo 16 in numbers is the source for Apollo 16 – the highlands",
       "from": {
         "@id": "urn:uuid:1484a9a8-d110-595e-8ab9-315121add7bb"
       },
@@ -2378,7 +2378,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 15 – the first rover is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 15 – the first rover is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -2397,7 +2397,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo program, NASA is a source for Apollo 11 – first landing",
+      "name": "Apollo program, NASA is the source for Apollo 11 – first landing",
       "from": {
         "@id": "urn:uuid:2b397f47-7aee-5c7f-8835-0e56ee933ba7"
       },
@@ -2416,7 +2416,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 11 – first landing is at (a place) Apollo 11 splashdown, Pacific",
+      "name": "Apollo 11 – first landing is at Apollo 11 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -2435,7 +2435,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 16 – the highlands shows (a person) Charlie Duke",
+      "name": "Apollo 16 – the highlands shows Charlie Duke",
       "from": {
         "@id": "urn:uuid:77145f65-ad61-5891-9dfc-b6cfb3513ebd"
       },
@@ -2454,7 +2454,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 10 – the dress rehearsal is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 10 – the dress rehearsal is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -2473,7 +2473,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 17 – the last footsteps shows (a person) Ron Evans",
+      "name": "Apollo 17 – the last footsteps shows Ron Evans",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -2511,7 +2511,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 13 in numbers is a source for Apollo 13 – a successful failure",
+      "name": "Apollo 13 in numbers is the source for Apollo 13 – a successful failure",
       "from": {
         "@id": "urn:uuid:501a3065-f8b3-5eb6-8ba9-5fec8ec69ca3"
       },
@@ -2530,7 +2530,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 15 – the first rover shows (a person) Al Worden",
+      "name": "Apollo 15 – the first rover shows Al Worden",
       "from": {
         "@id": "urn:uuid:206e0747-3810-5c0c-8087-684c407d859f"
       },
@@ -2549,7 +2549,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 11 – first landing is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 11 – first landing is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:6f236168-c03e-57cc-8bd8-53b6721eec7d"
       },
@@ -2568,7 +2568,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 17 – the last footsteps is at (a place) Apollo 17 splashdown, Pacific",
+      "name": "Apollo 17 – the last footsteps is at Apollo 17 splashdown, Pacific",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -2606,7 +2606,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 17 – the last footsteps shows (a person) Gene Cernan",
+      "name": "Apollo 17 – the last footsteps shows Gene Cernan",
       "from": {
         "@id": "urn:uuid:4d72c53d-6f92-5ef4-94c8-34ba52942369"
       },
@@ -2625,7 +2625,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 10 – the dress rehearsal shows (a person) John Young",
+      "name": "Apollo 10 – the dress rehearsal shows John Young",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -2644,7 +2644,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 10 – the dress rehearsal shows (a person) Gene Cernan",
+      "name": "Apollo 10 – the dress rehearsal shows Gene Cernan",
       "from": {
         "@id": "urn:uuid:7f6691c2-8d0c-5779-bd90-f74daa655bdb"
       },
@@ -2663,7 +2663,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 14 – Fra Mauro is at (a place) Launch Complex 39A, Kennedy Space Center",
+      "name": "Apollo 14 – Fra Mauro is at Launch Complex 39A, Kennedy Space Center",
       "from": {
         "@id": "urn:uuid:a772069f-b0a4-5cbb-a6c8-04349118787b"
       },
@@ -2682,7 +2682,7 @@
         "rdf:Statement",
         "Statement"
       ],
-      "name": "Apollo 8 in numbers is a source for Apollo 8 – first around the Moon",
+      "name": "Apollo 8 in numbers is the source for Apollo 8 – first around the Moon",
       "from": {
         "@id": "urn:uuid:0a428af9-8ea7-5af6-9a7c-4238debdd427"
       },
