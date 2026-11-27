@@ -90,6 +90,9 @@
           "@id": "#from-photos"
         },
         {
+          "@id": "#export"
+        },
+        {
           "@id": "https://w3id.org/souvenance/ns#contentDigest"
         },
         {
@@ -751,6 +754,24 @@
       "@id": "http://www.wikidata.org/entity/Q70050414",
       "@type": "CreativeWork",
       "name": "Maps on Wikidata"
+    },
+    {
+      "@id": "#exporter",
+      "@type": "SoftwareApplication",
+      "name": "souv",
+      "version": "0.1.0",
+      "url": "https://sunshine-it.eu/souvenance/index.html"
+    },
+    {
+      "@id": "#export",
+      "@type": "CreateAction",
+      "name": "Exported as an RO-Crate",
+      "instrument": {
+        "@id": "#exporter"
+      },
+      "result": {
+        "@id": "ro-crate-metadata.json"
+      }
     },
     {
       "@id": "http://purl.org/dc/terms/relation",

@@ -186,6 +186,9 @@
           "@id": "#from-numbers"
         },
         {
+          "@id": "#export"
+        },
+        {
           "@id": "https://w3id.org/souvenance/ns#atPlace"
         },
         {
@@ -2552,6 +2555,24 @@
       "@id": "http://www.wikidata.org/entity/Q69949224",
       "@type": "CreativeWork",
       "name": "Contacts on Wikidata"
+    },
+    {
+      "@id": "#exporter",
+      "@type": "SoftwareApplication",
+      "name": "souv",
+      "version": "0.1.0",
+      "url": "https://sunshine-it.eu/souvenance/index.html"
+    },
+    {
+      "@id": "#export",
+      "@type": "CreateAction",
+      "name": "Exported as an RO-Crate",
+      "instrument": {
+        "@id": "#exporter"
+      },
+      "result": {
+        "@id": "ro-crate-metadata.json"
+      }
     },
     {
       "@id": "http://purl.org/dc/terms/relation",
