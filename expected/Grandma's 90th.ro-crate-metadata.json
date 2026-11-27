@@ -37,7 +37,7 @@
       "@id": "./",
       "@type": "Dataset",
       "conformsTo": {
-        "@id": "https://w3id.org/souvenance/profile"
+        "@id": "https://w3id.org/souvenance/profile/1.0"
       },
       "identifier": {
         "@id": "#identifier"
@@ -137,12 +137,13 @@
       ]
     },
     {
-      "@id": "https://w3id.org/souvenance/profile",
+      "@id": "https://w3id.org/souvenance/profile/1.0",
       "@type": [
         "CreativeWork",
         "Profile"
       ],
-      "name": "Souvenance Box"
+      "name": "Souvenance Box",
+      "version": "1.0"
     },
     {
       "@id": "#identifier",
