@@ -1,0 +1,16 @@
+{
+  "geometry": {
+    "coordinates": [
+      3.5683,
+      51.4433
+    ],
+    "type": "Point"
+  },
+  "id": "3887D652-6DB8-57E7-9A6F-E4BDFC358FA3",
+  "properties": {
+    "address": "Vlissingen",
+    "name": "Lighthouse",
+    "radius": 80
+  },
+  "type": "Feature"
+}

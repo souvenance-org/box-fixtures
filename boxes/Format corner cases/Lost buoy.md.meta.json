@@ -1,0 +1,24 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T15:10:00+01:00",
+  "id": "B560444A-475C-5E91-8C19-543B3D7E2C6D",
+  "modified": "2026-03-01T15:10:00+01:00",
+  "place": {
+    "geometry": {
+      "coordinates": [
+        3.5967,
+        51.4425
+      ],
+      "type": "Point"
+    },
+    "properties": {
+      "name": "Buoy"
+    },
+    "type": "Feature"
+  },
+  "schemaVersion": 2,
+  "sourceApp": "Notes",
+  "tags": [],
+  "title": "Lost buoy",
+  "type": "note"
+}

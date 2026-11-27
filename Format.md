@@ -115,7 +115,7 @@ The sidecar's `type` decides. The file name only matters when a sidecar has to b
 | `voice_memo` | `.m4a`, other audio | `audio` | |
 | `person` | `.vcf`, `.vcard` | none | The vCard is the content |
 | `event` | `.ics` | none | The calendar file is the content |
-| `place` | `<name>.place.json` | `place` | The file holds `{"id": "<item id>"}`; the sidecar holds the place |
+| `place` | `<name>.place.json` | `place` | The sidecar holds the place; the file the same GeoJSON Feature with the item's `id`, kept as the sidecar says, so a GIS tool opens it. An older file holds only `{"id": "<item id>"}` |
 | `data` | `.csv`, `.tsv`, `.json`, spreadsheets | none | Shown as a table |
 | `pdf` | `.pdf` | `document` | |
 | `sketch` | `<name>.sketch.png` | `sketch` | The PNG is a rendition anyone can open |
@@ -166,7 +166,7 @@ Payloads. A member marked **required** must be there when its payload is.
 |---|---|
 | `media` | `width`, `height` (integers); `durationSec` (number); `exifDate` (date); `gps` = `{lat, lng}`, both **required**; `crop` = `{x, y, width, height}`, all **required**, each 0…1 of the picture from its top left; `text` (string: the text recognised in the picture; absent until it was looked at, `""` when it has none) |
 | `audio` | `durationSec` (number); `transcript`; `transcriptLang` |
-| `place` | `lat`, `lng`, `radiusM` (numbers), all **required**; `name`; `address`. The app writes a radius of 150, or for a place taken from the device's position (Place Here, Use Current Location) the fix's accuracy, at least 10 |
+| `place` | A GeoJSON Feature (RFC 7946): `{"type": "Feature", "geometry": {"type": "Point", "coordinates": [lng, lat]}, "properties": {"radius", "name", "address"}}`, longitude first; the Point and `radius` (metres) **required**; `name`; `address`. The app writes a radius of 150, or for a place taken from the device's position (Place Here, Use Current Location) the fix's accuracy, at least 10. Read also in the shape before it (until 2026-11-27): `lat`, `lng`, `radiusM` (numbers), all **required**; `name`; `address`. Written only as GeoJSON. `media.gps` stays `{lat, lng}`: it describes the picture's file, not the item's place |
 | `document` | `pages` (integer); `author`; `abstract` |
 | `sketch` | `width`, `height` (integers), `paper` (string, the app writes `dots`), all **required**; `strokes` (base64 of the drawing in Apple's PencilKit form); `background` (the id of the picture it was drawn over) |
 | an action | `kind`; `target` (the URL that performs it); `label` (the person's word, "Mobile") |
@@ -182,7 +182,7 @@ Four things a reader or writer on another platform must know:
 1. **A member that does not decode is read as missing.** A payload without a required member, a
    date that is not a date, a number where a string belongs: that member gets its default from
    the table and the rest of the sidecar stands. The item keeps its id. A payload is one member:
-   a `place` without `radiusM` is dropped whole. The bad value stays in the file until the item
+   a `place` without its radius (`radius` in GeoJSON, `radiusM` before it) is dropped whole. The bad value stays in the file until the item
    is next saved, and is gone after that. Write whole payloads or none.
 2. **A sidecar that exists is never replaced by an inferred one.** One that is not a JSON object
    at all (cut off, empty) is left exactly as it is, and its file is no item until the sidecar
@@ -475,6 +475,8 @@ relations are left out. Other platforms should offer the same.
 | A chosen date | `Café Zeezicht.md`: `dateChosen` | As written |
 | A date with fractions, in UTC | `Ferry timetable.md` | The same instant |
 | Members that do not decode | `Broken payload.md`: a `place` without `radiusM`, `stars` as a word, a `modified` that is not a date | Its id, title and tags as written; no `place`, no `stars`, `modified` equal to `created` |
+| A GeoJSON place without its radius | `Lost buoy.md` | No `place` |
+| A place in GeoJSON, and one before it | `Lighthouse.place.json` (a Feature, in the sidecar and the file); `Harbour.place.json` (`{lat, lng, radiusM}`, its file only the id) | Both as places; written back as GeoJSON |
 | A sidecar that is not JSON | `Torn sidecar.md`, its sidecar cut off in the middle | Not an item; listed as `unreadable`; the sidecar left as it is |
 | An unknown type | `Hologram.xyz`, `"type": "hologram"` | `file` |
 | An unknown action kind | `Departure board.png`, `"kind": "teleport"` | `custom` |

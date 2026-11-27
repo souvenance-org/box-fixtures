@@ -1820,10 +1820,18 @@
         "id" : "05ABC64F-350A-5DB7-8F32-5862DF114F2D",
         "modified" : "2026-10-02T08:00:00Z",
         "place" : {
-          "lat" : 52.2316,
-          "lng" : 5.7121,
-          "name" : "Village hall, Garderen",
-          "radiusM" : 150
+          "geometry" : {
+            "coordinates" : [
+              5.7121,
+              52.2316
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Village hall, Garderen",
+            "radius" : 150
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -2044,10 +2052,18 @@
         "id" : "7A9524E2-B2F6-5E92-8F76-295E2F37C082",
         "modified" : "2026-09-12T07:30:00Z",
         "place" : {
-          "lat" : 50.1817,
-          "lng" : 5.5752,
-          "name" : "Cabin near La Roche",
-          "radiusM" : 150
+          "geometry" : {
+            "coordinates" : [
+              5.5752,
+              50.1817
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Cabin near La Roche",
+            "radius" : 150
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -2115,6 +2131,25 @@
         "type" : "person"
       },
       "relativePath" : "Old friends weekend/Mila.vcf"
+    },
+    {
+      "meta" : {
+        "actions" : [
+
+        ],
+        "circle" : "all",
+        "created" : "2026-03-01T14:10:00Z",
+        "id" : "B560444A-475C-5E91-8C19-543B3D7E2C6D",
+        "modified" : "2026-03-01T14:10:00Z",
+        "schemaVersion" : 3,
+        "sourceApp" : "Notes",
+        "tags" : [
+
+        ],
+        "title" : "Lost buoy",
+        "type" : "note"
+      },
+      "relativePath" : "Format corner cases/Lost buoy.md"
     },
     {
       "meta" : {
@@ -2406,6 +2441,40 @@
 
         ],
         "circle" : "all",
+        "created" : "2026-03-01T07:05:00Z",
+        "id" : "3887D652-6DB8-57E7-9A6F-E4BDFC358FA3",
+        "modified" : "2026-03-01T07:05:00Z",
+        "place" : {
+          "geometry" : {
+            "coordinates" : [
+              3.5683,
+              51.4433
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "address" : "Vlissingen",
+            "name" : "Lighthouse",
+            "radius" : 80
+          },
+          "type" : "Feature"
+        },
+        "schemaVersion" : 3,
+        "sourceApp" : "Maps",
+        "tags" : [
+
+        ],
+        "title" : "Lighthouse",
+        "type" : "place"
+      },
+      "relativePath" : "Format corner cases/Lighthouse.place.json"
+    },
+    {
+      "meta" : {
+        "actions" : [
+
+        ],
+        "circle" : "all",
         "created" : "2026-03-01T07:00:00Z",
         "id" : "37857A5F-7610-5FAB-80C0-36AACAE34824",
         "modified" : "2026-03-01T07:00:00Z",
@@ -2419,11 +2488,19 @@
           "item" : "CEB63B80-BD5B-5F97-9AA3-87B159C9E9AF"
         },
         "place" : {
-          "address" : "Vlissingen",
-          "lat" : 51.4425,
-          "lng" : 3.5967,
-          "name" : "Harbour",
-          "radiusM" : 150
+          "geometry" : {
+            "coordinates" : [
+              3.5967,
+              51.4425
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "address" : "Vlissingen",
+            "name" : "Harbour",
+            "radius" : 150
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3199,10 +3276,18 @@
         "id" : "D351B5B5-E341-51EC-AEDC-99780F690006",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : 26.12,
-          "lng" : -158.13,
-          "name" : "Apollo 15 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -158.13,
+              26.12
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 15 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3224,10 +3309,18 @@
         "id" : "D2A47A36-822E-53A3-8D07-B16AF904D267",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : 8.1,
-          "lng" : -165,
-          "name" : "Apollo 8 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -165,
+              8.1
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 8 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3249,10 +3342,18 @@
         "id" : "D2999B0D-2C95-5FD9-A3A4-BDB763A5A9CE",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : -17.88,
-          "lng" : -166.11,
-          "name" : "Apollo 17 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -166.11,
+              -17.88
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 17 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3274,10 +3375,18 @@
         "id" : "CC730776-14C1-56FA-9E4B-15638FB81477",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : -27.02,
-          "lng" : -172.67,
-          "name" : "Apollo 14 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -172.67,
+              -27.02
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 14 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3299,10 +3408,18 @@
         "id" : "7739FC85-37DD-5D77-AEA8-3B38D7521BD8",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : -0.72,
-          "lng" : -156.22,
-          "name" : "Apollo 16 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -156.22,
+              -0.72
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 16 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3324,10 +3441,18 @@
         "id" : "6132CF2C-CF03-5838-ACEE-60D10EFF58ED",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : -15.78,
-          "lng" : -165.15,
-          "name" : "Apollo 12 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -165.15,
+              -15.78
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 12 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3349,10 +3474,18 @@
         "id" : "43BA6A5D-2C89-5E86-A8F2-F215A15AC235",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : 13.32,
-          "lng" : -169.15,
-          "name" : "Apollo 11 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -169.15,
+              13.32
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 11 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3374,10 +3507,18 @@
         "id" : "1C8EC391-4AE0-540C-9B09-11D48430EFBC",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : -21.63,
-          "lng" : -165.37,
-          "name" : "Apollo 13 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -165.37,
+              -21.63
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 13 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3399,10 +3540,18 @@
         "id" : "1A899878-563B-5EF9-B36E-046E87DAAFDA",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : 28.6083,
-          "lng" : -80.6041,
-          "name" : "Launch Complex 39A, Kennedy Space Center",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -80.6041,
+              28.6083
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Launch Complex 39A, Kennedy Space Center",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
@@ -3424,10 +3573,18 @@
         "id" : "0F0CC245-D568-527D-9075-B4B0F82D0B78",
         "modified" : "1968-12-21T17:00:00Z",
         "place" : {
-          "lat" : -15.07,
-          "lng" : -164.65,
-          "name" : "Apollo 10 splashdown, Pacific",
-          "radiusM" : 5000
+          "geometry" : {
+            "coordinates" : [
+              -164.65,
+              -15.07
+            ],
+            "type" : "Point"
+          },
+          "properties" : {
+            "name" : "Apollo 10 splashdown, Pacific",
+            "radius" : 5000
+          },
+          "type" : "Feature"
         },
         "schemaVersion" : 3,
         "sourceApp" : "Maps",
