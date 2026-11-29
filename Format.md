@@ -190,7 +190,8 @@ Four things a reader or writer on another platform must know:
    at all (cut off, empty) is left exactly as it is, and its file is no item until the sidecar
    can be read. Inferring (§5) is only for a file that has no sidecar file. A reader that wrote a
    fresh sidecar over one it could not read would give the item a new id for good, and every
-   relation to it would dangle.
+   relation to it would dangle. A sidecar that reads but has no `id` is given one, written to it once by a
+   reader that writes: a new id at every reading would lose the item's relations as well.
 3. **Unknown members are read past and lost on the next write.** The Swift writer encodes only
    the fields above. A field added on one platform alone disappears as soon as an iPhone edits
    the item. Adding a field means a new schema version on every platform.
@@ -436,7 +437,9 @@ Weekend in Zeeland.mem  (a zip)
    collides with the receiver's own; a name still taken gets ` 1`, ` 2`, … and never merges into the Box that has
    it. The app may refuse a new Box (the free limit).
 5. Each file becomes an item with its sidecar, in the same sub-folder. A file without a sidecar
-   gets an inferred one (§5).
+   gets an inferred one (§5). The package's own files (`memory.json`, `stack.json`, `relations.jsonl`,
+   `relation-labels.json`, `film.json`, `deck.json`) are no items at the top level only: in a sub-folder a file of
+   that name is an item, and a writer sends a top-level item of such a name under another (`stack 2.json`).
 6. An item is skipped when a file with the same extension, size and bytes is already in the boxes. One whose id
    is already in the Box being unpacked into is updated in place, file and sidecar, when the package's `modified`
    is later than its own: a Box sent again updates its items, and never over a later change made here. A new item
