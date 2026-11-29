@@ -25,7 +25,8 @@ the core reads them differently; a port passes when it reads the same. See §11.
    choice about how something looks.
 5. **Ids are stable, paths are not.** An item is its id (a UUID string; a received one that is not a UUID is replaced on import). Relations never hold a
    path, so moving and renaming break nothing. Two items with one id (a Box copied in the Finder): the
-   older keeps it, the other gets a new id, written to its sidecar by a reader that writes.
+   older keeps it, the other gets a new id, written to its sidecar by a reader that writes. Of two with the
+   same `created` the original is the file that was in its folder first, else the one with the shorter path.
 
 ## 2. The boxes folder
 
@@ -93,7 +94,8 @@ A Box is its path (§9), and also has a stable id: `.box.json` in its folder, `{
 that writes the first time it meets the Box. It moves with the folder, so a link to a Box (`souvenance://box/<path>?id=`)
 finds it after a rename anywhere; the path is the fallback. A `.mem` carries it as `memory.json`'s `id`, and a Box
 received for the first time takes it, unless a Box here has it already. A Box copied in the Finder copies its id: the
-one created first keeps it, the copy gets a new one. A `.box.json` that does not read is left as it is.
+one created first keeps it, the copy gets a new one. A `.box.json` that does not read, or that iCloud has
+not downloaded, is left as it is: the Box waits for its id.
 
 The same file may hold the Box's `license`: the terms on which others may reuse what its author made, a URL such as
 `https://creativecommons.org/licenses/by/4.0/` or a sentence. A Box without one falls under the nearest Box above it
@@ -298,7 +300,8 @@ relation. It stays in the result, and views leave it out until the item is there
 - A deletion: append a deletion line.
 - Tidying (`GraphStore.compact`, at most once a day) rewrites this device's log only: its own versions that still
   win, and its deletions that are younger than 90 days or still delete something in another log (a log iCloud has
-  not delivered yet may still hold the relation). A log it cannot read stops it; it is never taken for empty. Never
+  not delivered yet may still hold the relation). A log it cannot read, or one iCloud has not downloaded, stops it;
+  it is never taken for empty. Its own version that wins is the one written last, not the last line. Never
   touch another device's log.
 - The legacy `graph.jsonl`, when found, has its lines appended to this device's log and is then
   removed. Two devices doing so at once is harmless: equal ids merge.
@@ -343,7 +346,6 @@ change another device made arrives without a restart.
 |---|---|---|
 | `memory-views.json` | Box → `story`, `board`, `gallery`, `map` or `list` | The view a Box opens in. Shelves, the default, is an absent key. `board` is the Stack. A stored `graph` (the Graph moved to Connect) reads as the default. A key `kind:<Box>/<kind>` is the view of one kind of a Box's items opened from its shelf (`photos`, `people`, `places`, `dates`, `notes`, `links`, `voice`, `sketches`, `files`, `records`, `sheets`) |
 | `memory-thumbs.json` | Box → item id | The picture on a Box's cover |
-| `memory-stars.json` | Box → 1…5 | Stars on a Box or Smart Box |
 | `memory-reactions.json` | Box → array of emoji | Reactions on a Box. A Box is a path, not an item, so they cannot be relations |
 | `memory-films.json` | Box → array of item ids | The Box's film, in the order picked. Absent, the first six pictures by date play. An empty array: the film is taken off the Box's Story (Remove); the first six still play elsewhere |
 | `memory-stacks.json` | Box → array of item ids | A Box's Stack: its `sheet` items, in the order they are leafed through. Absent, the Stack is the automatic one, made each time and never saved |
@@ -364,8 +366,9 @@ platform may leave all of them alone: read none, write none, and never delete wh
 
 Deleting moves; nothing is removed for 30 days.
 
-- An item goes to `.boxes/trash/<item id>/`: its file, its sidecar, and `origin.json` =
-  `{"relativePath": "<where it was>", "trashed": <date>}`.
+- An item goes to `.boxes/trash/<item id>/`: its file, its sidecar, and a hidden `.origin.json` =
+  `{"relativePath": "<where it was>", "trashed": <date>}`. An id that is in the trash already gets a folder of its
+  own, `<item id> 1`.
 - A Box goes to `.boxes/trash/folders/<name>/` with `.boxes/trash/folders/<name>.origin.json` =
   `{"folder": "<where it was>", "trashed": <date>}` beside it.
 - Putting back uses the origin; if the name has been taken since, a free one.
