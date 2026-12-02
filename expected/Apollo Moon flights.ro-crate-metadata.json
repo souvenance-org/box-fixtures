@@ -9,6 +9,7 @@
       "required": "https://w3id.org/souvenance/ns#required",
       "preset": "https://w3id.org/souvenance/ns#preset",
       "many": "https://w3id.org/souvenance/ns#many",
+      "choices": "https://w3id.org/souvenance/ns#choices",
       "related": "https://w3id.org/souvenance/ns#related",
       "atPlace": "https://w3id.org/souvenance/ns#atPlace",
       "atEvent": "https://w3id.org/souvenance/ns#atEvent",
@@ -218,6 +219,9 @@
         },
         {
           "@id": "https://w3id.org/souvenance/ns#atEvent"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#choices"
         },
         {
           "@id": "https://w3id.org/souvenance/ns#contentDigest"
@@ -466,6 +470,16 @@
       "rdfs:subPropertyOf": {
         "@id": "http://schema.org/contentLocation"
       }
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#choices",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "choices",
+      "rdfs:label": "choices",
+      "rdfs:comment": "The values a member may choose from, in the order offered."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#containsPerson",
