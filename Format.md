@@ -415,8 +415,8 @@ Weekend in Zeeland.mem  (a zip)
 - A package also arrives as `.zip`, and as `.bin` when its bytes are a zip (some apps rename it).
 - `deck.json`, the Stack of packages from before Stacks were Sheet files, is skipped on unpacking.
 - `ro-crate-metadata.json` and `ro-crate-preview.html`, the Box as an RO-Crate so it reads without the app, are
-  derived: the Swift app writes them into every package it makes (`ROCrate`), `souv` into a Box it exports or packs
-  (`souv-cli-plan.md` §6.3; the two agree after JSON parsing), and both are skipped on unpacking, in a sub-Box too.
+  derived: the Swift app writes them into every package it makes (`ROCrate`), `box-cli` into a Box it exports or packs
+  (`box-cli-plan.md` §6.3; the two agree after JSON parsing), and both are skipped on unpacking, in a sub-Box too.
   So are the viewer beside them: `index.html` at the Box's top when it carries the viewer's mark
   (`<meta name="generator" content="Souvenance Box viewer">`; a Box's own `index.html` is an item, and gets no viewer),
   and the folder `ro-crate-preview_files/`. The
@@ -471,7 +471,7 @@ relations are left out. Other platforms should offer the same.
 | `mem/` | The four mock Boxes as packages |
 | `expected/index.json` | What the Swift core reads from `boxes/`: folders, the license each Box falls under, items, relations, the results of fourteen searches, what it infers for the file without a sidecar, and the file whose sidecar it cannot read |
 | `expected/mem.json` | What unpacking each package into an empty folder gives, its license among it |
-| `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package, made by `souv` (`souv-cli-plan.md` §6.3) |
+| `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package, made by `box-cli` (`box-cli-plan.md` §6.3) |
 
 "Format corner cases" holds one case for each rule that is easy to get wrong:
 

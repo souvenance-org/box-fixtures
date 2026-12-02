@@ -13,7 +13,7 @@ of any other reader of the format (`Format.md`): read the same files, get the sa
 | `mem/*.mem` | The four mock Boxes as packages, made by `Scripts/make-mem.py`, licensed CC BY 4.0 in `memory.json` |
 | `expected/index.json` | Read from `boxes/`: `folders`, `nodes` (newest first), `edges` (oldest first), `search` (query → item ids, newest first), `inferred` (the file without a sidecar → type and title), `unreadable` (the file whose sidecar cannot be read) |
 | `expected/mem.json` | Each package unpacked into an empty boxes folder: the Box it made, its items by path, the ids of its relations in file order |
-| `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package (`souv-cli-plan.md` §6.3), as `souv` makes it; the app's exporter must give the same after parsing |
+| `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package (`box-cli-plan.md` §6.3), as `box-cli` makes it; the app's exporter must give the same after parsing |
 
 ## Using them from another platform
 
@@ -51,13 +51,13 @@ python3 Scripts/mock-format.py Fixtures/boxes
 cd Packages/BoxesCore && UPDATE_FIXTURES=1 swift test --filter GoldenFixturesTests
 ```
 
-The exports come from `souv`, cloned next to this repository:
+The exports come from `box-cli`, cloned next to this repository:
 
 ```bash
-cd souv && UPDATE_FIXTURES=1 python3 -m unittest tests.test_souv.SouvTests.test_exports_are_as_expected
+cd box_cli && UPDATE_FIXTURES=1 python3 -m unittest tests.test_box_cli.BoxCliTests.test_exports_are_as_expected
 ```
 
-Compare an export with `python3 souv/tools/compare_jsonld.py a.json b.json`.
+Compare an export with `python3 box_cli/tools/compare_jsonld.py a.json b.json`.
 
 Then read the difference in `expected/` before committing it. `GoldenFixturesTests` runs with
 the rest of the core tests and fails when the core reads these files differently.
