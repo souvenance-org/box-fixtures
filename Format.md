@@ -112,6 +112,7 @@ The sidecar's `type` decides. The file name only matters when a sidecar has to b
 | `type` | Typical file | Payload | Notes |
 |---|---|---|---|
 | `note` | `.md`, `.markdown`, `.txt`, `.rtf` | none | |
+| `class` | `.md`, as a note | none | A class (Design/Model.md): what things "are a" (§6, `instance_of`), and what "is a kind of" joins. Its text is its definition, its `title` its name, its `iri` its name elsewhere. A class is one before anything is one. A Box from before version 5 has its classes as notes: a reader takes as a class an item of this type, what something "is a", either end of "is a kind of", and what a relation list's row joins (§9). Never inferred from a name |
 | `link` | `.md` holding the URL | none | `originalURL` holds the address. Never inferred from a name |
 | `image` | `.jpg`, `.heic`, `.png`, … | `media` | A video file is also typed `image`; the app shows no video |
 | `voice_memo` | `.m4a`, other audio | `audio` | |
@@ -138,7 +139,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 
 | Field | Type | When missing | Meaning |
 |---|---|---|---|
-| `schemaVersion` | integer | read as 0, then treated as current | Written as 4 (3 before `iri` and lists of values, 2 before `properties`). Migrations key on the value read; none is needed from 3 |
+| `schemaVersion` | integer | read as 0, then treated as current | Written as 5 (4 before the type `class`, 3 before `iri` and lists of values, 2 before `properties`). Migrations key on the value read; none is needed from 3 |
 | `id` | string | **a new random id at every read** | The item. A UUID; the app writes it in upper case. Always write it |
 | `type` | string | `file` | One of §3. An unknown value reads as `file` |
 | `title` | string | `""` | What the item is called; not the file name |
@@ -246,7 +247,7 @@ A line is one of three things:
 
 | Member | Type | When missing | Meaning |
 |---|---|---|---|
-| `schemaVersion` | integer | 0 | Written as 4 (3 before lists of values, 2 before `properties`) |
+| `schemaVersion` | integer | 0 | Written as 5, as a sidecar is (3 before lists of values, 2 before `properties`) |
 | `id` | string | the line is skipped | The relation. Never reused |
 | `from` | string | the line is skipped | The id of the item it starts at |
 | `to` | string | absent | The id of the other item. Absent for a reaction |
@@ -498,6 +499,7 @@ relations are left out. Other platforms should offer the same.
 | A newer version in another log | "lunch after", in log b with a later `written` | The log b version |
 | Properties of each kind | `Crossings.csv`: a number, a whole number, a boolean, a day, a list of two, and a list with an object in it | As written; the object dropped from its list |
 | A name from elsewhere | `Crossings.csv`: `iri` | As written |
+| A class before anything is one | `Ferry.md`, type `class` | As written: a class with no members |
 | A relation made from a row | "is the heart of": `relation`, `inverse`, and `properties` with a list among them | As written |
 | An "is a" | The `instance_of` relation of log a | As written |
 | A deletion in another log | The `is_source_for` relation of log a | Gone |

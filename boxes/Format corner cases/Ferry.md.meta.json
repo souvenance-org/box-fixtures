@@ -1,0 +1,11 @@
+{
+  "circle": "all",
+  "created": "2026-03-01T09:00:00+01:00",
+  "id": "9DFC3451-B44B-5413-979A-4E7A8AA54D5A",
+  "modified": "2026-03-01T09:00:00+01:00",
+  "schemaVersion": 2,
+  "sourceApp": "Souvenance",
+  "tags": [],
+  "title": "Ferry",
+  "type": "class"
+}
