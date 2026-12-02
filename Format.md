@@ -138,7 +138,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 
 | Field | Type | When missing | Meaning |
 |---|---|---|---|
-| `schemaVersion` | integer | read as 0, then treated as current | Written as 3 (2 before `properties`). Migrations key on the value read |
+| `schemaVersion` | integer | read as 0, then treated as current | Written as 4 (3 before `iri` and lists of values, 2 before `properties`). Migrations key on the value read; none is needed from 3 |
 | `id` | string | **a new random id at every read** | The item. A UUID; the app writes it in upper case. Always write it |
 | `type` | string | `file` | One of §3. An unknown value reads as `file` |
 | `title` | string | `""` | What the item is called; not the file name |
@@ -146,6 +146,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 | `modified` | date | `created` | Set by the writer on every save |
 | `sourceApp` | string | `Manual` | Free text: `Safari`, `Photos`, `Files`, … |
 | `originalURL` | string | absent | Where a link points, or where a file came from |
+| `iri` | string | absent | The item's name in the vocabulary or ontology it came from (an IRI: `http://www.wikidata.org/entity/Q11631`). The item keeps its own `id`; exports name it by that and say it is this too (`owl:sameAs`, a class `owl:equivalentClass`; `sameAs` in the RO-Crate; `skos:exactMatch`; `iri` in SQLite and Cypher). Make Records fills the item with this `iri` before one with its title (Design/Imports.md) |
 | `tags` | array of strings | `[]` | |
 | `circle` | string | `all` | Reserved; only `all` is written |
 | `note` | string | absent | The person's own note on the item |
@@ -160,7 +161,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 | `dateAssumed` | boolean | absent | True while `created` is only the moment it was added |
 | `dateChosen` | boolean | absent | True when the person chose `created` (Change date, Keep this date). A reader that shows an item on the day it happened rather than on `created` (Design/Timeline.md, "When it happened": a date in a note's text, what it is related to, its Box) never does so for this one. Nothing is computed from it otherwise |
 | `stars` | integer 1–5 | absent | Old: a favourite, from before reactions made favourites. Read as one; never written (Bas, 2026-11-26). Any other number is dropped |
-| `properties` | object: name → value | absent | Typed values (Design/Properties.md): `"Days aloft": 8.1`. A value is a string, a number or a boolean; a date is a string in ISO 8601, a day as `1969-07-16`. The property row of that name (§9) says how to read it; without one a value reads as what JSON makes it. A value that is not one of these (a list, an object, `null`) is dropped, the others stand |
+| `properties` | object: name → value | absent | Typed values (Design/Properties.md): `"Days aloft": 8.1`. A value is a string, a number or a boolean; a date is a string in ISO 8601, a day as `1969-07-16`. Several values are a list of these, in order (`"Crew": ["Armstrong", "Aldrin", "Collins"]`); their row says `many` (§9), and a list under a row that does not stands too, as a value of the wrong kind does. The property row of that name says how to read it; without one a value reads as what JSON makes it. What is not one of these (an object, `null`) is dropped, the others stand; in a list, only such elements are dropped, and a list left empty is no value |
 
 Payloads. A member marked **required** must be there when its payload is.
 
@@ -245,7 +246,7 @@ A line is one of three things:
 
 | Member | Type | When missing | Meaning |
 |---|---|---|---|
-| `schemaVersion` | integer | 0 | Written as 3 (2 before `properties`) |
+| `schemaVersion` | integer | 0 | Written as 4 (3 before lists of values, 2 before `properties`) |
 | `id` | string | the line is skipped | The relation. Never reused |
 | `from` | string | the line is skipped | The id of the item it starts at |
 | `to` | string | absent | The id of the other item. Absent for a reaction |
@@ -352,7 +353,7 @@ change another device made arrives without a restart.
 | `memory-stacks.json` | Box → array of item ids | A Box's Stack: its `sheet` items, in the order they are leafed through. Absent, the Stack is the automatic one, made each time and never saved |
 | `memory-decks.json` | Smart Box → Stack | A lens's Stack, which has no folder for Sheet files (a Box's lives in its Sheets since Design/Hypermedia.md). The Stack: `background` (`paper`, `cream`, `grey`, `black`) and `sheets`, each with `id`, `template` (`cover`, `one`, `two`, `three`, `four`, `words`, `end`, `board`, `hidden`), an optional `date`, and `cards`: `id`, `node` (an item id) or `text`, a template `slot` or a place on the 12 × 8 grid (`x`, `y`, `w`, `h`), an optional `shownAs` (`face`, `caption`: `none`, `title`, `date`, `title_and_date`; `frame`: `none`, `print`, `rounded`), and an optional `goesTo`, a `souvenance://` place a tap on the card opens |
 | `memory-boards.json` | Box → `{zoom, cards: {item id: {x, y, z}}}` | Where the cards of the older Board sit |
-| `relation-labels.json` | top-level Box, or `""` for Settings → array of `{id, emoji, label, type, hidden, inverse, domain, range, parent, value, unit, preset, required}` | The relation words the editor offers; a sub-Box uses its top-level Box's list. A Box's list holds its own rows in its own order; Settings' rows it lacks follow. `hidden` marks a row deleted in the Box, kept so the merge with Settings does not bring it back. A row without `type` is the person's own. A row is also the definition of the relations made from it (their `relation`): `inverse` is its word read backwards, `domain` and `range` the ids of the class items it joins, `parent` the id of the row it is a kind of. All four optional (Design/Ontology.md). A row with `value` is a **property row**, not a relation: `value` is `text`, `integer`, `number`, `date` or `yes_no` (another word still makes a property row, read as text), `domain` the class whose members have it, `unit` a word shown beside the number, `required` true when a member of `domain` should have it, `preset` the value a new member starts with (a template's answer, Design/Properties.md §5). It is never offered for a relation |
+| `relation-labels.json` | top-level Box, or `""` for Settings → array of `{id, emoji, label, type, hidden, inverse, domain, range, parent, value, unit, preset, required, many, iri}` | The relation words the editor offers; a sub-Box uses its top-level Box's list. A Box's list holds its own rows in its own order; Settings' rows it lacks follow. `hidden` marks a row deleted in the Box, kept so the merge with Settings does not bring it back. A row without `type` is the person's own. A row is also the definition of the relations made from it (their `relation`): `inverse` is its word read backwards, `domain` and `range` the ids of the class items it joins, `parent` the id of the row it is a kind of. All four optional (Design/Ontology.md). A row with `value` is a **property row**, not a relation: `value` is `text`, `integer`, `number`, `date` or `yes_no` (another word still makes a property row, read as text), `domain` the class whose members have it, `unit` a word shown beside the number, `required` true when a member of `domain` should have it, `preset` the value a new member starts with (a template's answer, Design/Properties.md §5), `many` true when a member may have several values (a list, §4). It is never offered for a relation. Any row may have `iri`, its name in the vocabulary it came from: exports keep the row's `urn:uuid:` and say it is this too (`owl:equivalentProperty` in the OWL and in the RO-Crate, `skos:exactMatch` in SKOS, `iri` in SQLite and Cypher), and Make Records takes the row with that `iri` before one with its word |
 | `reaction-emojis.json` | array of emoji | The reaction palette |
 | `smart-memories.json` | array of Smart Boxes | Each: `id`, `name`, `emoji`, `folder` (the Box it lives in), `matchAll`, `rules` (each with an `id`; `field`: `type`, `title`, `tag`, `note`, `created`, `memory`; `op`: `contains`, `not_contains`, `before`, `after`, `within_days`, `is_in`, `is_not_in`; `text`, `types`, `date`, `days`), an optional `interval` (`preset`: `calendar_year`, `school_year`, `custom`; `start` and `end` as `YYYY-MM-DD`, inclusive), and `note` |
 | `memory-ids.json` | package id → Box | Which Box a package was unpacked into, so that a newer package merges into it (§10) |
@@ -495,8 +496,9 @@ relations are left out. Other platforms should offer the same.
 | A file without a sidecar | `Loose note.txt` | Not in the index until inferred: a `note` titled "A heading becomes the title" |
 | An older version in another log | The 📍 relation, also in log b with an earlier `written` | The 📍 version |
 | A newer version in another log | "lunch after", in log b with a later `written` | The log b version |
-| Properties of each kind | `Crossings.csv`: a number, a whole number, a boolean, a day, and a list | The four as written; the list dropped |
-| A relation made from a row | "is the heart of": `relation`, `inverse`, and `properties` with a list among them | As written; the list dropped |
+| Properties of each kind | `Crossings.csv`: a number, a whole number, a boolean, a day, a list of two, and a list with an object in it | As written; the object dropped from its list |
+| A name from elsewhere | `Crossings.csv`: `iri` | As written |
+| A relation made from a row | "is the heart of": `relation`, `inverse`, and `properties` with a list among them | As written |
 | An "is a" | The `instance_of` relation of log a | As written |
 | A deletion in another log | The `is_source_for` relation of log a | Gone |
 | A reaction | 🔥 on the picture | A relation without `to` |

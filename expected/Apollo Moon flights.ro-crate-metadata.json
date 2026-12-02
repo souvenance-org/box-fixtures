@@ -8,6 +8,7 @@
       "emoji": "https://w3id.org/souvenance/ns#emoji",
       "required": "https://w3id.org/souvenance/ns#required",
       "preset": "https://w3id.org/souvenance/ns#preset",
+      "many": "https://w3id.org/souvenance/ns#many",
       "related": "https://w3id.org/souvenance/ns#related",
       "atPlace": "https://w3id.org/souvenance/ns#atPlace",
       "atEvent": "https://w3id.org/souvenance/ns#atEvent",
@@ -229,6 +230,9 @@
         },
         {
           "@id": "https://w3id.org/souvenance/ns#itemType"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#many"
         },
         {
           "@id": "https://w3id.org/souvenance/ns#parentOf"
@@ -528,6 +532,16 @@
       "name": "itemType",
       "rdfs:label": "itemType",
       "rdfs:comment": "The item's type exactly as the Box stores it"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#many",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "many",
+      "rdfs:label": "many",
+      "rdfs:comment": "A member may have several values."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#parentOf",
@@ -3534,7 +3548,7 @@
     {
       "@id": "#exporter",
       "@type": "SoftwareApplication",
-      "name": "souv",
+      "name": "box-cli",
       "version": "0.1.0",
       "url": "https://sunshine-it.eu/souvenance/index.html"
     },

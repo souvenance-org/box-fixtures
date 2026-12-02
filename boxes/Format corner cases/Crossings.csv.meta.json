@@ -3,8 +3,15 @@
   "created": "2026-03-01T10:30:00+01:00",
   "face": "table",
   "id": "BDA0E1AB-42C5-5758-AFBF-0AE890821F55",
+  "iri": "https://example.org/ferries/vlissingen-breskens",
   "modified": "2026-03-01T10:30:00+01:00",
   "properties": {
+    "Boats": [
+      "Prinses Maxima",
+      {
+        "name": "Prins Willem-Alexander"
+      }
+    ],
     "Fare": 2.5,
     "Ferries": 2,
     "Running": true,
