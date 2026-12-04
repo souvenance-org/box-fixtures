@@ -42,7 +42,6 @@ the core reads them differently; a port passes when it reads the same. See §11.
 └── .boxes/                        state, never content
     ├── graph-<device>.jsonl       relations, one log per device (§6)
     ├── graph.jsonl                the single log of the first versions; read, then migrated
-    ├── index-<device>.json        derived: this device's index cache (§8)
     ├── memory-*.json, …           per-Box preferences and authored arrangements (§9)
     ├── example.json               what the first launch installed (§9)
     ├── trash/                     deleted items and Boxes, kept 30 days (§9)
@@ -89,6 +88,11 @@ nothing more. A new item is written sidecar first, then the file, so a reader ne
 infers a sidecar of its own; a sidecar without its file is not an item. Moving an item moves the file, then its
 sidecar. A reader may therefore meet a moved file without its sidecar for a moment, and must not conclude that it
 has none (§5 says what it does when the sidecar really is missing).
+
+A Box may carry questions of its own (Design/Ask.md §0): `.questions.json` in its folder, an array of `{"id", "expression", "count"}`
+(`expression` a set expression as a class's `definition`, §4; `count` how many it found when last looked at). It is no item.
+In a package it is `questions.json` beside the relations; unpacked, the questions the Box has not (by `id`) are added. An entry
+a reader cannot read is kept as it is.
 
 A Box is its path (§9), and also has a stable id: `.box.json` in its folder, `{"id": "<uuid>"}`, written by a reader
 that writes the first time it meets the Box. It moves with the folder, so a link to a Box (`souvenance://box/<path>?id=`)
@@ -169,6 +173,8 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 | `dateChosen` | boolean | absent | True when the person chose `created` (Change date, Keep this date). A reader that shows an item on the day it happened rather than on `created` (Design/Timeline.md, "When it happened": a date in a note's text, what it is related to, its Box) never does so for this one. Nothing is computed from it otherwise |
 | `stars` | integer 1–5 | absent | Old: a favourite, from before reactions made favourites. Read as one; never written (Bas, 2026-11-26). Any other number is dropped |
 | `properties` | object: name → value | absent | Typed values (Design/Properties.md): `"Days aloft": 8.1`. A value is a string, a number or a boolean; a date is a string in ISO 8601, a day as `1969-07-16`. Several values are a list of these, in order (`"Crew": ["Armstrong", "Aldrin", "Collins"]`); their row says `many` (§9), and a list under a row that does not stands too, as a value of the wrong kind does. The property row of that name says how to read it; without one a value reads as what JSON makes it. What is not one of these (an object, `null`) is dropped, the others stand; in a list, only such elements are dropped, and a list left empty is no value |
+| `definition` | object | absent | A class's definition, what makes a thing one (Design/OWL.md §3), as a tree: `{"class": id}`, `{"thing": id}`, `{"and": [..]}`, `{"or": [..]}`, `{"not": x}`, `{"oneOf": [ids]}`, or a quantifier (as a relation's `quantifier.kind`) as the key of `{"relation": rowID, "to": x, "n": 3}`. A question (Design/Ask.md §0) adds `{"property": {"name", "op": "is" | "less" | "more" | "between" | "contains", "value", "to"}}` (numbers and dates by their order, `to` the far end of `between`); a restriction's `relation` may be a row's id, a word, `type:<relation type>` for a built-in one, each read from the other end with `inverse:` before it; and without a model `item:<item type>` stands for a class and `item:title`, `item:tags`, `item:note`, `item:created` for a property's name. One that does not decode is absent (point 1) |
+| `conditions` | array of the same | absent | What every member of a class meets beyond its quantified relations (OWL's `subClassOf` an expression) |
 
 Payloads. A member marked **required** must be there when its payload is.
 
@@ -268,6 +274,7 @@ A line is one of three things:
 | `inverse` | string | absent | The word read from `to` ("commanded" beside "has commander"). Absent, `label` is pointed back ("← has commander") |
 | `rating` | integer 1–5 | absent | How it is felt, 1 very negative to 5 very positive. Any other number is dropped |
 | `properties` | object: name → value | absent | Typed values on the relation itself, as on an item (§4): `"EVA minutes": 151`. A property row whose `domain` is a relation row's id is one of these (Design/Properties.md §3) |
+| `quantifier` | object | absent | Between two classes only: what the relation says of every member of `from` (an OWL restriction, Design/OWL.md §2). `kind` **required**: `some`, `only`, `value` (to a thing), `atLeast`, `atMost`, `exactly`; `n` (integer) with the last three. A class's `only` relations of one word together are their union. A reader that does not know it sees a relation between two classes |
 | `written` | number | `created` | Seconds since 1970, with fractions: when this line was appended. Only in the logs, never in a package |
 
 | Type | From → to reads | To → from reads | The other end must be |
@@ -308,8 +315,8 @@ relation. It stays in the result, and views leave it out until the item is there
 - A change: append the whole relation again with a new `written`.
 - A deletion: append a deletion line.
 - Tidying (`GraphStore.compact`, at most once a day) rewrites this device's log only: its own versions that still
-  win, and its deletions that are younger than 90 days or still delete something in another log (a log iCloud has
-  not delivered yet may still hold the relation). A log it cannot read, or one iCloud has not downloaded, stops it;
+  win, and each of its deletions once, however old (a log iCloud has not delivered yet, or a received Box sent
+  again, may still hold the relation). A log it cannot read, or one iCloud has not downloaded, stops it;
   it is never taken for empty. Its own version that wins is the one written last, not the last line. Never
   touch another device's log.
 - The legacy `graph.jsonl`, when found, has its lines appended to this device's log and is then
@@ -334,9 +341,9 @@ Built in memory when the folder is opened: every item with its sidecar, every li
 folder. Two orders are part of the behaviour: all items newest first (as in search), and the items
 of one folder by file name the way a file browser sorts ("File 2" before "File 10").
 
-`.boxes/index-<device>.json` is a cache of it: an array of `{"meta": <sidecar>, "relativePath":
-"<path>"}`, newest first, one per device because a shared cache would only cause conflicts. It
-may be deleted at any time, and another platform need not write one.
+Souvenance keeps a cache of it in the device's own Caches, outside the boxes folder: synced, it was
+megabytes uploaded after every edit. An `index-<device>.json` an older build left in `.boxes/` is
+derived, may be deleted at any time, and another platform need not write one.
 
 ## 9. The rest of `.boxes/`
 
@@ -362,7 +369,7 @@ change another device made arrives without a restart.
 | `memory-boards.json` | Box → `{zoom, cards: {item id: {x, y, z}}}` | Where the cards of the older Board sit |
 | `relation-labels.json` | top-level Box, or `""` for Settings → array of `{id, emoji, label, type, hidden, inverse, domain, range, parent, value, unit, preset, required, many, choices, symmetric, transitive, functional, iri, vocabulary}` | The relation words the editor offers; a sub-Box uses its top-level Box's list. A Box's list is its own, in its own order: Settings' list is only where a new Box starts. The standard rows (those with a built-in `type` and its word) it lacks follow, as they come; one marked `hidden` does not apply in the Box. "Is a" and "is a kind of" (`instance_of`, `subclass_of`) are never hidden: a model is made of them (Design/Knowledge.md §1). `hidden` marks a row deleted in the Box, kept so the merge with Settings does not bring it back. A row without `type` is the person's own. A row is also the definition of the relations made from it (their `relation`): `inverse` is its word read backwards, `domain` and `range` the ids of the class items it joins, `parent` the id of the row it is a kind of. All four optional (Design/Ontology.md). A relation row may say how its relations behave, each `true` or absent (Design/Model.md step 5): `symmetric`, it reads the same both ways ("is married to"); `transitive`, it passes along ("is part of": a room of a house of a street is part of the street); `functional`, an item has it to one other at most ("was born in"). Exports say them as OWL's `SymmetricProperty`, `TransitiveProperty` and `FunctionalProperty`. A row with `value` is a **property row**, not a relation: `value` is `text`, `integer`, `number`, `date`, `yes_no`, `link` (a web address: text with a scheme, `https://…`, `mailto:…`) or `choice` (text, one of the row's `choices`, an array of strings in the order offered) (another word still makes a property row, read as text; a reader that does not know `link` or `choice` reads the value as text), `domain` the class whose members have it, `unit` a word shown beside the number, `required` true when a member of `domain` should have it, `preset` the value a new member starts with (a template's answer, Design/Properties.md §5), `many` true when a member may have several values (a list, §4). It is never offered for a relation. Any row may have `iri`, its name in the vocabulary it came from: exports keep the row's `urn:uuid:` and say it is this too (`owl:equivalentProperty` in the OWL and in the RO-Crate, `skos:exactMatch` in SKOS, `iri` in SQLite and Cypher), and Make Records takes the row with that `iri` before one with its word. A row with `vocabulary` (a URL) was copied from that vocabulary, as an item can be (§4), and is exported and refreshed as one |
 | `reaction-emojis.json` | array of emoji | The reaction palette |
-| `smart-memories.json` | array of Smart Boxes | Each: `id`, `name`, `emoji`, `folder` (the Box it lives in), `matchAll`, `rules` (each with an `id`; `field`: `type`, `title`, `tag`, `note`, `created`, `memory`; `op`: `contains`, `not_contains`, `before`, `after`, `within_days`, `is_in`, `is_not_in`; `text`, `types`, `date`, `days`), an optional `interval` (`preset`: `calendar_year`, `school_year`, `custom`; `start` and `end` as `YYYY-MM-DD`, inclusive), and `note` |
+| `smart-memories.json` | array of Smart Boxes | Each: `id`, `name`, `emoji`, `folder` (the Box it lives in), `matchAll`, `rules` (each with an `id`; `field`: `type`, `title`, `tag`, `note`, `created`, `memory`; `op`: `contains`, `not_contains`, `before`, `after`, `within_days`, `is_in`, `is_not_in`; `text`, `types`, `date`, `days`), an optional `interval` (`preset`: `calendar_year`, `school_year`, `custom`; `start` and `end` as `YYYY-MM-DD`, inclusive), `note`, and for a question kept in Ask (Design/Ask.md §0) `question` (a set expression, §4's `definition`: the items that are its first class and meet the rest, asked before the rules) with `answered` (how many it found when last looked at). A reader that does not know `question` must not show the Smart Box as matching everything |
 | `memory-ids.json` | package id → Box | Which Box a package was unpacked into, so that a newer package merges into it (§10) |
 | `example.json` | `{folder, nodeIDs, welcomeNodeID, installed, project}` | What the first launch installed ("Summer by the sea"; `project` is the Box "Apollo Moon flights" was unpacked into), so it is installed once and can be removed |
 | `index-<device>.json` | see §8 | Derived |
