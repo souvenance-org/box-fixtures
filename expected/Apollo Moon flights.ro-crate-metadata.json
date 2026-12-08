@@ -10,6 +10,8 @@
       "preset": "https://w3id.org/souvenance/ns#preset",
       "many": "https://w3id.org/souvenance/ns#many",
       "choices": "https://w3id.org/souvenance/ns#choices",
+      "quantifier": "https://w3id.org/souvenance/ns#quantifier",
+      "quantifierCount": "https://w3id.org/souvenance/ns#quantifierCount",
       "related": "https://w3id.org/souvenance/ns#related",
       "atPlace": "https://w3id.org/souvenance/ns#atPlace",
       "atEvent": "https://w3id.org/souvenance/ns#atEvent",
@@ -21,7 +23,8 @@
       "word": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
       "to": "http://www.w3.org/1999/02/22-rdf-syntax-ns#object",
       "uuid": "urn:uuid:",
-      "owl": "http://www.w3.org/2002/07/owl#"
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
     }
   ],
   "@graph": [
@@ -243,6 +246,12 @@
         },
         {
           "@id": "https://w3id.org/souvenance/ns#preset"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#quantifier"
+        },
+        {
+          "@id": "https://w3id.org/souvenance/ns#quantifierCount"
         },
         {
           "@id": "https://w3id.org/souvenance/ns#required"
@@ -576,6 +585,26 @@
       "name": "preset",
       "rdfs:label": "preset",
       "rdfs:comment": "The value a new member starts with."
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#quantifier",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "quantifier",
+      "rdfs:label": "quantifier",
+      "rdfs:comment": "How the relation holds for every member of its from class, exactly as the Box stores it"
+    },
+    {
+      "@id": "https://w3id.org/souvenance/ns#quantifierCount",
+      "@type": [
+        "rdf:Property",
+        "Property"
+      ],
+      "name": "quantifierCount",
+      "rdfs:label": "quantifierCount",
+      "rdfs:comment": "The number of an atLeast, atMost or exactly quantifier."
     },
     {
       "@id": "https://w3id.org/souvenance/ns#related",
