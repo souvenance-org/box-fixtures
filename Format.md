@@ -3,30 +3,19 @@
 **Status:** built. Describes the format as Build 75 writes it (schema version 3), checked against `Packages/BoxesCore`
 and its tests on 23 November 2026.
 
-What a boxes folder holds, byte by rule, for anyone who reads or writes the same folder from other code: the Android
-app, the web app, a script.
+What a boxes folder holds, byte by rule, for anyone who reads or writes the same folder from other code: the Android app, the web app, a script.
 
-This is the contract between platforms. A Box written on an iPhone must open unchanged anywhere
-else, and the reverse. Where `DESIGN.md` §2–6 says something else, this document is right: that
-one was written before the code.
+This is the contract between platforms. A Box written on an iPhone must open unchanged anywhere else, and the reverse. Where `DESIGN.md` §2–6 says something else, this document is right: that one was written before the code.
 
-The contract is tested. `Fixtures/` holds a boxes folder and four packages, and
-`Fixtures/expected/` holds what the Swift core reads from them. `GoldenFixturesTests` fails when
-the core reads them differently; a port passes when it reads the same. See §11.
+The contract is tested. `Fixtures/` holds a boxes folder and four packages, and `Fixtures/expected/` holds what the Swift core reads from them. `GoldenFixturesTests` fails when the core reads them differently; a port passes when it reads the same. See §11.
 
 ## 1. The rules
 
-1. **File is truth.** Every item is an ordinary file in a folder. Delete every app and the
-   content is still there, readable.
-2. **Metadata is a sidecar.** `<file>.meta.json` beside each file. The file itself is never
-   changed to hold metadata.
+1. **File is truth.** Every item is an ordinary file in a folder. Delete every app and the content is still there, readable.
+2. **Metadata is a sidecar.** `<file>.meta.json` beside each file. The file itself is never changed to hold metadata.
 3. **Relations are separate.** Append-only logs in `.boxes/`, one per device. Never in a sidecar.
-4. **The rest is derived or a preference.** Everything else in `.boxes/` can be rebuilt, or is a
-   choice about how something looks.
-5. **Ids are stable, paths are not.** An item is its id (a UUID string; a received one that is not a UUID is replaced on import). Relations never hold a
-   path, so moving and renaming break nothing. Two items with one id (a Box copied in the Finder): the
-   older keeps it, the other gets a new id, written to its sidecar by a reader that writes. Of two with the
-   same `created` the original is the file that was in its folder first, else the one with the shorter path.
+4. **The rest is derived or a preference.** Everything else in `.boxes/` can be rebuilt, or is a choice about how something looks.
+5. **Ids are stable, paths are not.** An item is its id (a UUID string; a received one that is not a UUID is replaced on import). Relations never hold a path, so moving and renaming break nothing. Two items with one id (a Box copied in the Finder): the older keeps it, the other gets a new id, written to its sidecar by a reader that writes. Of two with the same `created` the original is the file that was in its folder first, else the one with the shorter path.
 
 ## 2. The boxes folder
 
@@ -49,21 +38,13 @@ the core reads them differently; a port passes when it reads the same. See §11.
     └── waiting/                   packages too big for the Share Extension to unpack
 ```
 
-- **An item** is a regular file whose name does not start with `.` and does not end in
-  `.meta.json`. Hidden files are never items. Hidden folders, `.boxes` among them, are never
-  entered.
-- **A Box** is any folder that is not hidden, at any depth. Its identity is its path relative to
-  the root, with `/` between the parts; the root is `""`. The app shows a path as a Box and its
-  sub-Boxes.
-- **Opening a root** makes the root, `Inbox`, `.boxes`, `.boxes/trash` and `.boxes/staging` if
-  they are missing. Nothing else is written until something changes.
-- **`Outbox`** at the top level is a leftover of older builds, which kept exported packages there. The app no longer
-  writes it and does not show it as a Box; its items are still read.
-- **Paths** in every file of the format are relative to the root. Never store an absolute path:
-  the root moves between the container, a chosen folder and iCloud Drive.
+- **An item** is a regular file whose name does not start with `.` and does not end in `.meta.json`. Hidden files are never items. Hidden folders, `.boxes` among them, are never entered.
+- **A Box** is any folder that is not hidden, at any depth. Its identity is its path relative to the root, with `/` between the parts; the root is `""`. The app shows a path as a Box and its sub-Boxes.
+- **Opening a root** makes the root, `Inbox`, `.boxes`, `.boxes/trash` and `.boxes/staging` if they are missing. Nothing else is written until something changes.
+- **`Outbox`** at the top level is a leftover of older builds, which kept exported packages there. The app no longer writes it and does not show it as a Box; its items are still read. 
+- **Paths** in every file of the format are relative to the root. Never store an absolute path: the root moves between the container, a chosen folder and iCloud Drive.
 - **iCloud Drive** stands in for a file it has not downloaded with a hidden `.<name>.icloud`.
-  Such a file is listed under its real name. An item whose sidecar is still a placeholder waits:
-  it is not given a new sidecar, which would give it a new id.
+  Such a file is listed under its real name. An item whose sidecar is still a placeholder waits: it is not given a new sidecar, which would give it a new id.
 
 ### File names
 
@@ -125,7 +106,7 @@ The sidecar's `type` decides. The file name only matters when a sidecar has to b
 | `link` | `.md` holding the URL | none | `originalURL` holds the address. Never inferred from a name |
 | `image` | `.jpg`, `.heic`, `.png`, … | `media` | A video file is also typed `image`; the app shows no video |
 | `voice_memo` | `.m4a`, other audio | `audio` | |
-| `person` | `.vcf`, `.vcard` | none | The vCard is the content |
+| `person` | `.vcf`, `.vcard` | none | The vCard is the content. For a `.vcf` whose `BDAY` is a day with a year, the app shows it as the property "Born", over one in the sidecar, and does not write it there |
 | `event` | `.ics` | none | The calendar file is the content |
 | `place` | `<name>.place.json` | `place` | The sidecar holds the place; the file the same GeoJSON Feature with the item's `id`, kept as the sidecar says, so a GIS tool opens it. An older file holds only `{"id": "<item id>"}` |
 | `data` | `.csv`, `.tsv`, `.json`, spreadsheets | none | Shown as a table |
@@ -173,7 +154,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 | `dateChosen` | boolean | absent | True when the person chose `created` (Change date, Keep this date). A reader that shows an item on the day it happened rather than on `created` (Design/Timeline.md, "When it happened": a date in a note's text, what it is related to, its Box) never does so for this one. Nothing is computed from it otherwise |
 | `stars` | integer 1–5 | absent | Old: a favourite, from before reactions made favourites. Read as one; never written (Bas, 2026-11-26). Any other number is dropped |
 | `properties` | object: name → value | absent | Typed values (Design/Properties.md): `"Days aloft": 8.1`. A value is a string, a number or a boolean; a date is a string in ISO 8601, a day as `1969-07-16`. Several values are a list of these, in order (`"Crew": ["Armstrong", "Aldrin", "Collins"]`); their row says `many` (§9), and a list under a row that does not stands too, as a value of the wrong kind does. The property row of that name says how to read it; without one a value reads as what JSON makes it. What is not one of these (an object, `null`) is dropped, the others stand; in a list, only such elements are dropped, and a list left empty is no value |
-| `definition` | object | absent | A class's definition, what makes a thing one (Design/OWL.md §3), as a tree: `{"class": id}`, `{"thing": id}`, `{"and": [..]}`, `{"or": [..]}`, `{"not": x}`, `{"oneOf": [ids]}`, or a quantifier (as a relation's `quantifier.kind`) as the key of `{"relation": rowID, "to": x, "n": 3}`. A question (Design/Ask.md §0) adds `{"property": {"name", "op": "is" | "less" | "more" | "between" | "contains", "value", "to"}}` (numbers and dates by their order, `to` the far end of `between`); a restriction's `relation` may be a row's id, a word, `type:<relation type>` for a built-in one, each read from the other end with `inverse:` before it; and without a model `item:<item type>` stands for a class and `item:title`, `item:tags`, `item:note`, `item:created` for a property's name. One that does not decode is absent (point 1) |
+| `definition` | object | absent | A class's definition, what makes a thing one (Design/OWL.md §3), as a tree: `{"class": id}`, `{"thing": id}`, `{"and": [..]}`, `{"or": [..]}`, `{"not": x}`, `{"oneOf": [ids]}`, or a quantifier (as a relation's `quantifier.kind`) as the key of `{"relation": rowID, "to": x, "n": 3}`. A question (Design/Ask.md §0) adds `{"property": {"name", "op": "is" | "less" | "more" | "between" | "contains" | "empty", "value", "to"}}` (numbers and dates by their order, `to` the far end of `between`; `empty`, "has no value", takes neither and holds for a thing the property is not set on, which any other comparison leaves undecided; OWL says it as `maxCardinality` 0, and the RO-Crate does not write an expression that holds one); a restriction's `relation` may be a row's id, a word, `type:<relation type>` for a built-in one, each read from the other end with `inverse:` before it; and without a model `item:<item type>` stands for a class and `item:title`, `item:tags`, `item:note`, `item:created` for a property's name. One that does not decode is absent (point 1) |
 | `conditions` | array of the same | absent | What every member of a class meets beyond its quantified relations (OWL's `subClassOf` an expression) |
 
 Payloads. A member marked **required** must be there when its payload is.
@@ -367,7 +348,7 @@ change another device made arrives without a restart.
 | `memory-stacks.json` | Box → array of item ids | A Box's Stack: its `sheet` items, in the order they are leafed through. Absent, the Stack is the automatic one, made each time and never saved |
 | `memory-decks.json` | Smart Box → Stack | A lens's Stack, which has no folder for Sheet files (a Box's lives in its Sheets since Design/Hypermedia.md). The Stack: `background` (`paper`, `cream`, `grey`, `black`) and `sheets`, each with `id`, `template` (`cover`, `one`, `two`, `three`, `four`, `words`, `end`, `board`, `hidden`), an optional `date`, and `cards`: `id`, `node` (an item id) or `text`, a template `slot` or a place on the 12 × 8 grid (`x`, `y`, `w`, `h`), an optional `shownAs` (`face`, `caption`: `none`, `title`, `date`, `title_and_date`; `frame`: `none`, `print`, `rounded`), and an optional `goesTo`, a `souvenance://` place a tap on the card opens; and an optional `live` on a text card (a live card: `kind` `chart`, `figure`, `question`, `verdict` (whether the columns `x` and `y` go together), `records` (the class's table), `figures` (its statistics), `relations` (the relations of the item `at`, as sentences) or `sentences` (the model of the Box whose id is `box`), the class's item id as `type`, a column `x` and for a chart `y` as `p:<row id>` or `r:<row id>`, a chart's `form` (`dots`, `bars`, `line`, `box`), a `figure` such as `median`, a `question`, a set expression whose first part is the class, and for `records` its `columns` (column ids in order), `sort` (a column id) and `descending`): the card is drawn from the Box when shown, and its `text` is what it said when made, which a reader that does not draw live cards, or does not know the `kind`, shows instead. A Box with a Stack of its own may hold `Stack.html`, an ordinary item whose sidecar has `sourceApp` `Souvenance Stack`: the Stack as a page without a script, rewritten by the app when the Stack changes; a reader may show it as a file or leave it alone, and need not write it |
 | `memory-boards.json` | Box → `{zoom, cards: {item id: {x, y, z}}}` | Where the cards of the older Board sit |
-| `relation-labels.json` | top-level Box, or `""` for Settings → array of `{id, emoji, label, type, hidden, inverse, domain, range, parent, value, unit, preset, required, many, choices, symmetric, transitive, functional, iri, vocabulary}` | The relation words the editor offers; a sub-Box uses its top-level Box's list. A Box's list is its own, in its own order: Settings' list is only where a new Box starts. The standard rows (those with a built-in `type` and its word) it lacks follow, as they come; one marked `hidden` does not apply in the Box. "Is a" and "is a kind of" (`instance_of`, `subclass_of`) are never hidden: a model is made of them (Design/Knowledge.md §1). `hidden` marks a row deleted in the Box, kept so the merge with Settings does not bring it back. A row without `type` is the person's own. A row is also the definition of the relations made from it (their `relation`): `inverse` is its word read backwards, `domain` and `range` the ids of the class items it joins, `parent` the id of the row it is a kind of. All four optional (Design/Ontology.md). A relation row may say how its relations behave, each `true` or absent (Design/Model.md step 5): `symmetric`, it reads the same both ways ("is married to"); `transitive`, it passes along ("is part of": a room of a house of a street is part of the street); `functional`, an item has it to one other at most ("was born in"). Exports say them as OWL's `SymmetricProperty`, `TransitiveProperty` and `FunctionalProperty`. A row with `value` is a **property row**, not a relation: `value` is `text`, `integer`, `number`, `date`, `yes_no`, `link` (a web address: text with a scheme, `https://…`, `mailto:…`) `choice` (text, one of the row's `choices`, an array of strings in the order offered), or one of five written as a string that says more than text (Design/Types.md §1): `decimal` (`"12.50"`: an optional `-`, digits, and digits after a point; exact, never a JSON number), `money` (the same, the row's `unit` its currency, `EUR`), `time` (`"09:00"` or `"09:00:30"`, 24 hours), `duration` (ISO 8601 with days and smaller, `"PT2H30M"`, `"P3D"`) and `network` (an IPv4 or IPv6 address, alone or with its prefix, `"10.0.0.0/8"`, or a MAC address, `"08:00:2b:01:02:03"`; lower case) (another word still makes a property row, read as text; a reader that does not know one of the kinds written as a string reads the value as text, which is why they raise no version), `domain` the class whose members have it, `unit` a word shown beside the number, `required` true when a member of `domain` should have it, `preset` the value a new member starts with (a template's answer, Design/Properties.md §5), `many` true when a member may have several values (a list, §4). It is never offered for a relation. Any row may have `iri`, its name in the vocabulary it came from: exports keep the row's `urn:uuid:` and say it is this too (`owl:equivalentProperty` in the OWL and in the RO-Crate, `skos:exactMatch` in SKOS, `iri` in SQLite and Cypher), and Make Records takes the row with that `iri` before one with its word. A row with `vocabulary` (a URL) was copied from that vocabulary, as an item can be (§4), and is exported and refreshed as one |
+| `relation-labels.json` | top-level Box, or `""` for Settings → array of `{id, emoji, label, type, hidden, inverse, domain, range, parent, value, unit, preset, required, follows, many, choices, symmetric, transitive, functional, iri, vocabulary}` | The relation words the editor offers; a sub-Box uses its top-level Box's list. A Box's list is its own, in its own order: Settings' list is only where a new Box starts. The standard rows (those with a built-in `type` and its word) it lacks follow, as they come; one marked `hidden` does not apply in the Box. "Is a" and "is a kind of" (`instance_of`, `subclass_of`) are never hidden: a model is made of them (Design/Knowledge.md §1). `hidden` marks a row deleted in the Box, kept so the merge with Settings does not bring it back. A row without `type` is the person's own. A row is also the definition of the relations made from it (their `relation`): `inverse` is its word read backwards, `domain` and `range` the ids of the class items it joins, `parent` the id of the row it is a kind of. All four optional (Design/Ontology.md). A relation row may say how its relations behave, each `true` or absent (Design/Model.md step 5): `symmetric`, it reads the same both ways ("is married to"); `transitive`, it passes along ("is part of": a room of a house of a street is part of the street); `functional`, an item has it to one other at most ("was born in"). Exports say them as OWL's `SymmetricProperty`, `TransitiveProperty` and `FunctionalProperty`. A row with `value` is a **property row**, not a relation: `value` is `text`, `integer`, `number`, `date`, `yes_no`, `link` (a web address: text with a scheme, `https://…`, `mailto:…`) `choice` (text, one of the row's `choices`, an array of strings in the order offered), or one of five written as a string that says more than text (Design/Types.md §1): `decimal` (`"12.50"`: an optional `-`, digits, and digits after a point; exact, never a JSON number), `money` (the same, the row's `unit` its currency, `EUR`), `time` (`"09:00"` or `"09:00:30"`, 24 hours), `duration` (ISO 8601 with days and smaller, `"PT2H30M"`, `"P3D"`) and `network` (an IPv4 or IPv6 address, alone or with its prefix, `"10.0.0.0/8"`, or a MAC address, `"08:00:2b:01:02:03"`; lower case) (another word still makes a property row, read as text; a reader that does not know one of the kinds written as a string reads the value as text, which is why they raise no version), `domain` the class whose members have it, `unit` a word shown beside the number, `required` true when a member of `domain` should have it, `preset` the value a new member starts with (a template's answer, Design/Properties.md §5), `follows` (on a property of relations, whose `domain` is a relation row's id or a built-in type) the name of a property of the item at the relation's `to` end: a writer that keeps it copies that value onto the relation when the relation is made and when the value changes, and a reader that does not know it sees an ordinary property ("Child born" follows "Born"), `many` true when a member may have several values (a list, §4). It is never offered for a relation. Any row may have `iri`, its name in the vocabulary it came from: exports keep the row's `urn:uuid:` and say it is this too (`owl:equivalentProperty` in the OWL and in the RO-Crate, `skos:exactMatch` in SKOS, `iri` in SQLite and Cypher), and Make Records takes the row with that `iri` before one with its word. A row with `vocabulary` (a URL) was copied from that vocabulary, as an item can be (§4), and is exported and refreshed as one |
 | `reaction-emojis.json` | array of emoji | The reaction palette |
 | `smart-memories.json` | array of Smart Boxes | Each: `id`, `name`, `emoji`, `folder` (the Box it lives in), `matchAll`, `rules` (each with an `id`; `field`: `type`, `title`, `tag`, `note`, `created`, `memory`; `op`: `contains`, `not_contains`, `before`, `after`, `within_days`, `is_in`, `is_not_in`; `text`, `types`, `date`, `days`), an optional `interval` (`preset`: `calendar_year`, `school_year`, `custom`; `start` and `end` as `YYYY-MM-DD`, inclusive), `note`, and for a question kept in Ask (Design/Ask.md §0) `question` (a set expression, §4's `definition`: the items that are its first class and meet the rest, asked before the rules) with `answered` (how many it found when last looked at). A reader that does not know `question` must not show the Smart Box as matching everything |
 | `memory-ids.json` | package id → Box | Which Box a package was unpacked into, so that a newer package merges into it (§10) |
@@ -400,7 +381,7 @@ Weekend in Zeeland.mem  (a zip)
 └── Weekend in Zeeland/            one top-level folder: the Box
     ├── …files and sidecars…       sub-Boxes as sub-folders
     ├── memory.json                {"id", "name", "exportedAt", "madeBy", "email", "orcid",
-    │                              "affiliation", "ror", "license"}
+    │                              "affiliation", "ror", "license", "address"}
     ├── relations.jsonl            the Box's relations, one per line, without "written"
     ├── relation-labels.json       the Box's relation list: the rows with a word of their own (property rows
     │                              and hidden rows among them), an array as in §9
@@ -417,7 +398,12 @@ Weekend in Zeeland.mem  (a zip)
   `https://ror.org/04pp8hn57` (https://ror.org, the open identifier for organisations), only beside a name. All of
   these are as the sender gives them: nothing checks them, and a reader shows them as the sender's word. `license` the license the Box falls under (§2), when there is one: a URL such as
   `https://creativecommons.org/licenses/by/4.0/`, or a sentence. Absent is all rights reserved; the RO-Crate export
-  carries it on its root.
+  carries it on its root. `address`, optional, where the Box is on the web: an `http` or `https` URL of a folder,
+  without query or fragment (`https://example.org/boxes/apollo/`; a reader adds a missing last slash, and takes
+  anything else as no address). The RO-Crate export of such a Box names every item, row and relation
+  `<address>#<id>`, the id in lower case (a row's inverse `<address>#inverse-<id>`), in place of `urn:uuid:<id>`,
+  and says the address as its root's `url`. The Box id stays a `urn:uuid:`. Written by `box-cli web`; the Swift app
+  does not read it yet, and drops it when the Box is unpacked.
 - **`relations.jsonl`** holds the relations whose two ends are both in the Box. Reactions and
   relations into other Boxes stay behind.
 - **`relation-labels.json`** is optional. Unpacked into a new Box it becomes that Box's own list; a Box that has
