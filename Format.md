@@ -1,6 +1,6 @@
 # The format on disk
 
-**Status:** built. Describes the format as Build 75 writes it (schema version 3), checked against `Packages/BoxesCore`
+**Status:** built. Describes the format as Build 75 writes it (schema version 6), checked against `Packages/BoxesCore`
 and its tests on 23 November 2026.
 
 What a boxes folder holds, byte by rule, for anyone who reads or writes the same folder from other code: the Android app, the web app, a script.
