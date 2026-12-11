@@ -61,3 +61,5 @@ Compare an export with `python3 box_cli/tools/compare_jsonld.py a.json b.json`.
 
 Then read the difference in `expected/` before committing it. `GoldenFixturesTests` runs with
 the rest of the core tests and fails when the core reads these files differently.
+
+More for developers: <https://sunshine-it.eu/souvenance/developers/>
