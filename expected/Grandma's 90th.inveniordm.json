@@ -1,0 +1,38 @@
+{
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "dataset"
+    },
+    "title": "Grandma's 90th",
+    "publication_date": "2026-11-11",
+    "subjects": [
+      {
+        "subject": "Family"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "identifiers": [
+      {
+        "identifier": "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa",
+        "scheme": "urn"
+      }
+    ],
+    "version": "2026-11-11",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  }
+}
