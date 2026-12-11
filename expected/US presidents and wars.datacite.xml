@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.6/metadata.xsd">
+  <identifier identifierType="DOI">:tba</identifier>
+  <creators>
+    <creator>
+      <creatorName>:unkn</creatorName>
+    </creator>
+  </creators>
+  <titles>
+    <title>US presidents and wars</title>
+  </titles>
+  <publisher>:unkn</publisher>
+  <publicationYear>2026</publicationYear>
+  <resourceType resourceTypeGeneral="Dataset">reference</resourceType>
+  <subjects>
+    <subject>Presidents of the United States</subject>
+    <subject>Wars</subject>
+    <subject subjectScheme="ISCED 2011" schemeURI="https://uis.unesco.org/sites/default/files/documents/international-standard-classification-of-education-isced-2011-en.pdf" classificationCode="2">Lower secondary education</subject>
+    <subject subjectScheme="ISCED 2011" schemeURI="https://uis.unesco.org/sites/default/files/documents/international-standard-classification-of-education-isced-2011-en.pdf" classificationCode="3">Upper secondary education</subject>
+  </subjects>
+  <dates>
+    <date dateType="Issued">2026-11-11</date>
+  </dates>
+  <language>en</language>
+  <alternateIdentifiers>
+    <alternateIdentifier alternateIdentifierType="UUID">urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e</alternateIdentifier>
+  </alternateIdentifiers>
+  <version>2026-11-11</version>
+  <rightsList>
+    <rights rightsURI="https://creativecommons.org/licenses/by/4.0/" rightsIdentifier="CC-BY-4.0" rightsIdentifierScheme="SPDX" schemeURI="https://spdx.org/licenses/">Creative Commons Attribution 4.0 International</rights>
+  </rightsList>
+</resource>
