@@ -108,7 +108,7 @@ to 8 or a subject without a `name` is left out, a subject's `iri` that is no URL
 once. A subject written as a string is its name, and one level written alone, not in an array, is that level.
 Packing copies them into `memory.json` (§10) and unpacking writes them into the receiving Box's `.box.json`, as the
 license; a sub-Box's own do not travel. box-cli reads them from `memory.json` and box-maker writes them there; the
-Swift app keeps them in `.box.json` as they are written, also one it does not read, but has no place to type them yet.
+Swift app keeps them in `.box.json` as they are written, also one it does not read, and asks them in its Export sheet.
 
 ## 3. Item types
 
