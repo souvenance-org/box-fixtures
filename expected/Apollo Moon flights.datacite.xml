@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.6/metadata.xsd">
+  <identifier identifierType="DOI">:tba</identifier>
+  <creators>
+    <creator>
+      <creatorName>:unkn</creatorName>
+    </creator>
+  </creators>
+  <titles>
+    <title>Apollo Moon flights</title>
+  </titles>
+  <publisher>:unkn</publisher>
+  <publicationYear>2026</publicationYear>
+  <resourceType resourceTypeGeneral="Dataset">course</resourceType>
+  <subjects>
+    <subject valueURI="http://www.wikidata.org/entity/Q46611">Apollo program</subject>
+    <subject>Moon landing</subject>
+    <subject subjectScheme="ISCED 2011" schemeURI="https://uis.unesco.org/sites/default/files/documents/international-standard-classification-of-education-isced-2011-en.pdf" classificationCode="2">Lower secondary education</subject>
+  </subjects>
+  <dates>
+    <date dateType="Issued">2026-11-11</date>
+  </dates>
+  <language>en</language>
+  <alternateIdentifiers>
+    <alternateIdentifier alternateIdentifierType="UUID">urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10</alternateIdentifier>
+  </alternateIdentifiers>
+  <relatedIdentifiers>
+    <relatedIdentifier relatedIdentifierType="URL" relationType="References">https://www.nasa.gov/the-apollo-program/</relatedIdentifier>
+  </relatedIdentifiers>
+  <version>2026-11-11</version>
+  <rightsList>
+    <rights rightsURI="https://creativecommons.org/licenses/by/4.0/" rightsIdentifier="CC-BY-4.0" rightsIdentifierScheme="SPDX" schemeURI="https://spdx.org/licenses/">Creative Commons Attribution 4.0 International</rights>
+  </rightsList>
+  <descriptions>
+    <description descriptionType="Abstract">Nine Apollo flights, their 24 astronauts and the places they flew from and came down: a mock Box for tests.</description>
+  </descriptions>
+</resource>
