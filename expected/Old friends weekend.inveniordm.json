@@ -1,0 +1,33 @@
+{
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "dataset"
+    },
+    "title": "Old friends weekend",
+    "publication_date": "2026-11-11",
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "identifiers": [
+      {
+        "identifier": "urn:uuid:72b5a8ed-beee-502b-a365-50f0dd18fbe7",
+        "scheme": "urn"
+      }
+    ],
+    "version": "2026-11-11",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  }
+}

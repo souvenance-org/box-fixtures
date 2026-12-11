@@ -1,0 +1,47 @@
+{
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "dataset"
+    },
+    "title": "US presidents and wars",
+    "publication_date": "2026-11-11",
+    "subjects": [
+      {
+        "subject": "Presidents of the United States"
+      },
+      {
+        "subject": "Wars"
+      },
+      {
+        "subject": "Lower secondary education"
+      },
+      {
+        "subject": "Upper secondary education"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "identifiers": [
+      {
+        "identifier": "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e",
+        "scheme": "urn"
+      }
+    ],
+    "version": "2026-11-11",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  }
+}

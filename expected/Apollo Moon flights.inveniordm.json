@@ -1,0 +1,54 @@
+{
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "dataset"
+    },
+    "title": "Apollo Moon flights",
+    "publication_date": "2026-11-11",
+    "description": "Nine Apollo flights, their 24 astronauts and the places they flew from and came down: a mock Box for tests.",
+    "subjects": [
+      {
+        "subject": "Apollo program"
+      },
+      {
+        "subject": "Moon landing"
+      },
+      {
+        "subject": "Lower secondary education"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "identifiers": [
+      {
+        "identifier": "urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10",
+        "scheme": "urn"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://www.nasa.gov/the-apollo-program/",
+        "scheme": "url",
+        "relation_type": {
+          "id": "references"
+        }
+      }
+    ],
+    "version": "2026-11-11",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  }
+}
