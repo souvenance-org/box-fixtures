@@ -50,11 +50,17 @@
       "name": "Grandma's 90th",
       "description": "A Souvenance Box with 8 items and 6 relations.",
       "datePublished": "2026-11-11T09:02:25Z",
+      "version": "2026-11-11",
+      "inLanguage": "en",
+      "about": {
+        "@id": "#subject-1"
+      },
+      "keywords": "Family",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "schemaVersion": 2,
-      "contentDigest": "sha256:79c3a44d7765f07ed0105efc1a91ebf5f8ee44841e25300eea9c6730692c3360",
+      "contentDigest": "sha256:691654e9502dfb5fcb6b998dc082b5f46b4db9fa2cd55912565f11bc73097ad9",
       "hasPart": [
         {
           "@id": "Cake%20recipe%20from%20Lotte.md"
@@ -176,7 +182,13 @@
       "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International",
-      "description": "CC BY 4.0"
+      "description": "CC BY 4.0",
+      "identifier": "https://spdx.org/licenses/CC-BY-4.0"
+    },
+    {
+      "@id": "#subject-1",
+      "@type": "Thing",
+      "name": "Family"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atEvent",

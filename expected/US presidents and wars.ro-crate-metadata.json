@@ -50,11 +50,34 @@
       "name": "US presidents and wars",
       "description": "A Souvenance Box with 40 items and 46 relations.",
       "datePublished": "2026-11-11T09:02:25Z",
+      "version": "2026-11-11",
+      "inLanguage": "en",
+      "about": [
+        {
+          "@id": "#subject-1"
+        },
+        {
+          "@id": "#subject-2"
+        }
+      ],
+      "keywords": [
+        "Presidents of the United States",
+        "Wars"
+      ],
+      "educationalLevel": [
+        {
+          "@id": "#isced-2"
+        },
+        {
+          "@id": "#isced-3"
+        }
+      ],
+      "learningResourceType": "reference",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "schemaVersion": 2,
-      "contentDigest": "sha256:f2c39a4dc4741eb6d5f0b9dc9889824e16c05945b7b5d49ae47c3e7a972d747c",
+      "contentDigest": "sha256:78e19bfece9a89b82d3d26d55360f24fabdbe85352f669f701dd50d87705152f",
       "hasPart": [
         {
           "@id": "About%20these%20numbers.md"
@@ -395,7 +418,42 @@
       "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International",
-      "description": "CC BY 4.0"
+      "description": "CC BY 4.0",
+      "identifier": "https://spdx.org/licenses/CC-BY-4.0"
+    },
+    {
+      "@id": "#subject-1",
+      "@type": "Thing",
+      "name": "Presidents of the United States"
+    },
+    {
+      "@id": "#subject-2",
+      "@type": "Thing",
+      "name": "Wars"
+    },
+    {
+      "@id": "#isced-2011",
+      "@type": "DefinedTermSet",
+      "name": "ISCED 2011",
+      "url": "https://uis.unesco.org/sites/default/files/documents/international-standard-classification-of-education-isced-2011-en.pdf"
+    },
+    {
+      "@id": "#isced-2",
+      "@type": "DefinedTerm",
+      "name": "Lower secondary education",
+      "termCode": "2",
+      "inDefinedTermSet": {
+        "@id": "#isced-2011"
+      }
+    },
+    {
+      "@id": "#isced-3",
+      "@type": "DefinedTerm",
+      "name": "Upper secondary education",
+      "termCode": "3",
+      "inDefinedTermSet": {
+        "@id": "#isced-2011"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atEvent",

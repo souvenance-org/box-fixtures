@@ -24,7 +24,7 @@ The contract is tested. `Fixtures/` holds a boxes folder and four packages, and 
 │                                  or a folder in iCloud Drive
 ├── Inbox/                         made when the folder is opened; where shared things land
 ├── <Box>/                         every folder is a Box; Boxes nest
-│   ├── .box.json                  the Box's stable id and license, {"id": "<uuid>", "license": …}
+│   ├── .box.json                  the Box's stable id, license and what a catalogue asks, {"id": "<uuid>", "license": …}
 │   ├── Harbour.jpg                an item
 │   ├── Harbour.jpg.meta.json      its sidecar
 │   └── <Box>/…
@@ -94,6 +94,21 @@ copy that gets a new id keeps its license). Packing copies the license the Box f
 (§10); unpacking writes it into the receiving Box's `.box.json`, also when the Box was received before: the sender's
 newer terms, or none, replace the old. A sub-Box's own license does not travel in a package: on the other side it
 falls under the Box's.
+
+The same file may hold what a catalogue asks of the Box (Souvenance Design/Librarians.md), each optional and as its
+author says it: `summary`, a text in the author's words on what the Box is; `language`, the language it is written
+in, a BCP 47 tag (`nl`, `en-GB`); `subjects`, what it is about, an array of `{"name", "iri"}`, the `iri` optional, an
+`http` or `https` URL that names the subject elsewhere (`http://www.wikidata.org/entity/Q46611`); `audience`, a text
+on who it is for; `level`, the stages of education it is for, an array of ISCED 2011 levels, the integers 0 (early
+childhood), 1 (primary), 2 (lower secondary), 3 (upper secondary), 4 (post-secondary non-tertiary), 5 (short-cycle
+tertiary), 6 (bachelor), 7 (master) and 8 (doctoral); and `kind`, what it is, one of `course`, `reference`,
+`collection`, `research` and `talk`. One that does not read so is absent, as any member that does not decode (§4): a
+`language` that is no tag, a `kind` that is none of the five. Of a list the part that reads stays: a level outside 0
+to 8 or a subject without a `name` is left out, a subject's `iri` that is no URL is, and what is said twice counts
+once. A subject written as a string is its name, and one level written alone, not in an array, is that level.
+Packing copies them into `memory.json` (§10) and unpacking writes them into the receiving Box's `.box.json`, as the
+license; a sub-Box's own do not travel. box-cli reads them from `memory.json` and box-maker writes them there; the
+Swift app says them in the export of a package that has them, but does not keep them yet: unpacking drops them.
 
 ## 3. Item types
 
@@ -381,7 +396,8 @@ Weekend in Zeeland.mem  (a zip)
 └── Weekend in Zeeland/            one top-level folder: the Box
     ├── …files and sidecars…       sub-Boxes as sub-folders
     ├── memory.json                {"id", "name", "exportedAt", "madeBy", "email", "orcid",
-    │                              "affiliation", "ror", "license", "address"}
+    │                              "affiliation", "ror", "license", "address", "summary",
+    │                              "language", "subjects", "audience", "level", "kind"}
     ├── relations.jsonl            the Box's relations, one per line, without "written"
     ├── relation-labels.json       the Box's relation list: the rows with a word of their own (property rows
     │                              and hidden rows among them), an array as in §9
@@ -404,6 +420,10 @@ Weekend in Zeeland.mem  (a zip)
   `<address>#<id>`, the id in lower case (a row's inverse `<address>#inverse-<id>`), in place of `urn:uuid:<id>`,
   and says the address as its root's `url`. The Box id stays a `urn:uuid:`. Written by `box-cli web`; the Swift app
   does not read it yet, and drops it when the Box is unpacked.
+  `summary`, `language`, `subjects`, `audience`, `level` and `kind`, each optional: what a catalogue asks of the Box
+  (§2), read as said there. The RO-Crate export says them on its root in schema.org's words (`description`,
+  `inLanguage`, `about` with the names again as `keywords`, `audience`, `educationalLevel`, `learningResourceType`),
+  beside the day of `exportedAt` as its `version` and the links the Box cites as its `citation`.
 - **`relations.jsonl`** holds the relations whose two ends are both in the Box. Reactions and
   relations into other Boxes stay behind.
 - **`relation-labels.json`** is optional. Unpacked into a new Box it becomes that Box's own list; a Box that has
