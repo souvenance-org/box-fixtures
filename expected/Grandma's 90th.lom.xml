@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lom xmlns="http://ltsc.ieee.org/xsd/LOM" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ltsc.ieee.org/xsd/LOM http://ltsc.ieee.org/xsd/lomv1.0/lom.xsd">
+  <general>
+    <identifier>
+      <catalog>URI</catalog>
+      <entry>urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa</entry>
+    </identifier>
+    <title>
+      <string language="en">Grandma's 90th</string>
+    </title>
+    <language>en</language>
+    <keyword>
+      <string language="en">Family</string>
+    </keyword>
+  </general>
+  <lifeCycle>
+    <version>
+      <string language="x-none">2026-11-11</string>
+    </version>
+  </lifeCycle>
+  <metaMetadata>
+    <metadataSchema>LOMv1.0</metadataSchema>
+  </metaMetadata>
+  <rights>
+    <copyrightAndOtherRestrictions>
+      <source>LOMv1.0</source>
+      <value>yes</value>
+    </copyrightAndOtherRestrictions>
+    <description>
+      <string language="x-none">https://creativecommons.org/licenses/by/4.0/</string>
+    </description>
+  </rights>
+</lom>

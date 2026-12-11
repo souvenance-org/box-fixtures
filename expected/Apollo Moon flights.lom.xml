@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lom xmlns="http://ltsc.ieee.org/xsd/LOM" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ltsc.ieee.org/xsd/LOM http://ltsc.ieee.org/xsd/lomv1.0/lom.xsd">
+  <general>
+    <identifier>
+      <catalog>URI</catalog>
+      <entry>urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10</entry>
+    </identifier>
+    <title>
+      <string language="en">Apollo Moon flights</string>
+    </title>
+    <language>en</language>
+    <description>
+      <string language="en">Nine Apollo flights, their 24 astronauts and the places they flew from and came down: a mock Box for tests.</string>
+    </description>
+    <keyword>
+      <string language="en">Apollo program</string>
+    </keyword>
+    <keyword>
+      <string language="en">Moon landing</string>
+    </keyword>
+  </general>
+  <lifeCycle>
+    <version>
+      <string language="x-none">2026-11-11</string>
+    </version>
+  </lifeCycle>
+  <metaMetadata>
+    <metadataSchema>LOMv1.0</metadataSchema>
+  </metaMetadata>
+  <rights>
+    <copyrightAndOtherRestrictions>
+      <source>LOMv1.0</source>
+      <value>yes</value>
+    </copyrightAndOtherRestrictions>
+    <description>
+      <string language="x-none">https://creativecommons.org/licenses/by/4.0/</string>
+    </description>
+  </rights>
+  <relation>
+    <kind>
+      <source>LOMv1.0</source>
+      <value>references</value>
+    </kind>
+    <resource>
+      <identifier>
+        <catalog>URI</catalog>
+        <entry>https://www.nasa.gov/the-apollo-program/</entry>
+      </identifier>
+      <description>
+        <string language="en">Apollo program, NASA</string>
+      </description>
+    </resource>
+  </relation>
+  <classification>
+    <purpose>
+      <source>LOMv1.0</source>
+      <value>educational level</value>
+    </purpose>
+    <taxonPath>
+      <source>
+        <string language="x-none">ISCED 2011</string>
+      </source>
+      <taxon>
+        <id>2</id>
+        <entry>
+          <string language="en">Lower secondary education</string>
+        </entry>
+      </taxon>
+    </taxonPath>
+  </classification>
+</lom>

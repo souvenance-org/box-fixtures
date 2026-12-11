@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lom xmlns="http://ltsc.ieee.org/xsd/LOM" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ltsc.ieee.org/xsd/LOM http://ltsc.ieee.org/xsd/lomv1.0/lom.xsd">
+  <general>
+    <identifier>
+      <catalog>URI</catalog>
+      <entry>urn:uuid:72b5a8ed-beee-502b-a365-50f0dd18fbe7</entry>
+    </identifier>
+    <title>
+      <string language="en">Old friends weekend</string>
+    </title>
+    <language>en</language>
+  </general>
+  <lifeCycle>
+    <version>
+      <string language="x-none">2026-11-11</string>
+    </version>
+  </lifeCycle>
+  <metaMetadata>
+    <metadataSchema>LOMv1.0</metadataSchema>
+  </metaMetadata>
+  <rights>
+    <copyrightAndOtherRestrictions>
+      <source>LOMv1.0</source>
+      <value>yes</value>
+    </copyrightAndOtherRestrictions>
+    <description>
+      <string language="x-none">https://creativecommons.org/licenses/by/4.0/</string>
+    </description>
+  </rights>
+</lom>

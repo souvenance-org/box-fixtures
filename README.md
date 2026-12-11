@@ -14,7 +14,7 @@ of any other reader of the format (`Format.md`): read the same files, get the sa
 | `expected/index.json` | Read from `boxes/`: `folders`, `nodes` (newest first), `edges` (oldest first), `search` (query → item ids, newest first), `inferred` (the file without a sidecar → type and title), `unreadable` (the file whose sidecar cannot be read) |
 | `expected/mem.json` | Each package unpacked into an empty boxes folder: the Box it made, its items by path, the ids of its relations in file order |
 | `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package (`box-cli-plan.md` §6.3), as `box-cli` makes it; the app's exporter must give the same after parsing |
-| `expected/<name>.datacite.xml`, `.oai_dc.xml` | The catalogue record of each package as DataCite XML and as Dublin Core, without a DOI (`box-cli-plan.md` §6.6), as `box-cli record --as` writes it; a port must give the same bytes |
+| `expected/<name>.datacite.xml`, `.oai_dc.xml`, `.lom.xml` | The catalogue record of each package as DataCite XML, as Dublin Core and as IEEE LOM, without a DOI (`box-cli-plan.md` §6.6), as `box-cli record --as` writes it; a port must give the same bytes |
 | `expected/<name>.inveniordm.json` | The same record as the draft an InvenioRDM repository (Zenodo) takes, as `box-cli record --as inveniordm` writes it; a port must give the same after parsing |
 
 ## Using them from another platform
