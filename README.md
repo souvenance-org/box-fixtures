@@ -10,7 +10,7 @@ of any other reader of the format (`Format.md`): read the same files, get the sa
 | `boxes/US presidents and wars` | Fourteen presidents, parties, wars, a table each. From `Scripts/mock-presidents.py` |
 | `boxes/Apollo Moon flights` | Nine flights, 24 astronauts, places, a table a flight. From `Scripts/mock-apollo.py` |
 | `boxes/Format corner cases` | One case for each rule that is easy to get wrong; the table is in `Format.md` §11. From `Scripts/mock-format.py` |
-| `mem/*.mem` | The four mock Boxes as packages, made by `Scripts/make-mem.py`, licensed CC BY 4.0 in `memory.json` |
+| `mem/*.mem` | The four mock Boxes as packages, made by `Scripts/make-mem.py`, licensed CC BY 4.0 in `memory.json`, each with what a catalogue asks (`Format.md` §2): Apollo all six members, the presidents four, Grandma's two, the weekend its language alone |
 | `expected/index.json` | Read from `boxes/`: `folders`, `nodes` (newest first), `edges` (oldest first), `search` (query → item ids, newest first), `inferred` (the file without a sidecar → type and title), `unreadable` (the file whose sidecar cannot be read) |
 | `expected/mem.json` | Each package unpacked into an empty boxes folder: the Box it made, its items by path, the ids of its relations in file order |
 | `expected/<name>.ro-crate-metadata.json` | The RO-Crate export of each package (`box-cli-plan.md` §6.3), as `box-cli` makes it; the app's exporter must give the same after parsing |
@@ -33,7 +33,8 @@ Things to know before the first comparison:
   `nodes`. A reader must leave the torn sidecar byte for byte as it is.
 - The packages carry `._<name>` entries, as zips made on a Mac do. They are not items. Their entry names are UTF-8
   without the zip's UTF-8 flag, as packages from before Build 68 have them. Re-packing with `make-mem.py` today
-  makes neither: the license (2026-11-25) was put into each `memory.json` in place, every other entry as it was.
+  makes neither: the license (2026-11-25) and the catalogue members (2026-12-11) were put into each `memory.json` in
+  place, every other entry as it was.
 - In "Format corner cases" the `.m4a` and the `.pdf` are not real media, and both pictures are
   2 × 2 pixels. They test reading, not playing.
 

@@ -50,11 +50,13 @@
       "name": "Old friends weekend",
       "description": "A Souvenance Box with 11 items and 11 relations.",
       "datePublished": "2026-11-11T09:02:25Z",
+      "version": "2026-11-11",
+      "inLanguage": "en",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "schemaVersion": 2,
-      "contentDigest": "sha256:161ce177a99b515c31b7ce39155a7afaf084e9009490ec667bcaa2c7acd5e313",
+      "contentDigest": "sha256:44ab00b663b229b59a1bc91ff04a9361d734c0da3e476635d26c953aa073c044",
       "hasPart": [
         {
           "@id": "Board%20games%20night.jpg"
@@ -200,7 +202,8 @@
       "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International",
-      "description": "CC BY 4.0"
+      "description": "CC BY 4.0",
+      "identifier": "https://spdx.org/licenses/CC-BY-4.0"
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atEvent",

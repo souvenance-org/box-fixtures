@@ -48,13 +48,37 @@
         "@id": "#identifier"
       },
       "name": "Apollo Moon flights",
-      "description": "A Souvenance Box with 57 items and 58 relations.",
+      "description": "Nine Apollo flights, their 24 astronauts and the places they flew from and came down: a mock Box for tests.",
       "datePublished": "2026-11-11T09:02:25Z",
+      "version": "2026-11-11",
+      "inLanguage": "en",
+      "about": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q46611"
+        },
+        {
+          "@id": "#subject-2"
+        }
+      ],
+      "keywords": [
+        "Apollo program",
+        "Moon landing"
+      ],
+      "audience": {
+        "@id": "#audience"
+      },
+      "educationalLevel": {
+        "@id": "#isced-2"
+      },
+      "learningResourceType": "course",
+      "citation": {
+        "@id": "urn:uuid:2b397f47-7aee-5c7f-8835-0e56ee933ba7"
+      },
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "schemaVersion": 2,
-      "contentDigest": "sha256:f049021f9cdf7fa1d75079874dfcc96e2c564ef3acaa5f945091567bca7dbe73",
+      "contentDigest": "sha256:95546b0644c877d6797692e075afc3de19e19fb3de028967a8415dd8fd7fd744",
       "hasPart": [
         {
           "@id": "Al%20Worden.vcf"
@@ -455,7 +479,39 @@
       "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International",
-      "description": "CC BY 4.0"
+      "description": "CC BY 4.0",
+      "identifier": "https://spdx.org/licenses/CC-BY-4.0"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q46611",
+      "@type": "Thing",
+      "name": "Apollo program"
+    },
+    {
+      "@id": "#subject-2",
+      "@type": "Thing",
+      "name": "Moon landing"
+    },
+    {
+      "@id": "#audience",
+      "@type": "Audience",
+      "name": "Lower secondary school",
+      "audienceType": "Lower secondary school"
+    },
+    {
+      "@id": "#isced-2011",
+      "@type": "DefinedTermSet",
+      "name": "ISCED 2011",
+      "url": "https://uis.unesco.org/sites/default/files/documents/international-standard-classification-of-education-isced-2011-en.pdf"
+    },
+    {
+      "@id": "#isced-2",
+      "@type": "DefinedTerm",
+      "name": "Lower secondary education",
+      "termCode": "2",
+      "inDefinedTermSet": {
+        "@id": "#isced-2011"
+      }
     },
     {
       "@id": "https://w3id.org/souvenance/ns#atEvent",
