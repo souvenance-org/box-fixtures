@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  box_cli:
+    # box_cli reads these files: a change here runs its tests (AGENTS.md).
+    runs-on: ubuntu-latest
+    container: python:3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: box-fixtures
+      - uses: actions/checkout@v4
+        with:
+          repository: souvenance-org/box_cli
+          path: box_cli
+      - uses: actions/checkout@v4
+        with:
+          repository: souvenance-org/box-maker
+          path: box-maker
+      - uses: actions/setup-node@v4     # box_cli tests the viewer's model against these files with Node
+        with:
+          node-version: lts/*
+      - name: box_cli's tests against these fixtures
+        working-directory: box_cli
+        run: python -m unittest discover -v tests
