@@ -1,6 +1,7 @@
 -- US presidents and wars: a Souvenance Box as a SQLite database. A view per class.
 BEGIN;
-CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT);
+CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT, summary TEXT, language TEXT, audience TEXT, kind TEXT, level TEXT);
+CREATE TABLE subjects (name TEXT NOT NULL, iri TEXT);
 CREATE TABLE items (id TEXT PRIMARY KEY, title TEXT NOT NULL, type TEXT NOT NULL, created TEXT, modified TEXT, note TEXT, url TEXT, latitude REAL, longitude REAL, start TEXT, "end" TEXT, iri TEXT);
 CREATE TABLE tags (item TEXT NOT NULL REFERENCES items(id), tag TEXT NOT NULL);
 CREATE TABLE classes (item TEXT NOT NULL REFERENCES items(id), class TEXT NOT NULL REFERENCES items(id));
@@ -8,7 +9,9 @@ CREATE TABLE words (id TEXT PRIMARY KEY, label TEXT, kind TEXT NOT NULL, value T
 CREATE TABLE relations (id TEXT PRIMARY KEY, "from" TEXT NOT NULL REFERENCES items(id), "to" TEXT NOT NULL REFERENCES items(id), word TEXT NOT NULL, word_id TEXT REFERENCES words(id), types TEXT, note TEXT, created TEXT);
 CREATE TABLE item_values (item TEXT NOT NULL REFERENCES items(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
 CREATE TABLE relation_values (relation TEXT NOT NULL REFERENCES relations(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
-INSERT INTO box VALUES ('urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e', 'US presidents and wars', 'https://creativecommons.org/licenses/by/4.0/');
+INSERT INTO box VALUES ('urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e', 'US presidents and wars', 'https://creativecommons.org/licenses/by/4.0/', NULL, 'en', NULL, 'reference', '[2, 3]');
+INSERT INTO subjects VALUES ('Presidents of the United States', NULL);
+INSERT INTO subjects VALUES ('Wars', NULL);
 INSERT INTO items VALUES ('urn:uuid:050fe44f-fa2d-5244-81f1-d18106e58afa', 'Republican Party', 'note', '1854-03-20T12:00:00-05:00', '1854-03-20T12:00:00-05:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO items VALUES ('urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899', 'Franklin D. Roosevelt', 'person', '1933-03-04T12:00:00-05:00', '1933-03-04T12:00:00-05:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO items VALUES ('urn:uuid:0a53f939-121f-514b-b652-82353c147773', 'War in Afghanistan', 'event', '2001-10-07T12:00:00-05:00', '2001-10-07T12:00:00-05:00', NULL, NULL, NULL, NULL, '2001-10-07T00:00:00', '2021-08-30T23:59:00', NULL);

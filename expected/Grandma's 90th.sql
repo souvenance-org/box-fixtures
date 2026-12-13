@@ -1,6 +1,7 @@
 -- Grandma's 90th: a Souvenance Box as a SQLite database. A view per class.
 BEGIN;
-CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT);
+CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT, summary TEXT, language TEXT, audience TEXT, kind TEXT, level TEXT);
+CREATE TABLE subjects (name TEXT NOT NULL, iri TEXT);
 CREATE TABLE items (id TEXT PRIMARY KEY, title TEXT NOT NULL, type TEXT NOT NULL, created TEXT, modified TEXT, note TEXT, url TEXT, latitude REAL, longitude REAL, start TEXT, "end" TEXT, iri TEXT);
 CREATE TABLE tags (item TEXT NOT NULL REFERENCES items(id), tag TEXT NOT NULL);
 CREATE TABLE classes (item TEXT NOT NULL REFERENCES items(id), class TEXT NOT NULL REFERENCES items(id));
@@ -8,7 +9,8 @@ CREATE TABLE words (id TEXT PRIMARY KEY, label TEXT, kind TEXT NOT NULL, value T
 CREATE TABLE relations (id TEXT PRIMARY KEY, "from" TEXT NOT NULL REFERENCES items(id), "to" TEXT NOT NULL REFERENCES items(id), word TEXT NOT NULL, word_id TEXT REFERENCES words(id), types TEXT, note TEXT, created TEXT);
 CREATE TABLE item_values (item TEXT NOT NULL REFERENCES items(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
 CREATE TABLE relation_values (relation TEXT NOT NULL REFERENCES relations(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
-INSERT INTO box VALUES ('urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa', 'Grandma''s 90th', 'https://creativecommons.org/licenses/by/4.0/');
+INSERT INTO box VALUES ('urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa', 'Grandma''s 90th', 'https://creativecommons.org/licenses/by/4.0/', NULL, 'en', NULL, NULL, NULL);
+INSERT INTO subjects VALUES ('Family', NULL);
 INSERT INTO items VALUES ('urn:uuid:05abc64f-350a-5db7-8f32-5862df114f2d', 'Village hall, Garderen', 'place', '2026-10-02T10:00:00+02:00', '2026-10-02T10:00:00+02:00', NULL, NULL, 52.2316, 5.7121, NULL, NULL, NULL);
 INSERT INTO items VALUES ('urn:uuid:09a50869-f8f2-5f30-a042-f127414d7a3b', 'Oma Riet', 'person', '2026-10-01T12:00:00+02:00', '2026-10-01T12:00:00+02:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO items VALUES ('urn:uuid:58dbf5de-84d6-5bc5-b695-1a534696e86f', 'Lotte', 'person', '2026-10-01T12:01:00+02:00', '2026-10-01T12:01:00+02:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
