@@ -14,6 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     container: python:3
     steps:
+      # A change that needs a change in box_cli too: the branch of the same name there, if it has one, else main.
+      - name: box_cli's branch
+        id: other
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/souvenance-org/box_cli "$BRANCH" > /dev/null; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
           path: box-fixtures
@@ -21,6 +30,7 @@ jobs:
         with:
           repository: souvenance-org/box_cli
           path: box_cli
+          ref: ${{ steps.other.outputs.ref }}
       - uses: actions/checkout@v4
         with:
           repository: souvenance-org/box-maker
