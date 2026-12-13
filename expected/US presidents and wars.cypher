@@ -1,6 +1,8 @@
 // US presidents and wars: a Souvenance Box as Cypher, for Neo4j 5. Run it as it is; twice changes nothing.
 CREATE CONSTRAINT souvenance_id IF NOT EXISTS FOR (n:Souvenance) REQUIRE n.id IS UNIQUE;
-MERGE (b:Souvenance:Box {id: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e"}) SET b += {name: "US presidents and wars", license: "https://creativecommons.org/licenses/by/4.0/"};
+MERGE (b:Souvenance:Box {id: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e"}) SET b += {name: "US presidents and wars", license: "https://creativecommons.org/licenses/by/4.0/", language: "en", kind: "reference", level: [2, 3]};
+MERGE (s:Souvenance:Subject {name: "Presidents of the United States"}) WITH s MATCH (b:Souvenance:Box {id: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e"}) MERGE (b)-[:SUBJECT]->(s);
+MERGE (s:Souvenance:Subject {name: "Wars"}) WITH s MATCH (b:Souvenance:Box {id: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e"}) MERGE (b)-[:SUBJECT]->(s);
 MERGE (n:Souvenance:Item {id: "urn:uuid:050fe44f-fa2d-5244-81f1-d18106e58afa"}) SET n:`Note`, n += {box: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e", title: "Republican Party", type: "note", created: datetime("1854-03-20T12:00:00-05:00"), modified: datetime("1854-03-20T12:00:00-05:00")};
 MERGE (n:Souvenance:Item {id: "urn:uuid:0678d82d-13e4-56e4-89b2-df348abb8899"}) SET n:`Person`, n += {box: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e", title: "Franklin D. Roosevelt", type: "person", created: datetime("1933-03-04T12:00:00-05:00"), modified: datetime("1933-03-04T12:00:00-05:00")};
 MERGE (n:Souvenance:Item {id: "urn:uuid:0a53f939-121f-514b-b652-82353c147773"}) SET n:`Event`, n += {box: "urn:uuid:1d82e253-64f8-50ee-b5ec-228b3f51d08e", title: "War in Afghanistan", type: "event", created: datetime("2001-10-07T12:00:00-05:00"), modified: datetime("2001-10-07T12:00:00-05:00"), start: localdatetime("2001-10-07T00:00:00"), end: localdatetime("2021-08-30T23:59:00")};

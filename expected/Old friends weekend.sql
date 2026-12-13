@@ -1,6 +1,7 @@
 -- Old friends weekend: a Souvenance Box as a SQLite database. A view per class.
 BEGIN;
-CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT);
+CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT, summary TEXT, language TEXT, audience TEXT, kind TEXT, level TEXT);
+CREATE TABLE subjects (name TEXT NOT NULL, iri TEXT);
 CREATE TABLE items (id TEXT PRIMARY KEY, title TEXT NOT NULL, type TEXT NOT NULL, created TEXT, modified TEXT, note TEXT, url TEXT, latitude REAL, longitude REAL, start TEXT, "end" TEXT, iri TEXT);
 CREATE TABLE tags (item TEXT NOT NULL REFERENCES items(id), tag TEXT NOT NULL);
 CREATE TABLE classes (item TEXT NOT NULL REFERENCES items(id), class TEXT NOT NULL REFERENCES items(id));
@@ -8,7 +9,7 @@ CREATE TABLE words (id TEXT PRIMARY KEY, label TEXT, kind TEXT NOT NULL, value T
 CREATE TABLE relations (id TEXT PRIMARY KEY, "from" TEXT NOT NULL REFERENCES items(id), "to" TEXT NOT NULL REFERENCES items(id), word TEXT NOT NULL, word_id TEXT REFERENCES words(id), types TEXT, note TEXT, created TEXT);
 CREATE TABLE item_values (item TEXT NOT NULL REFERENCES items(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
 CREATE TABLE relation_values (relation TEXT NOT NULL REFERENCES relations(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
-INSERT INTO box VALUES ('urn:uuid:72b5a8ed-beee-502b-a365-50f0dd18fbe7', 'Old friends weekend', 'https://creativecommons.org/licenses/by/4.0/');
+INSERT INTO box VALUES ('urn:uuid:72b5a8ed-beee-502b-a365-50f0dd18fbe7', 'Old friends weekend', 'https://creativecommons.org/licenses/by/4.0/', NULL, 'en', NULL, NULL, NULL);
 INSERT INTO items VALUES ('urn:uuid:120e6bd8-64c0-5551-a53f-3b7016ddeba2', 'Reunion weekend', 'event', '2026-09-18T16:00:00+02:00', '2026-09-18T16:00:00+02:00', NULL, NULL, NULL, NULL, '2026-09-18T16:00:00', '2026-09-20T15:00:00', NULL);
 INSERT INTO items VALUES ('urn:uuid:4ca75b0a-99ee-5de2-a817-960880ec477b', 'Joost', 'person', '2026-09-10T20:01:00+02:00', '2026-09-10T20:01:00+02:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO items VALUES ('urn:uuid:5beba793-7ac4-5a6e-931d-309c37a7f611', 'Board games night', 'image', '2026-09-18T22:30:00+02:00', '2026-09-18T22:30:00+02:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);

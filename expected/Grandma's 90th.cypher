@@ -1,6 +1,7 @@
 // Grandma's 90th: a Souvenance Box as Cypher, for Neo4j 5. Run it as it is; twice changes nothing.
 CREATE CONSTRAINT souvenance_id IF NOT EXISTS FOR (n:Souvenance) REQUIRE n.id IS UNIQUE;
-MERGE (b:Souvenance:Box {id: "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa"}) SET b += {name: "Grandma's 90th", license: "https://creativecommons.org/licenses/by/4.0/"};
+MERGE (b:Souvenance:Box {id: "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa"}) SET b += {name: "Grandma's 90th", license: "https://creativecommons.org/licenses/by/4.0/", language: "en"};
+MERGE (s:Souvenance:Subject {name: "Family"}) WITH s MATCH (b:Souvenance:Box {id: "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa"}) MERGE (b)-[:SUBJECT]->(s);
 MERGE (n:Souvenance:Item {id: "urn:uuid:05abc64f-350a-5db7-8f32-5862df114f2d"}) SET n:`Place`, n += {box: "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa", title: "Village hall, Garderen", type: "place", created: datetime("2026-10-02T10:00:00+02:00"), modified: datetime("2026-10-02T10:00:00+02:00"), location: point({latitude: 52.2316, longitude: 5.7121})};
 MERGE (n:Souvenance:Item {id: "urn:uuid:09a50869-f8f2-5f30-a042-f127414d7a3b"}) SET n:`Person`, n += {box: "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa", title: "Oma Riet", type: "person", created: datetime("2026-10-01T12:00:00+02:00"), modified: datetime("2026-10-01T12:00:00+02:00")};
 MERGE (n:Souvenance:Item {id: "urn:uuid:58dbf5de-84d6-5bc5-b695-1a534696e86f"}) SET n:`Person`, n += {box: "urn:uuid:8874e638-ee57-5568-8894-2a80bae2cbaa", title: "Lotte", type: "person", created: datetime("2026-10-01T12:01:00+02:00"), modified: datetime("2026-10-01T12:01:00+02:00")};

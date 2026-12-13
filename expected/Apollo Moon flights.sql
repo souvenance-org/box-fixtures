@@ -1,6 +1,7 @@
 -- Apollo Moon flights: a Souvenance Box as a SQLite database. A view per class.
 BEGIN;
-CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT);
+CREATE TABLE box (id TEXT PRIMARY KEY, name TEXT, license TEXT, summary TEXT, language TEXT, audience TEXT, kind TEXT, level TEXT);
+CREATE TABLE subjects (name TEXT NOT NULL, iri TEXT);
 CREATE TABLE items (id TEXT PRIMARY KEY, title TEXT NOT NULL, type TEXT NOT NULL, created TEXT, modified TEXT, note TEXT, url TEXT, latitude REAL, longitude REAL, start TEXT, "end" TEXT, iri TEXT);
 CREATE TABLE tags (item TEXT NOT NULL REFERENCES items(id), tag TEXT NOT NULL);
 CREATE TABLE classes (item TEXT NOT NULL REFERENCES items(id), class TEXT NOT NULL REFERENCES items(id));
@@ -8,7 +9,9 @@ CREATE TABLE words (id TEXT PRIMARY KEY, label TEXT, kind TEXT NOT NULL, value T
 CREATE TABLE relations (id TEXT PRIMARY KEY, "from" TEXT NOT NULL REFERENCES items(id), "to" TEXT NOT NULL REFERENCES items(id), word TEXT NOT NULL, word_id TEXT REFERENCES words(id), types TEXT, note TEXT, created TEXT);
 CREATE TABLE item_values (item TEXT NOT NULL REFERENCES items(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
 CREATE TABLE relation_values (relation TEXT NOT NULL REFERENCES relations(id), property TEXT NOT NULL, as_text TEXT, as_number NUMERIC, as_date TEXT, as_bool INTEGER);
-INSERT INTO box VALUES ('urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10', 'Apollo Moon flights', 'https://creativecommons.org/licenses/by/4.0/');
+INSERT INTO box VALUES ('urn:uuid:b5dd1d17-0a44-54cb-9b15-82d3f4bc0d10', 'Apollo Moon flights', 'https://creativecommons.org/licenses/by/4.0/', 'Nine Apollo flights, their 24 astronauts and the places they flew from and came down: a mock Box for tests.', 'en', 'Lower secondary school', 'course', '[2]');
+INSERT INTO subjects VALUES ('Apollo program', 'http://www.wikidata.org/entity/Q46611');
+INSERT INTO subjects VALUES ('Moon landing', NULL);
 INSERT INTO items VALUES ('urn:uuid:05cb9562-359c-5fec-bf5c-c9ab304ef4cc', 'Apollo 12 in numbers', 'data', '1969-11-24T12:00:00-05:00', '1969-11-24T12:00:00-05:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO tags VALUES ('urn:uuid:05cb9562-359c-5fec-bf5c-c9ab304ef4cc', 'apollo');
 INSERT INTO items VALUES ('urn:uuid:07a70f1c-3c0b-5b9d-a305-472e2202634d', 'Bill Anders', 'person', '1933-10-17T12:00:00-05:00', '1933-10-17T12:00:00-05:00', 'Took the Earthrise photograph on Apollo 8.', NULL, NULL, NULL, NULL, NULL, NULL);
