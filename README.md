@@ -2,7 +2,7 @@
 
 A boxes folder, four packages, and what the Swift core reads from them. They are the first tests
 of any other reader of the format (`Format.md`): read the same files, get the same record.
-The format itself, written as a Box: [doi:10.5281/zenodo.25497075](https://doi.org/10.5281/zenodo.25497075).
+The format itself, written as a Box: [doi:10.5281/zenodo.25497074](https://doi.org/10.5281/zenodo.25497074).
 Cite as: Bas Meijer, *box-fixtures*, Zenodo, [doi:10.5281/zenodo.25502812](https://doi.org/10.5281/zenodo.25502812) (all versions).
 
 | Path | What |
