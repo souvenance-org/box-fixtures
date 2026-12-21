@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use the Box format or these fixtures, please cite them as below."
+type: dataset
+title: box-fixtures
+abstract: "The Souvenance Box format on disk (Format.md), and the fixtures that test any reader of it: a boxes folder, four .mem packages, and what the app's core and box-cli read and export from them."
+authors:
+  - given-names: Bas
+    family-names: Meijer
+    affiliation: Sunshine IT
+    orcid: "https://orcid.org/0009-0000-7483-5228"
+license: MIT
+repository-code: "https://github.com/souvenance-org/box-fixtures"
+url: "https://sunshine-it.eu/souvenance/"
+keywords:
+  - file format
+  - test fixtures
+  - RO-Crate
+  - linked data
+  - digital preservation
+  - Souvenance
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25497075"
+    description: "The Box format: a Souvenance Box, the format described as a Box"
+  - type: doi
+    value: "10.5281/zenodo.25501992"
+    description: "box-cli, all versions, whose exports are in expected/"
