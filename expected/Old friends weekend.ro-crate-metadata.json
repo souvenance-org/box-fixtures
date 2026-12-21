@@ -1023,7 +1023,7 @@
       "@id": "#exporter",
       "@type": "SoftwareApplication",
       "name": "box-cli",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "url": "https://sunshine-it.eu/souvenance/index.html"
     },
     {
