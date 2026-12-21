@@ -1392,6 +1392,24 @@
     },
     {
       "created" : "2026-03-01T11:09:00Z",
+      "emoji" : "📚",
+      "from" : "A647A6EE-2763-5642-A7ED-AD57B5FC7B68",
+      "id" : "7074F916-EC37-502E-B66F-4A875F3081AF",
+      "properties" : {
+        "address" : "https://example.org/cafe",
+        "property" : "Seats",
+        "read" : "2026-03-01",
+        "year" : 2025
+      },
+      "schemaVersion" : 6,
+      "to" : "F2FBCB2B-9168-5783-B733-4C24D0C7EB26",
+      "type" : "cites",
+      "types" : [
+        "cites"
+      ]
+    },
+    {
+      "created" : "2026-03-01T11:09:00Z",
       "emoji" : "↔️",
       "from" : "B1DB34AF-5594-541A-BDF9-AD56314E3EB3",
       "id" : "2A56CF67-0CFF-5040-8166-2C1C33D318C0",

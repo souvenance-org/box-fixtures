@@ -149,7 +149,7 @@ seconds (`2026-03-01T09:30:00.250Z`). Compare dates as instants, never as string
 | `type` | string | `file` | One of §3. An unknown value reads as `file` |
 | `title` | string | `""` | What the item is called; not the file name |
 | `created` | date | **now, at every read** | The item's own moment: the date taken, the event's start, the recording. Not when it was added. Always write it |
-| `modified` | date | `created` | Set by the writer on every save |
+| `modified` | date | `created` | Set by the writer on every save, but not for a tick on a course's Understood (§10, rule 6) |
 | `sourceApp` | string | `Manual` | Free text: `Safari`, `Photos`, `Files`, … |
 | `originalURL` | string | absent | Where a link points, or where a file came from |
 | `iri` | string | absent | The item's name in the vocabulary or ontology it came from (an IRI: `http://www.wikidata.org/entity/Q11631`). The item keeps its own `id`; exports name it by that and say it is this too (`owl:sameAs`, a class `owl:equivalentClass`; `sameAs` in the RO-Crate; `skos:exactMatch`; `iri` in SQLite and Cypher). Make Records fills the item with this `iri` before one with its title |
@@ -288,6 +288,15 @@ A line is one of three things:
 | `reacted_with` | (a reaction) | | nothing: it has no `to` |
 
 The last column is what the app's editor offers. A reader does not check it.
+
+**A value's source.** A `cites` relation from an item may say which of its values it is the source of, in its
+`properties`: `property` (the name of the item's property), `address` (where the value was read: the page, or the
+Wikidata item, `https://www.wikidata.org/wiki/Q155`), `read` (the day, `2026-12-18`) and `year` (an integer, the year
+the value applies to, when it changes over time). Its `to` is the Source the address belongs to: the app's Box maker
+writes one relation a value it took from a page or from Wikidata, all of Wikidata's to one Source. A value with no such
+relation was not read from a source (the maker's model gave it). These are plain relation properties: a reader that
+does not know them shows an ordinary `cites` relation, and nothing changes shape (Souvenance's
+`Design/QualityGates.md`, source per value, 18 December 2026).
 
 Reading a relation: unknown values in `types` are dropped; if none is left, `type` is used when
 it is known, else `related`. A relation the person named themselves is `related` underneath, with
@@ -466,6 +475,9 @@ Weekend in Zeeland.mem  (a zip)
    is later than its own: a Box sent again updates its items, and never over a later change made here. A new item
    keeps the package's `modified` (unpacking is not a change), so the sender's next change still reads as later. An
    id that is in another Box is skipped. Unpacking the same package twice adds nothing.
+   A course's yes/no property **Understood** (the word in any of the app's languages) is the learner's own tick: setting
+   it leaves `modified` as it was, so the teacher's next version still arrives, and a yes on either side stays yes,
+   whichever version is the later one.
 7. A received item's `actions` are kept only where they lead where the item itself leads: a
    "call" that points at a web page, a custom link, and a website that is not `https` are
    dropped. On an item that is not a `link`, the website of its `originalURL` is never the first action (the tap):
@@ -477,7 +489,7 @@ Weekend in Zeeland.mem  (a zip)
    a package is written with `written` = `exportedAt` (never later than now). One the receiver deleted stays
    deleted (§6).
 9. The Stack is kept for the Box. The film and the relation list are kept unless the Box has its own already. A
-   received Box without a view of its own opens as its Story.
+   received Box without a view of its own opens as its Stack when it brings one, and else as its Story.
 
 When a sender strips locations, sidecars lose `place` (a place item keeps its own) and `at_place`
 relations are left out. Other platforms should offer the same.
